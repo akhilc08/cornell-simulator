@@ -1,0 +1,510 @@
+# Sage Hall. Corners read off the photographs; see photo_fit.py for the format.
+var XNW = -34.5 ~.1
+var XM  = -33.0 ~.1
+var XT  = -36.1 ~.12
+var XSW = -34.6 ~.1
+var YNWn = 25.6 ~.5
+var YNWs = 18.0 ~.15
+var YSWn = -17.9 ~.15
+var YSWs = -25.8 ~.1
+var YTn = 2.9 ~.4
+var YTs = -3.2 ~.15
+# levels of the corner blocks
+var Zeb = 14.1 ~.2
+var Zc3 = 12.2?
+var Zs3 = 9.3?
+var Zc2 = 7.5?
+var Zs2 = 5.5?
+var Zc1 = 3.8?
+var Zwt = .8?
+# eaves stand out
+var XNWe = -34.95 ~.15
+var XSWe = -35.05 ~.2
+var YNWne = 26.0 ~.5
+var YNWse = 17.55 ~.25
+var YSWne = -17.5 ~.25
+var YSWse = -26.25 ~.2
+# tower
+var Ze = 20.55 ~.15
+var XTw = -36.7 ~.15
+var XTe = -29.7 ~.15
+var YTne = 3.4 ~.2
+var YTse = -3.65 ~.15
+var Zs5 = 15.2?
+var Zc5 = 17?
+var Zs4 = 10?
+var Zl = 30.7 ~1
+var Zu = 33?
+var XLw = -34.3 ~.3
+var XLe = -32 ~.3
+var YLn = 1 ~.3
+var YLs = -1.2 ~.3
+var XUw = -34.8 ~.5
+var XUe = -31.5 ~.5
+var YUn = 1.5 ~.5
+var YUs = -1.7 ~.5
+var Zem = 11.3 ~.2
+var XMe = -33.5 ~.15
+
+pt nw.n.eave = XNWe YNWne Zeb
+pt nw.s.eave = XNWe YNWse Zeb
+pt nw.n.top = -33.5~.3 24.4? 17.9~.2
+pt nw.s.top = -33.5~.3 19? 17.9~.2
+pt nw.n.c3 = XNW YNWn Zc3
+pt nw.s.c3 = XNW YNWs Zc3
+pt nw.n.s3 = XNW YNWn Zs3
+pt nw.s.s3 = XNW YNWs Zs3
+pt nw.n.c2 = XNW YNWn Zc2
+pt nw.s.c2 = XNW YNWs Zc2
+pt nw.n.s2 = XNW YNWn Zs2
+pt nw.s.s2 = XNW YNWs Zs2
+pt nw.n.c1 = XNW YNWn Zc1
+pt nw.s.c1 = XNW YNWs Zc1
+pt nw.n.wt = XNW YNWn Zwt
+pt sw.n.eave = XSWe YSWne Zeb
+pt sw.s.eave = XSWe YSWse Zeb
+pt sw.n.top = -33.5~.3 -19? 17.9~.2
+pt sw.s.top = -33.5~.3 -24? 17.9~.2
+pt sw.n.c3 = XSW YSWn Zc3
+pt sw.s.c3 = XSW YSWs Zc3
+pt sw.s.s3 = XSW YSWs Zs3
+pt sw.s.c2 = XSW YSWs Zc2
+pt sw.s.s2 = XSW YSWs Zs2
+pt sw.n.c1 = XSW YSWn Zc1
+pt sw.s.c1 = XSW YSWs Zc1
+pt sw.n.wt = XSW YSWn Zwt
+pt sw.s.wt = XSW YSWs Zwt
+pt t.wn.eave = XTw YTne Ze
+pt t.ws.eave = XTw YTse Ze
+pt t.en.eave = XTe YTne Ze
+pt t.wn.s5 = XT YTn Zs5
+pt t.ws.s5 = XT YTs Zs5
+pt t.wn.c5 = XT YTn Zc5
+pt t.ws.c5 = XT YTs Zc5
+pt t.wn.s4 = XT YTn Zs4
+pt t.l.wn = XLw YLn Zl
+pt t.l.ws = XLw YLs Zl
+pt t.l.en = XLe YLn Zl
+pt t.u.wn = XUw YUn Zu
+pt t.u.ws = XUw YUs Zu
+pt t.u.en = XUe YUn Zu
+pt t.cap = -33.2~.2 -.1~.2 38?
+pt mn.s.eave = XMe YTn Zem
+pt ms.s.eave = XMe YSWn Zem
+
+photo 09
+nw.n.c3 90.0 503.8
+nw.s.c3 300.0 523.4
+nw.n.s3 77.5 536.9
+nw.s.s3 295.3 555.6
+nw.n.c2 64.1 605.9
+nw.s.c2 286.9 620.3
+nw.n.s2 51.6 646.9
+nw.n.c1 41.3 705
+nw.s.c1 271.9 714.4
+nw.n.eave 90.6 450.6
+nw.s.eave 311.3 476.3
+nw.n.top 160 388.4
+nw.s.top 285 407.2
+mn.s.eave 627.8 556.3
+t.wn.eave 647.5 370.3
+t.ws.eave 775.6 389.1
+t.en.eave 605 430
+t.wn.s5 654.4 487.5
+t.ws.s5 777.2 500.9
+t.wn.c5 653.8 453.8
+t.ws.c5 773.8 465.9
+t.wn.s4 656 574.4
+t.cap 671.9 101.7
+t.u.wn 663.3 190.8
+t.u.ws 710 201.7
+t.u.en 645.6 221.1
+t.l.wn 667.8 229.7
+t.l.ws 703 235.8
+sw.s.eave 1131.9 566.6
+sw.s.c3 1139.7 602.8
+sw.s.s3 1145.9 629.7
+sw.s.c2 1156.3 674.1
+sw.s.s2 1165.3 705
+sw.s.c1 1171.9 743.8
+sw.s.wt 1191.3 813.4
+sw.n.c1 1050.6 739.4
+sw.n.wt 1062.5 815
+sw.n.eave 1021 554
+sw.n.c3 1031.9 591
+
+photo 01 shift=900 stretch
+t.wn.eave 554 472.3
+t.ws.eave 703.3 471.7
+t.u.wn 600.7 236.7
+t.u.ws 659 236.7
+t.l.wn 608.3 291.7
+t.l.ws 651 291.7
+t.cap 629 109.3
+t.wn.s5 561.4 603.6
+t.ws.s5 695.4 603.6
+t.wn.c5 561.4 567.5
+t.ws.c5 696 566.8
+t.wn.s4 560.4 700.4
+nw.n.eave 99 639.3
+nw.n.top 150.7 578.3
+nw.n.c3 101.7 684.7
+nw.n.s3 100.7 714.3
+nw.n.s2 101.7 802.7
+nw.n.wt 101.7 917.3
+sw.s.eave 1166.7 640
+sw.n.eave 1001.7 640
+sw.s.top 1112.3 576
+sw.n.top 1014.3 576
+sw.s.c3 1160 684.7
+sw.s.s3 1160.7 714.3
+sw.s.c2 1160 768.7
+sw.s.s2 1160 802.3
+sw.s.c1 1159.3 845.7
+sw.n.c1 1001 845.7
+sw.s.wt 1158.7 918.3
+sw.n.wt 1001.7 918.3
+
+photo 02 shift=200
+nw.n.eave 156.7 867.3
+nw.s.eave 360.7 917.3
+nw.n.top 142.7 719.3
+nw.n.c3 154.3 961.3
+nw.s.c3 349 995.3
+nw.n.s3 154 1021
+nw.s.s3 350 1052
+nw.n.c2 152.7 1141.3
+nw.s.c2 349 1156
+nw.n.s2 151.7 1206
+nw.s.s2 352.7 1217.3
+nw.n.c1 151 1299.3
+nw.s.c1 349 1300
+t.wn.eave 672.2 763
+t.ws.eave 766.7 802.2
+t.en.eave 475.2 782.6
+t.wn.s5 671.5 951.9
+t.ws.s5 759.3 976.3
+t.wn.c5 669.6 901.5
+t.ws.c5 757.4 927
+t.u.wn 638.4 384.7
+t.u.ws 676.8 412.1
+t.u.en 556.8 397.4
+t.l.wn 633.2 458.4
+t.l.ws 664.7 474.2
+t.l.en 572.6 466.3
+t.cap 613.2 159.5
+sw.n.eave 896.3 1053
+sw.s.eave 972.6 1073.3
+sw.n.top 868.5 957.8
+sw.n.c3 892.6 1105.9
+mn.s.eave 587 1037.4
+ms.s.eave 859.6 1094.4
+
+# more points: main walls, north tower with the cut-off pyramid, spires
+var Zm3 = 9?
+var Zm2 = 5?
+var Zmc1 = 3.8?
+var XTes = -29.7 ~.2
+var XPwe = -28.8 ~.6
+var XPee = -23.5 ~.3
+var YPne = 27.7 ~.5
+var ZPe = 13.9 ~.6
+var ZPt = 28?
+pt t.es.eave = XTe YTse Ze
+pt t.l.es = XLe YLs Zl
+pt t.u.es = XUe YUs Zu
+pt t.s.s4 = XM YTs Zs4
+pt t.ws.wt = XT YTs Zwt
+pt t.s.wt = XM YTs Zwt
+pt ms.n.eave = XMe YTs Zem
+pt ms.n.s3 = XM YTs Zm3
+pt ms.n.s2 = XM YTs Zm2
+pt mn.s.s3 = XM YTn Zm3
+pt mn.s.s2 = XM YTn Zm2
+pt mn.s.c1 = XM YTn Zmc1
+pt sw.n.s3 = XSW YSWn Zs3
+pt sw.n.c2 = XSW YSWn Zc2
+pt sw.n.s2 = XSW YSWn Zs2
+pt p.wn.eave = XPwe YPne ZPe
+pt p.en.eave = XPee YPne ZPe
+pt p.top.wn = -27? 25? ZPt
+pt p.top.en = -25? 25? ZPt
+pt tur.apex = 1.1~.5 -27.9~.5 27?
+pt drum.apex = 24.5~1 -15.7~1 25?
+pt ne.wn.eave = 3? 29.9~.5 12.9~.4
+pt ne.wn.top = 5? 28.4~.3 16.05~.15
+pt ne.ws.top = 5? 18.7~.4 16.05~.15
+
+photo 03 shift=250 stretch
+t.ws.eave 366.2 680.7
+t.wn.eave 285.2 822.8
+t.ws.s5 373.1 897.9
+t.wn.s5 298.3 994.5
+t.ws.c5 375.5 841.7
+t.wn.c5 301.4 941.7
+t.s.s4 527.2 1073.8
+t.ws.wt 372.4 1409
+t.s.wt 524.1 1410.3
+ms.n.eave 516.2 1007.9
+ms.n.s3 524.8 1134.8
+ms.n.s2 523.1 1263.4
+sw.n.c3 950.7 610.7
+sw.n.s3 949.6 705.2
+sw.n.c2 952.6 893.3
+sw.n.s2 945.9 1010.7
+sw.n.c1 948.9 1157
+
+photo 10
+t.ws.eave 120 1094.3
+t.wn.eave 40 1213.6
+t.es.eave 450.7 1124.3
+t.ws.s5 130 1381.4
+t.wn.s5 53.2 1470
+t.ws.c5 133.6 1301
+t.wn.c5 57.9 1390.4
+ms.n.eave 277.1 1520.7
+sw.n.eave 471 1154
+sw.n.c3 499 1279
+sw.s.c3 727.5 1085
+sw.s.s3 725 1187.5
+sw.n.s3 499 1377.5
+sw.n.c2 511 1549
+sw.s.c2 740 1386
+t.cap 230.5 342
+t.u.ws 189 597
+t.u.wn 156 660
+t.u.es 312 616
+t.l.ws 205 700
+t.l.es 297 708
+
+photo 07 shift=200
+nw.n.eave 454.8 665.8
+nw.s.eave 533.9 688.7
+nw.n.top 428.1 560.3
+nw.n.c3 456.5 731.9
+nw.s.c3 525.9 747.4
+nw.n.s3 455.2 774.1
+nw.s.s3 528.1 788.9
+nw.n.c2 455.2 858.5
+nw.s.c2 526.7 865.6
+nw.n.s2 455.2 904.8
+nw.s.s2 527.4 911.1
+nw.n.c1 455.6 968.9
+nw.s.c1 525.9 969.6
+mn.s.eave 603.7 768.5
+mn.s.s3 598.5 854.1
+mn.s.s2 598.5 946.7
+mn.s.c1 597.8 983.7
+t.wn.s5 677.8 701.1
+t.wn.c5 684.1 665.2
+t.wn.s4 677.8 809.6
+t.en.eave 516.7 569.2
+t.wn.eave 681.3 556.7
+t.ws.eave 721.7 580.4
+t.u.en 575 264.2
+t.u.wn 645.8 255.8
+t.u.ws 660.4 271.3
+t.l.en 585.4 320
+t.l.wn 638.8 312.9
+t.l.ws 650.8 321.3
+t.cap 617.1 75.4
+p.wn.eave 258.7 664.2
+p.en.eave 121 673.9
+p.top.wn 246.8 338.4
+p.top.en 205.8 343.2
+
+photo barnes-hall:06 s=1
+p.en.eave 314.8 403.5
+p.wn.eave 354.8 404.6
+p.top.en 341.3 309.1
+p.top.wn 350.4 308.5
+nw.n.eave 399.3 407.6
+nw.s.eave 435.2 402.6
+nw.n.top 395.7 374.3
+nw.s.top 419.6 370.9
+nw.n.c3 399.3 423.9
+nw.n.s3 399.1 434.6
+nw.n.c2 398.9 455.2
+nw.n.s2 398.9 469.6
+nw.n.c1 398.7 487.2
+nw.s.c1 433.7 480.9
+nw.s.c2 434.8 450.4
+nw.s.s3 434.8 429.1
+mn.s.eave 488.7 404.6
+t.en.eave 468.5 343.3
+t.wn.eave 508.3 343.9
+t.ws.eave 533 340.9
+t.wn.c5 508 374.1
+t.ws.c5 532.6 373.3
+t.wn.s5 508 387.8
+t.wn.s4 507.6 421.5
+sw.n.eave 574.3 383
+sw.s.eave 601.7 379.6
+sw.n.top 570.7 355.7
+sw.s.top 589.1 354.1
+sw.s.c3 599.6 392.2
+sw.s.c2 599.6 421.1
+sw.s.c1 599.6 442.8
+ms.s.eave 566.7 392.8
+t.cap 500.4 188
+tur.apex 401.5 308
+drum.apex 231.5 321.3
+ne.wn.eave 125 410
+ne.wn.top 124.6 373
+ne.ws.top 172.8 369.8
+
+photo barnes-hall:05 s=1.2
+p.en.eave 280.4 310.7
+p.wn.eave 307.1 310.7
+p.top.en 295.5 230.4
+p.top.wn 302.7 229.8
+nw.n.eave 347.7 311.6
+nw.s.eave 378 307
+nw.n.top 343.6 282.5
+nw.s.top 362 279.8
+nw.n.c3 348.6 324.5
+nw.n.s3 348.9 336.1
+nw.n.c2 349.8 351.8
+nw.n.c1 350.7 376.3
+nw.s.c1 379.3 369.6
+mn.s.eave 420.9 306.1
+t.en.eave 400 253
+t.wn.eave 434.3 254.3
+t.ws.eave 455.2 252.5
+t.wn.c5 434.6 280.7
+t.wn.s5 435.2 292.9
+t.wn.s4 436.1 320.9
+sw.n.eave 488.8 285.5
+sw.s.eave 510.7 282.9
+sw.s.c3 509.6 294.6
+sw.s.c2 510.2 315.2
+sw.s.c1 510.7 337.3
+ms.s.eave 482.5 295.4
+tur.apex 343.5 230
+drum.apex 205.5 244
+ne.wn.eave 128.5 322
+ne.wn.top 126.5 291.5
+ne.ws.top 161.5 287
+
+# ---- east and south
+var XE1 = 30.4 ~.1
+var XE2 = 33.0 ~.1
+var YE0 = 7.1 ~.15
+var YE1 = 17.1 ~.15
+var YE2 = 29.5 ~.4
+var XE1e = 30.75 ~.2
+var XE2e = 33.35 ~.2
+var YE0e = 6.75 ~.2
+var YE1e = 16.75 ~.2
+var YE2e = 29.85 ~.3
+var Zne = 12.4 ~.4
+var Zes3 = 9?
+var Zes2 = 6?
+var Zec1 = 2.5?
+var XW2 = 27.0 ~.1
+var Zse = 9.7 ~.2
+var Zte = 14?
+var XSE = 10.3 ~.1
+var YSE = -27.75 ~.1
+pt ne.se.eave = XE1e YE0e Zne
+pt ne.sw.eave = XW2 YE0e Zne
+pt ne.m.eave = XE1e YE1e Zne
+pt ne.n.eave = XE2e YE1e Zne
+pt ne.ne.eave = XE2e YE2e Zne
+pt ne.se.s3 = XE1 YE0 Zes3
+pt ne.sw.s3 = XW2 YE0 Zes3
+pt ne.m.s3 = XE1 YE1 Zes3
+pt ne.n.s3 = XE2 YE1 Zes3
+pt ne.ne.s3 = XE2 YE2 Zes3
+pt ne.se.s2 = XE1 YE0 Zes2
+pt ne.sw.s2 = XW2 YE0 Zes2
+pt ne.m.s2 = XE1 YE1 Zes2
+pt ne.n.s2 = XE2 YE1 Zes2
+pt ne.ne.s2 = XE2 YE2 Zes2
+pt ne.n.c1 = XE2 YE1 Zec1
+pt ne.ne.c1 = XE2 YE2 Zec1
+pt ne.se.top = 29?  8.3? 16.4~.2
+pt ne.n.top = 31.6~.3 18.4? 16.4~.2
+pt wing.se = 27.05~.15 -14.4~.3 13.1~.2
+pt gab.apex = 33.9~.3 -.9~.3 11.4~.4
+pt tu.c0 = .15~.2 -30.25~.2 Zte
+pt tu.c1 = 2.15~.2 -30.25~.2 Zte
+pt tu.c2 = 3.55~.2 -28.85~.2 Zte
+pt tu.c3 = 3.55~.2 -26.85~.2 Zte
+pt tu.c4 = 2.15~.2 -25.45~.2 Zte
+pt se.eave = 10.7~.2 -28.1~.2 Zse
+pt se.top = 9.1~.3 -26.4~.4 12.95~.15
+pt se.topn = 9.1~.3 -16.6~.4 12.95~.15
+pt se.c = XSE YSE 9?
+pt sm.w.eave = -19.4~.15 -25.3~.15 Zse
+pt swb.e.eave = -19.05~.25 YSWse Zeb
+pt swb.e.c3 = -19.4~.15 YSWs Zc3
+
+photo 04 shift=150
+ne.se.eave 280.5 417.3
+ne.sw.eave 181.8 449.1
+ne.se.top 302.3 255
+ne.se.s3 280.5 515
+ne.sw.s3 187.3 540
+ne.se.s2 280.5 674
+ne.sw.s2 187.7 686.4
+ne.m.eave 627.3 502.7
+ne.m.s3 625 580.9
+ne.m.s2 625 708.2
+ne.n.eave 708.1 485.4
+ne.ne.eave 965.8 559.2
+ne.n.s3 706.2 566.2
+ne.ne.s3 961.2 620.8
+ne.n.s2 705.4 700.8
+ne.ne.s2 960 723.8
+ne.n.c1 704.2 850
+ne.ne.c1 958.8 843.8
+ne.n.top 692.7 340.4
+
+photo 08 shift=100
+t.cap 378.5 136.3
+t.u.ws 363.3 198.9
+t.u.en 391.9 200
+tur.apex 223.7 153.7
+tu.c0 185.6 275.9
+tu.c4 254.8 279.6
+drum.apex 554.4 128.9
+wing.se 611.7 262.3
+gab.apex 851.7 285
+ne.se.eave 870 307.3
+ne.se.top 857.7 249
+ne.m.eave 938.3 317.3
+ne.n.eave 970.7 316.7
+ne.ne.eave 1033.3 326.7
+ne.n.top 953.3 260.7
+ne.se.s3 870 339
+ne.n.s3 969.3 344.3
+ne.ne.s3 1032.7 350
+ne.n.s2 970.7 390
+ne.ne.s2 1033.3 393.7
+se.eave 259.6 340.7
+se.top 274.4 284.1
+se.topn 418.9 295.6
+
+photo 11
+t.cap 735.7 69.3
+t.u.ws 697.7 233.3
+t.u.es 729.3 218.3
+t.u.en 777.3 225.7
+t.l.es 730 264.3
+t.l.ws 707.3 278.3
+t.l.en 766.7 270
+sw.s.eave 196.6 604.1
+sw.s.c3 200.7 652.4
+swb.e.eave 315.5 561.4
+swb.e.c3 315.5 616.6
+sm.w.eave 340.3 686.2
+tur.apex 496.7 120
+tu.c0 405 441
+tu.c1 431.7 430.7
+tu.c2 495 426.7
+tu.c3 556.7 430.7
+tu.c4 581.7 444
+se.eave 653.1 604.1
+se.top 678.8 454
+se.topn 1022.1 481.4

@@ -1,0 +1,72 @@
+diff -ru a/web/src/core/arch/weather.ts b/web/src/core/arch/weather.ts
+--- a/web/src/core/arch/weather.ts	2026-12-23 03:10:15
++++ b/web/src/core/arch/weather.ts	2026-12-23 03:10:15
+@@ -3,6 +3,7 @@
+ //
+ // Landmarks: the map comes from a simulation (rain, run-off, soot, damp, wear), 4 to 10 cm per texel. The noise and the stone's own relief below
+ // decide what happens inside a texel, so its size never shows. Everything else: the same looks, led by the painted value COLOR_0.a.
++import { sendPicture } from '../uploads'
+ import * as THREE from 'three'
+ import type { Ctx } from '../types'
+ 
+@@ -81,7 +82,7 @@
+ export async function dress(ctx: Ctx, shared: THREE.Material, i?: WeatherInfo | null): Promise<THREE.Material> {
+   if (!i?.map || ctx.flags.get('weathering') === '0') return shared
+   let u = inUse.get(i.map)
+-  if (!u) inUse.set(i.map, u = { n: 0, m: ctx.assets.ktx2(i.map).then(t => { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true; return weathered(shared, t, i) }).catch(e => { console.warn('weathering:', e.message); return shared }) })
++  if (!u) inUse.set(i.map, u = { n: 0, m: ctx.assets.ktx2(i.map).then(async t => { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true; await sendPicture(ctx.renderer, t); return weathered(shared, t, i) }).catch(e => { console.warn('weathering:', e.message); return shared }) })
+   u.n++; return u.m
+ }
+ /** Give it back when the mesh goes. The last one frees the map. */
+diff -ru a/web/src/core/engine.ts b/web/src/core/engine.ts
+--- a/web/src/core/engine.ts	2026-12-23 03:10:15
++++ b/web/src/core/engine.ts	2026-12-23 03:10:15
+@@ -164,8 +164,15 @@
+   private adapt: (() => void)[] = []
+   private warmUp(): void {
+     const r = this.renderer, old = r.getRenderTarget(), t0 = performance.now()
+-    try { this.pipeline.warm(this.sky); r.setRenderTarget(this.pipeline.target); r.compile(this.scene, this.camera) } catch (e) { console.warn('[engine] warm-up', e) } finally { r.setRenderTarget(old) }
++    try { this.pipeline.warm(this.sky); r.setRenderTarget(this.pipeline.target); r.compile(this.scene, this.camera); this.warmShadows() } catch (e) { console.warn('[engine] warm-up', e) } finally { r.setRenderTarget(old) }
+     this.warming = 1; const look = () => { if (performance.now() - t0 > 5000 || (r.info.programs as any[]).every(p => p.isReady())) this.warming = 0; else setTimeout(look, 50) }; setTimeout(look, 50)
++  }
++
++  /** The shaders that throw shadows are not among those: three.js builds each one in the frame that first needs it, 65 ms for three kinds of trees on the way to Lincoln Hall. */
++  private warmShadows(): void {
++    const r = this.renderer, seen = new Set<string>(), empty = new THREE.Scene(), list: THREE.Mesh[] = []
++    this.scene.traverse(o => { const m = o as any; if (!m.isMesh || !m.customDepthMaterial || !m.castShadow) return; const k = m.customDepthMaterial.uuid + (m.isInstancedMesh ? 'i' : '') + (m.isBatchedMesh ? 'b' : ''); if (!seen.has(k)) { seen.add(k); list.push(m) } })
++    r.setRenderTarget(this.shadows.sample); for (const m of list) { const own = m.material as THREE.Material, d = m.customDepthMaterial as any; m.material = d; /* as three.js does before it draws: cut-out and side come from what is seen, and both are part of the shader */ d.side = own.shadowSide ?? [THREE.BackSide, THREE.FrontSide, THREE.DoubleSide][own.side]; d.alphaTest = own.alphaToCoverage ? .5 : own.alphaTest; d.alphaMap = (own as any).alphaMap ?? null; d.map = (own as any).map ?? null; try { r.compile(m, this.camera, empty) } finally { m.material = own } }
+   }
+ 
+   /** Loads parts of the world into a room nobody sees, builds their shaders there and only then puts them into the scene: people are walking about by now. */
+diff -ru a/web/src/core/shadows.ts b/web/src/core/shadows.ts
+--- a/web/src/core/shadows.ts	2026-12-23 03:10:15
++++ b/web/src/core/shadows.ts	2026-12-23 03:10:15
+@@ -214,6 +214,8 @@
+     if (n.levels !== o.levels || n.size !== o.size) this.build()
+   }
+ 
++  /** One of the maps: shaders are built for the kind of target they draw into. */
++  get sample(): THREE.WebGLRenderTarget { return this.levels[0].target }
+   /** Draw everything again on the next frame: after a jump, or when the world has changed in a way that cannot be seen from outside. */
+   invalidate(): void { this.force = true }
+ 
+diff -ru a/web/src/core/uploads.ts b/web/src/core/uploads.ts
+--- a/web/src/core/uploads.ts	2026-12-23 03:10:15
++++ b/web/src/core/uploads.ts	2026-12-23 03:10:15
+@@ -87,6 +87,16 @@
+       st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, g); st.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, l + off, 0, 0, layer + k, q.width, q.height, 1, f, q.data.subarray(k * s, (k + 1) * s)); sent += s
+       if (sent > (pace.walking ? 1.2e6 : 2e7)) { sent = 0; await new Promise(z => requestAnimationFrame(z)) } } }
+ }
++/** The same for a single compressed picture, before anything is drawn with it: its room first, then strips of rows, coarse levels first. In one go 2048 x 2304 pixels held up a walk for 100 to 200 ms. */
++export async function sendPicture(r: THREE.WebGLRenderer, t: THREE.Texture): Promise<void> {
++  const m = t.mipmaps as any[] | undefined; if (!pace.walking || !(t as any).isCompressedTexture || (t as any).isCompressedArrayTexture || !m?.length || m.some(q => !q.data?.byteLength)) { r.initTexture(t); return }
++  const gl = r.getContext() as WebGL2RenderingContext, st = r.state as any, done = t.onUpdate, levels = m.map(q => ({ w: q.width, h: q.height, d: q.data as Uint8Array })), frame = () => new Promise(z => requestAnimationFrame(z)); let f = 0
++  try { f = glFormat(gl, t) } catch { /* a format without a name here: in one go, then */ } if (!f) { r.initTexture(t); return }
++  t.onUpdate = null; t.source.dataReady = false; t.needsUpdate = true; r.initTexture(t); await frame(); const g = (r.properties.get(t) as any).__webglTexture; let sent = 0
++  for (let l = levels.length - 1; l >= 0; l--) { const { w, h, d } = levels[l], rows = Math.ceil(h / 4), s = d.byteLength / rows, k = Math.max(1, Math.floor(4e5 / s))
++    for (let y = 0; y < rows; y += k) { const n = Math.min(k, rows - y); st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, g); st.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); st.compressedTexSubImage2D(gl.TEXTURE_2D, l, 0, y * 4, w, Math.min(n * 4, h - y * 4), f, d.subarray(y * s, (y + n) * s)); if ((sent += n * s) > 6e5) { sent = 0; await frame() } } }
++  t.source.dataReady = true; t.onUpdate = done; if (done) done(t)
++}
+ /** An array texture that begins without its finest level. finish() brings that level and lets it slide in over a second: the card itself is told how fine it may read. */
+ export async function stagedArray(r: THREE.WebGLRenderer, low: THREE.CompressedTexture): Promise<{ tex: THREE.CompressedArrayTexture; finish(top: THREE.CompressedTexture): Promise<void> }> {
+   const m = low.image as any, W = m.width * 2, H = m.height * 2, mips: any[] = []; for (let w = W, h = H; mips.length <= low.mipmaps!.length; w = Math.max(1, w >> 1), h = Math.max(1, h >> 1)) mips.push({ data: new Uint8Array(0), width: w, height: h })

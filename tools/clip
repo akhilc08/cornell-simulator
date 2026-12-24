@@ -1,0 +1,28 @@
+#!/bin/bash
+# Motion check in the real app, on the forge's GPU. Finds flicker, shimmer, popping and crawling shadows between consecutive frames.
+#   tools/clip <view> [--move still|orbit|dolly|truck|rise|turn] [--frames 60] [--amount M]    fixed 1/30 s steps
+#   tools/clip <view> --play 'W2,Shift+W2,mouse:300:0,A1' [--mode walk|fly|keep]               really plays it: real keys and mouse, real time
+#       keys with seconds (W2, ArrowLeft1, Shift+W3), at:.5:.6 pointer place, mouse:dx:dy[:flick] left drag, right:dx:dy[:flick] right drag, wheel:dy one notch,
+#       scroll:n swipe:n pinch:n trackpad gestures, go:walk go:fly, click, wait:s
+#       --smooth plays the same script on a simulated clock at a perfect 60 steps a second: judge motion with this, frame times without it. --every 6 keeps every 6th step (default 2). More gestures in tools/play.js
+# Options: --only a,b --skip a,b --season S --hour H --weather W --quality Q --size 1280x720 -o DIR --tag NAME
+# Gives clip mp4, sheet jpg (first, last, heat map of flicker), worst jpg (strips of consecutive frames at the three worst places) and numbers.
+set -euo pipefail
+H="$(cd "$(dirname "$0")/.." && pwd)"; [ $# -gt 0 ] || { sed -n 2,10p "$0"; exit 1; }
+O=/private/tmp/claude-501/s/615895575180/scratchpad/clips; J=$(python3 -I - "$@" <<'PY'
+import sys,json
+a=sys.argv[1:]; j=dict(move='still',frames=60,size=[1280,720],tag='')
+i=0
+while i<len(a):
+    k=a[i]
+    if k in ('--smooth',): j['smooth']=1; i+=1
+    elif k.startswith('-'):
+        v=a[i+1]; i+=2; k=k.lstrip('-')
+        j[k]= [int(x) for x in v.split('x')] if k=='size' else int(v) if k=='frames' else float(v) if k in('amount','hour') else v
+    else: j['view']=k; i+=1
+print(json.dumps(j))
+PY
+); O=$(python3 -I -c "import json,sys; print(json.loads(sys.argv[1]).get('o',sys.argv[2]))" "$J" "$O"); mkdir -p "$O"; R=clip-$$-$RANDOM
+"$H/tools/forge" push tools/clip.mjs tools/clip.py tools/play.js
+"$H/tools/forge" run "d=~/scratch/clips/$R; mkdir -p \$d/f && node tools/clip.mjs $(printf %q "$J") \$d && \$GEO tools/clip.py \$d $(printf %q "$J"); r=\$?; rm -rf \$d/f; find ~/scratch/clips -maxdepth 1 -mmin +240 -exec rm -rf {} + 2>/dev/null; exit \$r" || true
+"$H/tools/forge" pull "scratch/clips/$R/" "$O/"; echo "-> $O"

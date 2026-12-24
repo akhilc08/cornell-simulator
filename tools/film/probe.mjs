@@ -1,0 +1,3 @@
+import puppeteer from './tool/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js'
+const gl = process.argv[2] === 'gl', b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, dumpio: true, args: ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu', '--disable-dev-shm-usage', '--enable-logging=stderr', '--v=0', ...(gl ? ['--use-gl=angle', '--use-angle=gl-egl'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'])] })
+const p = await b.newPage(); console.log('GL', await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); return g ? g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL) : 'none' })); await b.close()

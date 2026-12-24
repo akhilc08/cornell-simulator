@@ -1,0 +1,3 @@
+#!/bin/bash
+# Run any project tool against the second build machine (landmark modellers):  tools/on2 tools/hero morrill-hall   |   tools/on2 tools/forge run 'nproc'
+export FA_IID=i-0cc464a64d9ca872c FA_BOX=-2; exec "$@"

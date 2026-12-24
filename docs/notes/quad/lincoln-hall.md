@@ -1,0 +1,24 @@
+# Lincoln Hall: measurements handed over by stone-row-b (no building file was started)
+
+Local metres of the kit: origin [128.49, 289.15, 247.96], turned 2.05 degrees. x east, y north, z above the origin. Read from `quad_photo.py wall` pictures (2011 cameras, which match the lidar to a few pixels here) and the lidar. Bays to about 0.1 m, walls to about 0.2 m unless marked.
+
+**What it is.** 1888, rock-faced red-brown **sandstone** (material `sandstone_red_rockface`), not brick: brick shows only on the EAST face of the two old pavilions (above a sandstone base, z about 2.3), and on the 2000 addition (new red brick, buff stone bands). Gables have red fish-scale tiles; the west, east and small dormers have pale buff fish-scale slates. Joinery is dark mauve-brown. Slates grey-purple. Trim rock-faced sandstone, a little greyer than the walls.
+
+**Plan.** Old west range with a pavilion at each end, a gabled middle bay, two porches in the corners; flat-roofed links (roof z 10.1) to the addition.
+| Part | x | y | Roof (lidar) |
+|---|---|---|---|
+| South pavilion | -20.7 (wall W) to -0.2 | -30.4 to about -18.5 | eave 10.3, ridge 15.7 to 16.1 at y about -24 |
+| Range | west wall about -19.2, eave 9.7 to 10.2 | -18 to 18 | slope up to 15.7 at x -13, low standing-seam roof to 16.1 at x -11.5, down to 15.5 at x -8, slope to 10.7 at x -5 |
+| Middle gable | front about -20.2 | -3.6 to 3.6 | ridge 17.3 along x from -20 to -4.5 |
+| North pavilion | wall W -21.2 | 18.5 to 30 | ridge 16.1 to 16.3 at y about 21 to 24, one point 18.2 (finials) |
+| Links | -0.5 to 12 | -16.0 to -3, 4 to 16 | flat 10.0 to 10.1 |
+| Addition | 12 to 25.5 | -19.0 to 19 | flat 19.6 between x 10 and 20, east eave 15.0 at x 25; end gables peak 21.4 at x 20.2 |
+
+**South front, left to right** (three parts: gable bay x -18.65 to -11.15, recess to -7.9, gable bay to -0.4). Basement lights 1.3 to 2.45; stone band 2.6 to 2.9; first floor 3.65 to 5.6; string 6.5 to 6.75; second floor 6.8 to 8.5, lintels 0.28 high, 0.2 longer than the window each side; stone ends at 9.8. Gable bays: 2 windows a storey at the gable centre -2.5 and +1.3 (measured right bay: x -5.4 and -2.65); under the gable 4 sashes in a row, z 10.3 to 11.75, spacing 1.13; round window at 13.4, 1.0 across, in a square frame; apex 15.65 at x -14.9 and -4.1. Left round window is a louvre. Recess: 2 windows a storey at x -9.95 and -8.45, basement openings are louvres, third storey tiled with 2 sashes 10.1 to 11.6, eave 12.6, big louvred dormer 13.0 to 14.3 with a tiled gable to 17.2. Downpipe between the two columns, with an offset at the top. Bargeboards dark brown, eaves run down past the wall.
+
+**West front, south to north.** South pavilion: 3 windows a storey at y -27.45, -24.35, -21.2; basement 1.05 to 2.45, first 3.75 to 5.95, second 7.3 to 9.2; gutter 10.5; wide gabled dormer centred on y -24.35: 3 sashes 11.4 to 13.2, one window 14.5 to 16.1, apex 17.9. Range: 5 windows a storey at y -7.0, -8.65, -10.3, -11.85, -13.4, then 2 above the porch at -15.7 and -17.4; first 3.45 to 5.4, second 6.7 to 8.5; 4 gabled dormers at y -7.1, -10.25, -13.45, -16.6 (one sash 10.3 to 11.9, apex 13.4). Porch in the corner: round red-brick arch (toothed inner edge) on a stout pink column with a carved capital, double oak doors behind, sloped stone coping that climbs to the pavilion, 7 concrete steps with 2 pipe rails, MUSIC in white letters. Middle gable: 3 windows a storey, LINCOLN HALL in white letters at about z 6.4, a big bracket lantern, a date stone, fish-scale gable without windows. North half is the mirror image with its own porch (arch opens to the side as well, slate roof).
+
+**East side, addition** (`data/refs/lincoln-hall/photos/05`): two gabled ends, 3-storey brick with paired windows 2 wide, middle part with a pedimented bay over an arched entrance recess with a glass vestibule, LINCOLN HALL MUSIC, slate roof between, one gabled louvre dormer on each end block. South gable (`photo 3005, 2996`): 4 paired openings one above the other at x about 19.9, w 2.9: 3.5 to 5.8, 7.2 to 9.6, 11.0 to 13.4, louvres 15.0 to 17.2; stone bands at 6.9, 10.9, 14.7, 17.1; round window with a diamond at 19.4; brick from x 12.4.
+East face of the south pavilion (`photo 3541`): brick above the base, 3 windows a storey at y -28.0, -24.8, -21.6, gable dormer with 3 sashes, LINCOLN HALL letters by the link.
+
+**Good photographs:** 0988, 3550 (south), 1050, 1259, 4241 (west), 2994, 2996, 3005 (south-east), 3541; `data/refs/lincoln-hall/photos/` 01 to 09. Nothing shows the north front square on; the 1900 view (photo 10) shows the old roof lanterns, now gone. Straightened pictures with a metre grid: second machine, `~/scratch/photo/lincoln-hall/wall_*.jpg`; aerials turned to the axes, all five years: `~/scratch/stone-row-b/air/lincoln-hall_all_*.jpg`.

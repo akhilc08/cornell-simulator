@@ -1,0 +1,1200 @@
+# The words on the cards. One block per place, blank line between blocks. build.py turns this into web/public/data/places.json.
+#   slug | name | kind | area | rank          kind and area: see docs/notes/experience.md. rank 1 landmark, 2 major, 3 minor
+#   aka   other names, separated by ;         year  text to print | number for sorting        by  architect, sculptor, builder
+#   at    east north, campus metres (buildings take theirs from data/refs/index.json)         osm  ids
+#   text  one or two sentences, true and exact                                               src  key: what it proves; next key: ...
+#   check something still to be confirmed. No card with a check line is finished.
+# Sources: fac:NNNN is the university's own facility record (archived copy), every other key is in sources.json.
+
+# ---------------------------------------------------------------- Arts Quad
+
+mcgraw-tower | McGraw Tower | building | arts-quad | 1
+aka: Clock Tower; Library Tower; Libe Tower; Cornell Chimes
+year: 1891 | 1891
+by: William Henry Miller
+text: The chime began as nine bells, rung from a temporary scaffold on this spot on opening day in 1868. There are 21 now, up 161 steps. In October 1997 a real pumpkin appeared on the tip of the spire and stayed 158 days; who put it there has never been confirmed.
+src: fac:2010 architect, scaffold on this site; tower year, height, steps, bells; chimesmuseum nine bells on opening day; pumpkinbook pumpkin, 158 days, real
+
+uris-library | Uris Library | building | arts-quad | 1
+aka: University Library; Libe; A. D. White Reading Room
+year: 1891 | 1891
+by: William Henry Miller
+text: Cornell's first library building, stepped down the edge of the slope. Andrew White gave it 30,000 of his own books, and the three tiers of cast-iron stacks put up to hold them are still in the reading room that has his name.
+src: fac:2010 architect, White's 30,000 books; miller opened October 1891, slope, cast-iron stacks
+
+morrill-hall | Morrill Hall | building | arts-quad | 1
+aka: South University
+year: 1868 | 1868
+by: Harlow M. Wilcox and Cyrus K. Porter
+text: The first building on campus. The charter required the university to be open by October 1868, so there were two years to build it, in local bluestone trimmed with Medina sandstone.
+src: fac:2001 begun 1866, architects, stone, deadline of October 1868; sah locally quarried bluestone; list 1868
+
+mcgraw-hall | McGraw Hall | building | arts-quad | 1
+year: 1872 | 1872
+by: Archimedes N. Russell
+text: Its tower was the first on campus and carried the chimes until the library was built. In January 1880 an arc lamp was lit up there, another over Sage Chapel, and the light was seen for miles: the first outdoor electric lighting anywhere, the university says.
+src: fac:2003 architect, first tower; namesakes2 opened 1872, chimes 1873 to 1891; lights arc lamps, January 1880, seen for miles
+
+white-hall | White Hall | building | arts-quad | 1
+aka: North University
+year: 1869 | 1869
+by: Harlow M. Wilcox and Cyrus K. Porter
+text: A twin of Morrill Hall, called North University until 1883. The three stone halls turn their best side to the valley because a grand terrace was planned out there. It was never built.
+src: fac:2002 architects, names, terrace; list 1866 to 1869; tremel halls face the grand terrace
+
+tjaden-hall | Olive Tjaden Hall | building | arts-quad | 2
+aka: Franklin Hall; Tjaden Experimental Gallery
+year: 1883 | 1883
+by: Charles Babcock
+text: Built for chemistry and physics and named for Benjamin Franklin; the heads on the red walls are scientists, Ampère, Galileo and Newton among them. Since 1980 it has been named for Olive Tjaden, who entered Cornell at 15 and went on to design more than 2,000 buildings.
+src: fac:2007 architect, red stone, plaques; byways opened 1883, faces of scientists; namesakes1 chemistry and physics, Tjaden, 1980
+
+sibley-hall | Sibley Hall | building | arts-quad | 1
+aka: Sibley Dome; East Sibley; West Sibley
+year: 1870 to 1902 | 1870
+by: Archimedes N. Russell, Charles F. Osborne and Arthur N. Gibb
+text: Built in three goes: the west wing in 1870, the east wing in 1894 and the dome that joins them in 1902. The dome was going to be a tower until an auditorium was put under it.
+src: fac:2004 dates, architects, tower turned into a dome
+
+rand-hall | Rand Hall | building | arts-quad | 2
+aka: Mui Ho Fine Arts Library; Fine Arts Library
+year: 1911 | 1911
+by: Gibb and Waltz; library by Wolfgang Tschapeller, 2019
+text: Put up as the engineers' machine shop, a steel frame with more glass than brick. Since 2019 its two upper floors have been one room, with shelves for 125,000 books hanging from the ceiling.
+src: fac:2017 year, architects, steel frame and windows; list machine shop; rand19 library, architect, volumes, suspended stacks
+
+milstein-hall | Milstein Hall | building | arts-quad | 1
+year: 2011 | 2011
+by: OMA, Rem Koolhaas
+text: One studio floor for 200 architecture students, under a roof planted with sedum, joins Sibley to Rand and reaches out across University Avenue. Koolhaas called it "a miracle box, which at first sight seems very straightforward."
+src: sah 2011, architects; milstein06 quotation, over University Avenue; milstein12 roof, 200 students, joins Rand and Sibley
+
+lincoln-hall | Lincoln Hall | building | arts-quad | 2
+year: 1888 | 1888
+by: Charles Babcock
+text: Red stone in front, brick behind, to save money. The state weather bureau had the fourth floor and flew the forecast from a pole on the roof: a white flag for fair, a blue one for rain or snow.
+src: fac:2008 year, architect, brick at the back; signalpole weather bureau, flags
+
+goldwin-smith-hall | Goldwin Smith Hall | building | arts-quad | 1
+aka: Dairy Building; Temple of Zeus
+year: 1893 and 1905 | 1905
+by: Carrère and Hastings; north end by Charles F. Osborne
+text: The north end is older than the rest. It was the Dairy Building of 1893, placed close to the barn so that the milk had a short trip. The portico of the main hall looks straight through the gap between Morrill and McGraw to the valley.
+src: fac:2013 dates, architects, dairy, milk, view through the gap; klarman13 opened 1905
+
+klarman-hall | Klarman Hall | building | arts-quad | 2
+aka: Temple of Zeus
+year: 2016 | 2016
+by: Koetter, Kim and Associates
+text: The first new building for the humanities on central campus since Goldwin Smith Hall opened in 1905. The two share a glass-roofed court. A time capsule under the plaza on Feeney Way holds playlists and short stories by students, to be left alone for fifty years.
+src: klarman13 first since 1905, architects, glass roof; klarman16 dedicated May 2016, atrium; timecaps time capsule
+
+stimson-hall | Stimson Hall | building | arts-quad | 2
+year: 1903 | 1903
+by: William Henry Miller
+text: Built for the medical college and named for the doctor who argued for one, Lewis Stimson. It is half of what Miller drew; the second half of a U-shaped building was never started.
+src: fac:2011 year, architect, Stimson, unbuilt half
+
+olin-library | Olin Library | building | arts-quad | 1
+aka: Kroch Library; Libe Cafe; Rare and Manuscript Collections
+year: 1961 | 1961
+by: Warner, Burns, Toan and Lunde
+text: It replaced Boardman Hall, the old law school, and has pieces of Boardman's carved stone built into its ground floor. The zigzag along the roof was taken from the pattern on the tower next door.
+src: fac:2047 architect, Boardman stone and sculpture, chevron from McGraw Tower; olin50 opened 1961; miller Boardman, law school
+
+johnson-museum | Herbert F. Johnson Museum of Art | building | arts-quad | 1
+aka: Johnson Museum; Cosmos
+year: 1973 | 1973
+by: I. M. Pei
+text: A narrow tower and a bridge of rooms with open air between them, so as not to wall off the lake. On the ceiling of that open floor nearly 12,000 small lights drift like stars: Cosmos, by Leo Villareal, made in 2012 with Carl Sagan in mind.
+src: johnson50 Pei, Cosmos, 12,000 LEDs, 2012, Sagan; pei07 opened 1973; jmwiki tower and bridge, view of the lake
+
+# ---------------------------------------------------------------- Central campus
+
+sage-chapel | Sage Chapel | building | central | 1
+aka: Sage Chapel Crypt; Antechapel
+year: 1875 | 1875
+by: Charles Babcock
+text: Built of brick, not stone, it cost less than half as much as Morrill Hall. A slab of more than 700 pounds in the side chapel covers a crypt where more than a dozen people lie, among them Ezra and Mary Ann Cornell, Andrew White and Jennie McGraw.
+src: fac:2005 architect; earlesage opened June 1875, brick instead of stone, cost; sagecrypt slab, crypt, names
+
+barnes-hall | Barnes Hall | building | central | 1
+year: 1888 | 1888
+by: William Henry Miller
+text: Miller drew it twice, once Gothic to match Sage and once Romanesque, and the newer fashion won. It was the first building in the country put up for a college Christian Association.
+src: fac:2009 architect, two plans, first for a Christian Association; list 1887 to 1888
+
+cornell-store | The Cornell Store | building | central | 3
+aka: Campus Store; Bookstore
+year: 1970 | 1970
+by: Earl R. Flansburgh
+text: A shop under a lawn, to keep the ground between Sage Chapel and Barnes Hall open. The lawn came out higher than it was drawn, because digging into the rock cost too much.
+src: fac:2088 year, architect, lawn on the roof, floor raised to save on rock
+
+willard-straight-hall | Willard Straight Hall | building | central | 1
+aka: The Straight; Student Union; Cornell Cinema; Okenshields
+year: 1925 | 1925
+by: Delano and Aldrich
+text: Willard Straight's will asked his wife Dorothy to do something to make Cornell "a more human place"; this student union was her answer. Women had their own door on the south side, still marked by a carved flower. In April 1969 members of the Afro-American Society occupied the building for 36 hours, in protest over racism on campus.
+src: fac:2020 architects, two entrances; straight will, opening date, flower, April 1969
+
+day-hall | Day Hall | building | central | 2
+year: 1947 | 1947
+by: Frederick L. Ackerman
+text: The administration building. It was folded into a tight block around a small court to leave the creek beside it, and the ground along it, as they were.
+src: fac:2026 year, architect, plan and creek
+
+sage-hall | Sage Hall | building | central | 1
+aka: Sage College; Johnson School; Johnson Graduate School of Management
+year: 1875 | 1875
+by: Charles Babcock
+text: The first residence for women at Cornell. Ezra Cornell sealed a letter in the cornerstone that was said to explain the failure of the experiment, should it fail. When it was opened in 1997 the danger he had in mind turned out to be "sectarian strife."
+src: fac:3002 architect; timecaps cornerstone, letter, first residence for women, opened 1997; list 1875
+
+statler-hotel | Statler Hotel | building | central | 2
+year: 1989 | 1989
+by: David Sheffield
+text: A working hotel of 153 rooms that is also a classroom: more than 200 students of the hotel school work in it. The idea was first put forward in 1923.
+src: statler opened March 1989, rooms, students, proposal of 1923; list architect
+
+statler-hall | Statler Hall | building | central | 3
+aka: Nolan School of Hotel Administration; Alice Statler Auditorium
+year: 1949 | 1949
+by: Holabird, Root and Burgee
+text: The hotel school began in 1922 as a department inside home economics and got its own building here in 1949, one of the first on campus with no historical dress at all.
+src: fac:2033 year, architects, early postwar modern; humec department of 1922
+
+ives-hall | Ives Hall | building | central | 2
+aka: ILR School; Catherwood Library; School of Industrial and Labor Relations
+year: 1938 to 1998 | 1962
+by: William Haugaard; Coffin and Coffin
+text: The stone wing was part of the veterinary school: look for ram's heads in the glass beside the door and small animals carved above it. Labor relations moved in in 1962, after 17 years in barracks and a Quonset hut.
+src: fac:1003 1938 wing, architect, ram's heads, carvings; fac:1008 1962 wing, architects; fac:1009 1998; ilr moved 1962, barracks
+
+uris-hall | Uris Hall | building | central | 2
+aka: Ol' Rusty; Brain Collection; Wilder Brain Collection
+year: 1973 | 1973
+by: Gordon Bunshaft, Skidmore, Owings and Merrill
+text: The bare steel frame is meant to rust, just once, and then stop; students call it Ol' Rusty. Eight brains stand in jars on the second floor, left from the hundreds that Professor Burt Wilder began to collect in 1889.
+src: fac:2087 year, architect, weathering steel; rusty nickname; brains collection of 1889, eight on show
+
+ad-white-house | Andrew Dickson White House | building | central | 1
+aka: A. D. White House; Society for the Humanities
+year: 1874 | 1874
+by: William Henry Miller and Charles Babcock
+text: Cornell's first president built it for himself and lived here until he died in 1918. Faculty houses once lined the whole avenue. This is the only one left.
+src: fac:2006 year, architects; adwhouse White lived there to 1918; cayheights last of the houses on East Avenue
+
+big-red-barn | Big Red Barn | building | central | 2
+year: 1874 | 1874
+text: The carriage house behind Andrew White's villa. The stalls came out in 1956, when it was turned into a meeting place for alumni; graduate students have it now.
+src: fac:2040 year, stalls, alumni 1956, graduate student center; adwhouse carriage house
+
+rockefeller-hall | Rockefeller Hall | building | central | 2
+year: 1904 | 1904
+by: Carrère and Hastings
+text: By the architects of classical Goldwin Smith Hall, just down the hill, and set exactly on its center line. Here they used red brick and wood panels.
+src: fac:2014 year, architects, materials, centered on Goldwin Smith
+
+clark-hall | Clark Hall | building | central | 3
+year: 1965 | 1965
+by: Warner, Burns, Toan and Lunde
+text: Physics. In a corner of the third-floor teaching lab sits the hand-built dynamo that lit the first arc lamps on campus in 1880.
+src: fac:2082 year, architects; lights dynamo in Clark Hall lab
+
+physical-sciences-building | Physical Sciences Building | building | central | 2
+year: 2010 | 2010
+by: Koetter, Kim and Associates
+text: It was fitted into the gap between Rockefeller Hall and Baker Laboratory so that chemists and physicists in four older buildings could walk to each other indoors.
+src: klarman13 architects; koetter completed 2010; psb07 place, links four buildings
+
+baker-laboratory | Baker Laboratory | building | central | 2
+year: 1921 | 1921
+by: Gibb and Day
+text: The chemistry building, one of the first on campus in reinforced concrete, behind a face of local stone. George F. Baker, the New York banker who paid for it, had not gone to Cornell.
+src: fac:2019 year, architects, reinforced concrete, Baker; list not an alumnus
+
+olin-chemistry | Olin Chemistry Research Laboratory | building | central | 3
+year: 1967 | 1967
+by: Wank, Adams and Slavin
+text: Seven stories of laboratories and no front door. The way in is through Baker Laboratory.
+src: fac:2083 year, architects, no entrance of its own
+
+space-sciences | Space Sciences Building | building | central | 3
+aka: Carl Sagan Institute; Astronomy
+year: 1967 | 1967
+by: The Ballinger Company
+text: The astronomers' building. Steve Squyres ran the science of the Mars rovers Spirit and Opportunity from Cornell. Both were built to last 90 days; Opportunity went on for 15 years.
+src: list year, architects; astro astronomy at Space Sciences; squyres rovers, 90 days, 15 years
+
+bailey-hall | Bailey Hall | building | central | 1
+year: 1912 | 1912
+by: Edward B. Green
+text: The largest auditorium on campus, by a Buffalo architect of the class of 1878. It held 1,948 until the seats were made more comfortable in 2006, and now holds 1,324.
+src: fac:1024 year, architects; bailey06 seats, architect; list largest auditorium
+
+malott-hall | Malott Hall | building | central | 3
+year: 1963 | 1963
+by: Warner, Burns, Toan and Lunde
+text: A plain box behind concrete columns as thin as fins. It was built for the business school; mathematics has it now.
+src: fac:2081 year, architects, columns; sneewiki business school, mathematics
+
+anabel-taylor-hall | Anabel Taylor Hall | building | central | 2
+aka: Cornell United Religious Work; Durland Alternatives Library
+year: 1953 | 1953
+by: Starrett and Van Vleck
+text: The home of Cornell United Religious Work, the first interfaith program at an American college. The memorial to Cornellians who died in the Second World War is inside the tower.
+src: fac:2038 year, architects, memorial; earlesage first collegiate interfaith program
+
+myron-taylor-hall | Myron Taylor Hall | building | central | 1
+aka: Cornell Law School; Hughes Hall; Jane Foster Library
+year: 1932 | 1932
+by: Jackson, Robertson and Adams
+text: The law school. The reading room has the tall windows near the street and the moot court is in the long wing; the limestone carvings all around refer to the law.
+src: fac:2021 year, architects, reading room, moot court, carvings
+
+cornell-health | Cornell Health | building | central | 3
+aka: Gannett Health Services
+year: 2017 | 2017
+by: Chiang O'Brien
+text: The student clinic, doubled in size in 2017 for a student body that had itself doubled since the first one opened in the 1950s. Grace Chiang, one of the architects, took her degrees here in 1980 and 1981.
+src: health17 opening, size, first clinic, Chiang; portfolio architects, 2017
+
+telluride-house | Telluride House | building | central | 3
+year: 1910 | 1910
+by: William H. Lepper
+text: The students who live here pay no rent and run the house themselves. Richard Feynman stayed for a while; in 1960 Frances Perkins, Franklin Roosevelt's labor secretary, was the first woman to move in.
+src: cbta room and board, self-government, 1910; telluride architect, Feynman, Perkins 1960; ilr Perkins first woman
+
+olin-hall | Olin Hall | building | engineering | 2
+aka: Chemical Engineering; Robert F. Smith School
+year: 1941 | 1941
+by: Shreve, Lamb and Harmon
+text: By the architects of the Empire State Building. The dean of engineering would not have Gothic, which he thought had nothing to do with a modern science, and got brick, stone and long strips of window.
+src: fac:2024 year, architects, dean's objection, materials; esb Empire State Building
+
+carpenter-hall | Carpenter Hall | building | engineering | 2
+aka: Engineering Library
+year: 1956 | 1956
+by: Perkins and Will
+text: The low one on the quad: two stories on piers of local stone, partly open underneath, with strips of window between limestone panels.
+src: fac:2042 year, architects, two stories, piers, loggia, panels
+
+duffield-hall | Duffield Hall | building | engineering | 1
+aka: NanoScale Facility; Cornell NanoScale Science and Technology Facility
+year: 2004 | 2004
+text: Behind the glass is a clean room of 17,000 square feet, where everybody wears a suit because a flake of skin is larger than the things being made. The atrium in front of it never closes.
+src: fac:2000 year; nano25 clean room, suits, size; vtour atrium open day and night, 2004
+
+phillips-hall | Phillips Hall | building | engineering | 2
+year: 1955 | 1955
+by: Perkins and Will
+text: Electrical engineering, and the first of the long plain halls that gave the engineers a quad of their own in the 1950s.
+src: list architects, 1955; fac:2043 dates of Phillips, Upson and Hollister
+
+upson-hall | Upson Hall | building | engineering | 2
+year: 1956, refaced 2017 | 1956
+by: Perkins and Will; new facade with LTL Architects
+text: The firm that drew it in the 1950s, founded by two Cornell graduates, came back sixty years later to take its walls off. The new ones are terra cotta in three profiles, changing from floor to floor like the layers of rock in the gorges.
+src: fac:2045 year, architects; upson18 founders, new terra cotta; upsonltl three profiles, rock strata; portfolio 2017
+
+gates-hall | Bill and Melinda Gates Hall | building | engineering | 1
+aka: Gates Hall; Computer Science; Information Science
+year: 2014 | 2014
+by: Morphosis, Thom Mayne
+text: The rippling metal scales on the outside do nothing at all; they are there to be looked at. The computer scientists had spent years in dark rooms and asked the architects for one thing: "light, light, light."
+src: gates opened January 2014, architects, scales are decorative, quotation
+
+cis-building | Computing and Information Science Building | building | engineering | 2
+aka: Bowers CIS; Cornell Bowers; Hoy Field
+year: 2025 | 2025
+by: Leers Weinzapfel Associates
+text: It stands on Hoy Field, where Cornell played baseball for a hundred years. The visitors included Lou Gehrig for Columbia and George H. W. Bush for Yale.
+src: cis25 opened August 2025; cis22 architects, Hoy Field, Gehrig and Bush; portfolio architects, 2025
+
+rhodes-hall | Rhodes Hall | building | engineering | 2
+aka: Theory Center; Bill Nye Solar Noon Clock
+year: 1990 | 1990
+by: Gwathmey Siegel
+text: Bill Nye, class of 1977, noticed a blank concrete circle where a clock ought to be, and gave the building one. The small disc under the 12 lights up when the sun is highest, which is hardly ever at noon.
+src: fac:2051 year, architects; solarclock clock, 2011, disc, solar noon
+
+hollister-hall | Hollister Hall | building | engineering | 2
+year: 1957 | 1957
+by: Perkins and Will
+text: Civil engineering. Each hall of the new quad had panels of its own color between the windows: red here, yellow on Upson, blue-green on Grumman.
+src: fac:2046 year, architects, red panels; fac:2045 yellow; fac:2043 blue-green
+
+snee-hall | Snee Hall | building | engineering | 2
+aka: Geology; Heasley Mineralogy Museum; Earth and Atmospheric Sciences
+year: 1984 | 1984
+by: Perkins and Will
+text: Earth sciences. The mineral museum in the lobby has a gold nugget in a case of its own, and a dark corner where plain-looking stones glow under ultraviolet light.
+src: list architects; sneenews year, museum, nugget, ultraviolet
+
+kimball-hall | Kimball Hall | building | engineering | 3
+aka: Thurston Hall
+year: 1951 | 1951
+by: Shreve, Lamb and Harmon
+text: The east end of Thurston Hall. The two were built together in 1951, before the rest of the engineering quad.
+src: list year, architects, pavilion of Thurston Hall; fac:2070 same architects
+
+bard-hall | Bard Hall | building | engineering | 3
+year: 1963 | 1963
+by: Shreve, Lamb and Harmon
+text: Materials science, on the end of Thurston Hall, sized to balance Kimball Hall at the other end.
+src: fac:2070 year, architects, balance
+
+ward-center | Ward Center | building | engineering | 3
+aka: Ward Laboratory of Nuclear Engineering
+year: 1963 | 1963
+by: Vitro Engineering Company
+text: A small nuclear reactor ran here from January 1962 to June 2002. By the end professors were using it for 226 hours a year.
+src: fac:2061 year, engineers; ward01 switched on January 1962, 226 hours; ward03 shut down June 30, 2002
+
+# ---------------------------------------------------------------- Athletics
+
+barton-hall | Barton Hall | building | athletics | 1
+aka: Drill Hall; New York State Armory; Wortham Military Museum
+year: 1915 | 1915
+by: Lewis F. Pilcher
+text: A drill hall for the cadet corps, still the widest room at Cornell, now with a running track in it. The Grateful Dead played here on May 8, 1977. The crowd came out into a snowstorm, and the tape is in the Library of Congress registry of recordings.
+src: fac:1001 year, architect, largest clear span; namesakes2 drill hall; dead77 concert, snow, registry; bartonwiki track
+
+teagle-hall | Teagle Hall | building | athletics | 2
+year: 1951 | 1951
+by: Rogers and Butler
+text: A pool, gymnastics rooms and indoor tanks where the crews can row all winter. A tunnel under Garden Avenue joins it to Barton Hall.
+src: fac:2611 year, architects, tunnel; teagle pool, tanks, gymnastics
+
+lynah-rink | Lynah Rink | building | athletics | 2
+year: 1957 | 1957
+text: The first game was professional: the New York Rangers against Rochester on March 21, 1957. The air is kept at 41 degrees and the ice at 16, and there are 4,267 seats.
+src: lynah first game, temperatures, seats, donor
+
+bartels-hall | Bartels Hall | building | athletics | 2
+aka: Newman Arena; Field House; Lindseth Climbing Center; Ramin Room
+year: 1990 | 1990
+by: Gwathmey Siegel
+text: Basketball moved here from Barton Hall. So did the climbers, whose first wall was scavenged plywood with rocks glued to it, in a condemned polo arena.
+src: fac:2631 year, architects; coe climbing wall of 1990, plywood wall in the old Oxley arena; bartonwiki basketball
+
+schoellkopf-hall | Schoellkopf Memorial Hall | building | athletics | 2
+aka: Hall of Fame Room
+year: 1913 | 1913
+by: Gibb and Waltz
+text: Henry Schoellkopf played football here, coached here and died at 32. His friend Willard Straight paid for this hall, and twelve years later had one of his own.
+src: list year, architects; hschoell age, coach; schoellkopf Straight's gift
+
+schoellkopf-crescent | Schoellkopf Field | building | athletics | 1
+aka: The Crescent; Football Stadium
+year: 1915 and 1924 | 1915
+by: Gavin Hadden (Crescent)
+text: The field opened in October 1915, and Cornell won every game that season. The curved stand came in 1924, on arches, shaped so that more people sit near the middle of the field.
+src: schoellkopf 1915, Crescent 1924; hadden designer, seats between the goal lines; bear15 undefeated 1915; list arches
+
+# ---------------------------------------------------------------- Collegetown
+
+schwartz-center | Schwartz Center for the Performing Arts | building | collegetown | 1
+aka: Theatre; Performing and Media Arts
+year: 1988 | 1988
+by: James Stirling and Michael Wilford
+text: Drama, dance and film, laid out as if it were a small Italian church and town: a bell tower, a nave, an octagon like a baptistery, and a long loggia over the gorge.
+src: fac:2016 year, architects, church, loggia
+
+cascadilla-hall | Cascadilla Hall | building | collegetown | 2
+aka: Cascadilla Place
+year: 1866 | 1866
+by: Nichols and Brown
+text: Older than the university. Ezra Cornell and others built it as a water-cure sanitarium and a school for women doctors, which was Dr. Samantha Nivison's idea. The business failed, and the first students and professors moved in instead.
+src: fac:3001 year, architects, Nivison, school, failure; collegetown used as university housing
+
+sheldon-court | Sheldon Court | building | collegetown | 2
+year: 1903 | 1903
+by: Henry Wilkinson
+text: A private dormitory for men, built by a graduate and his father: electric desk lamps, a telephone in every room and fireplaces in most suites, for $150 a year.
+src: sheldon year, architect, builders, price, fittings
+
+# ---------------------------------------------------------------- West Campus
+
+war-memorial | War Memorial | building | west | 1
+aka: McFaddin Hall; Army Tower; Navy Tower; Memorial Cloister
+year: 1928, dedicated 1931 | 1931
+by: Charles Z. Klauder, on an idea of F. Ellis Jackson
+text: An Army tower, a Navy tower and a cloister between them, on a line that runs straight up the hill to McGraw Tower. The 264 Cornellians who died in the First World War are named inside, and over each window is a battle they fought in.
+src: fac:3013 architect, Jackson, axis, battles; memorials May 23, 1931, 264 names; warmem names of the towers
+
+lyon-hall | Lyon Hall | building | west | 1
+aka: Lyon Tower; Lyon and McFaddin
+year: 1928 | 1928
+by: Charles Z. Klauder
+text: A dormitory for women on what was once the men's campus. The top three floors of the tower beside it were made for a secret society, Quill and Dagger.
+src: fac:3011 year, architect; fac:3013 Quill and Dagger; balch residence for women
+
+founders-hall | Founders Hall | building | west | 2
+year: 1914 | 1914
+by: Day and Klauder
+text: The second of the Gothic dormitories. They were built one at a time as money came in, each as a set of small houses for 16 to 30 students.
+src: fac:3005 year, architects, second, size of the houses
+
+mennen-hall | Mennen Hall | building | west | 2
+year: 1931 | 1931
+by: Charles Z. Klauder
+text: The last of the Gothic dormitories. William Mennen, who ran the family firm, and his sister Elma gave it in memory of their parents.
+src: fac:3014 year, architect; namesakes1 Mennen, donors; list last of the Gothic halls
+
+baker-tower | Baker Tower | building | west | 1
+aka: Baker Dormitories
+year: 1913 | 1913
+by: Day and Klauder
+text: The first of the Gothic dormitories. Ralph Adams Cram planned the hillside as a walled college, and Day and Klauder, who worked for Princeton as well, drew every building of it until 1931.
+src: list year, architects; fac:3005 Cram, Day and Klauder, Princeton, 1931, Founders was second
+
+boldt-hall | Boldt Hall and Boldt Tower | building | west | 2
+year: 1921 and 1928 | 1921
+by: Charles Z. Klauder
+text: Named for George Boldt, the hotelier who ran the first Waldorf-Astoria. A block of red sandstone from that hotel is set into the south wall of the tower.
+src: westwiki dates, Boldt, sandstone block; list architect
+
+north-baker-hall | North Baker Hall | building | west | 2
+year: 1915 | 1915
+by: Day and Klauder
+text: Half of a pair, turned 45 degrees from everything else on the slope so that the two of them make a small court.
+src: westwiki year, architects; fac:3005 architects
+
+south-baker-hall | South Baker Hall | building | west | 2
+year: 1915 | 1915
+by: Day and Klauder
+text: The other half of the pair. Like all the Gothic halls it is local bluestone, with limestone from Indiana around the windows.
+src: westwiki year, architects; fac:3005 stone
+
+becker-house | Carl Becker House | residence | west | 3
+year: 2005 | 2005
+by: KieranTimberlake
+text: Named for the historian Carl Becker, who taught here from 1917 to 1941 and gave the university the phrase it still quotes about itself: "freedom and responsibility."
+src: westdone 2005; beckerhist dates, phrase; ktwest architects
+
+bethe-house | Hans Bethe House | residence | west | 3
+year: 2007 | 2007
+by: KieranTimberlake
+text: Named for the physicist who worked out how the sun shines. Hans Bethe came to Cornell in 1935 and was still on the faculty when he died in 2005.
+src: westdone 2007; namesakes1 Bethe, 1935 to 2005, Nobel Prize; ktwest architects
+
+cook-house | Alice Cook House | residence | west | 3
+year: 2004 | 2004
+by: KieranTimberlake
+text: The first of the five new houses. Alice Cook taught labor relations, and in the 1960s she sat down in the all-male room of the faculty club and ordered lunch.
+src: westdone 2004; namesakes1 faculty club; ktwest architects
+
+keeton-house | William Keeton House | residence | west | 3
+year: 2008 | 2008
+by: KieranTimberlake
+text: Named for the biologist William Keeton. In 1971 he reported that homing pigeons with small magnets on their backs lose their way when the sky is overcast; people have argued about it since.
+src: westdone 2008; keetonp experiment; keetonr later doubt; ktwest architects
+
+rose-house | Flora Rose House | residence | west | 3
+year: 2008 | 2008
+by: KieranTimberlake
+text: The last of the five. Flora Rose wrote to Cornell and Stanford because neither taught home economics and, "in my reforming mood, I decided that they should." In 1911 she and Martha Van Rensselaer became Cornell's first women full professors.
+src: westdone completed 2008, opened 2009; humec quotation, 1911; ktwest architects
+
+noyes-center | Noyes Community Recreation Center | building | west | 3
+year: 2007 | 2007
+by: KieranTimberlake
+text: The gym and common rooms of West Campus. An older Noyes Center of 1966 stood here among six brick dormitories, all of them gone.
+src: list year, architect, old building; westwiki six University Halls, 1966
+
+llenroc | Llenroc | building | west | 1
+aka: Delta Phi; Ezra Cornell's villa
+year: 1867 to 1875 | 1875
+by: Nichols and Brown
+text: Cornell spelled backward. Ezra Cornell died in 1874 with this villa unfinished; his own motto, "True and Firm," is carved over the door. His daughters sold it to the Delta Phi fraternity in 1911.
+src: list architects, years; ezrabio unfinished in 1874; llenrocorg motto, sale of 1911
+
+# ---------------------------------------------------------------- Ag Quad and the science halls
+
+mann-library | Mann Library | building | ag | 1
+year: 1953 | 1953
+by: Cornelius White
+text: The library of agriculture and life sciences closes the far end of the Ag Quad. The vending machine in the lobby sells apples.
+src: fac:1027 year, architect, end of the quad; things161 apple machine
+
+warren-hall | Warren Hall | building | ag | 2
+year: 1933 | 1933
+by: William Haugaard
+text: Agricultural economics. The doors are sheathed in bronze. In the fall of 1945 the new school of labor relations started here, with a library of one book: a dictionary.
+src: fac:1026 year, architect, bronze doors; ilr Warren Hall 1945, one-volume library
+
+roberts-hall | Roberts Hall | building | ag | 2
+year: 1990 | 1990
+by: Gwathmey Siegel
+text: The second of its name. The first Roberts Hall and its two neighbors opened the state college of agriculture in 1906; they came down between 1986 and 1990, over the protests of local preservationists.
+src: list year, architects; robertswiki dates, demolition, protest
+
+kennedy-hall | Kennedy Hall | building | ag | 2
+aka: Call Alumni Auditorium; Trillium
+year: 1990 | 1990
+by: Gwathmey Siegel
+text: It stands where Stone Hall stood until February 1986, when the wreckers were quicker than the injunction that was meant to stop them.
+src: list year, architects; robertswiki Stone Hall, February 1986, injunction
+
+bradfield-hall | Bradfield Hall | building | ag | 1
+year: 1969 | 1969
+by: Ulrich Franzen
+text: At 166 feet the tallest building at Cornell and in the county. It has almost no windows below the top floor, and the weather scientists have the top floor.
+src: fac:1028B architect, windows only at the top; sah 166 feet, tallest; namesakes1 completed 1969, meteorology on top
+
+plant-science | Plant Science Building | building | ag | 2
+aka: Bailey Conservatory
+year: 1930 | 1930
+by: Sullivan Jones
+text: The largest building on the quad. The glasshouse beside it on Tower Road holds plants from the tropics for teaching, and some fossils of plants are in the first-floor corridor.
+src: fac:1022 year, architect, largest on the quad; consv conservatory, fossils
+
+comstock-hall | Comstock Hall | building | ag | 3
+year: 1985 | 1985
+by: Levatich and Hoffman
+text: Insects. Named for John Henry Comstock and for Anna Botsford Comstock, the scientific illustrator who became the first woman on the Cornell faculty.
+src: fac:1081 year, architects; namesakes2 Comstocks, entomology
+
+corson-mudd | Corson and Mudd Halls | building | ag | 3
+year: 1982 | 1982
+by: Hugh Stubbins
+text: Two biology buildings around a four-story atrium, with 128 laboratories inside and greenhouses on the roof.
+src: list architect, dedication of 1982, atrium, laboratories, greenhouses
+
+weill-hall | Weill Hall | building | ag | 1
+year: 2008 | 2008
+by: Richard Meier
+text: Meier graduated from Cornell in 1957 and came back fifty years later to build this: white aluminum squares outside, white walls inside, and a dark granite floor.
+src: weill year, architect, panels, granite floor
+
+biotechnology-building | Biotechnology Building | building | ag | 3
+year: 1986 | 1986
+by: Davis, Brody
+text: Its long porch looks out over what were the alumni playing fields.
+src: fac:1018 year, architects, loggia above Alumni Fields
+
+caldwell-hall | Caldwell Hall | building | ag | 2
+year: 1913 | 1913
+by: Green and Wicks
+text: One of the few left of the first agricultural college, buff brick under broad eaves. The brick courses at the bottom are set in and out so that they look like clapboards.
+src: fac:1025 year, architects, brickwork, eaves
+
+martha-van-rensselaer-hall | Martha Van Rensselaer Hall | building | ag | 2
+aka: MVR; College of Human Ecology
+year: 1933 | 1933
+by: William Haugaard
+text: Eleanor Roosevelt lobbied Albany for the money. It opened the year after the death of Martha Van Rensselaer, who had started home economics at Cornell in 1900 with a course by mail for farmers' wives.
+src: fac:1015A year, architect; humec founding by mail, Roosevelt, death in 1932
+
+human-ecology-building | Human Ecology Building | building | ag | 2
+year: 2011 | 2011
+by: Gruzen Samton
+text: It sits on top of a garage for 290 cars and faces the lake. A ten-foot time capsule lies under a glass panel in the lobby floor.
+src: fac:1011 year; heb12 architects, garage, lake; heb08 290 cars; timecaps capsule
+
+savage-hall | Savage and Kinzelberg Halls | building | ag | 3
+year: 1948 | 1948
+by: Skidmore, Owings and Merrill
+text: Built for the study of nutrition, by the same architects and at the same time as the physicists' Newman Laboratory next door.
+src: fac:2032 year, architects, Newman; sneewiki nutrition
+
+fernow-hall | Fernow Hall | building | ag | 2
+year: 1915 | 1915
+by: Green and Wicks
+text: Built for forestry. Cornell had opened the first forestry college in North America in 1898; five years later the governor cut off its money, after a quarrel over clear-cutting in the Adirondacks.
+src: fac:1029 year, architects; fernowwiki first college, 1898, 1903, clear-cutting
+
+rice-hall | Rice Hall | building | ag | 3
+year: 1912 | 1912
+by: Green and Wicks
+text: Built for the study of poultry. The brick of the ground floor is laid in and out so that it looks like clapboard.
+src: fac:1040 year, architects, poultry, brickwork
+
+emerson-hall | Emerson Hall | building | ag | 3
+year: 1968 | 1968
+by: Ulrich Franzen
+text: The low half of the Bradfield group, for plant breeders and soil scientists.
+src: fac:1028E year; fac:1028B architect
+
+central-heating-plant | Central Heating Plant | building | ag | 3
+aka: Central Energy Plant; Combined Heat and Power Plant
+year: |
+text: Steam for the whole campus comes from here, some of it through pipes that are 110 years old. The plant burned coal until March 2011.
+src: energy coal ended March 2011; heat26 steam pipes 110 years old
+
+# ---------------------------------------------------------------- North Campus
+
+risley-hall | Risley Hall | building | north | 1
+aka: Prudence Risley Residential College
+year: 1913 | 1913
+by: William Henry Miller
+text: The first Cornell building across Fall Creek, and for fifteen years the only one. No two rooms are alike, and the dining hall is a smaller copy of the one at Christ Church, Oxford.
+src: fac:3003 year, architect; risley first north of the creek, alone for fifteen years, Christ Church, rooms
+
+balch-hall | Balch Hall | building | north | 1
+year: 1929 | 1929
+by: Frederick L. Ackerman
+text: Four houses joined around courts and an archway, "dedicated to perpetual use as residential halls for women students" by a plaque that still holds. Ruth Bader Ginsburg lived here for two years; panels from her room are in a second-floor lounge.
+src: fac:3009 year, architect; balch plaque, four units, Ginsburg
+
+clara-dickson-hall | Clara Dickson Hall | building | north | 2
+year: 1946 | 1946
+text: Named for Andrew White's mother. Its wings are numbered Dickson V and Dickson VI because it was meant to be more of Balch Hall, which has four.
+src: fac:3018 year; list White's mother; balch why the wings are V and VI
+
+mary-donlon-hall | Mary Donlon Hall | building | north | 2
+year: 1961 | 1961
+by: Von Storch and Burkavage; Beardsley and Beardsley
+text: A triangle, to give as many rooms as possible an outside wall. Named for Judge Mary Donlon of the class of 1920.
+src: fac:3026 year; northwiki architects, plan, Donlon
+
+robert-purcell | Robert Purcell Community Center | building | north | 2
+aka: RPCC; North Campus Union
+year: 1970s | 1971
+by: Gyo Obata
+text: The union of the brick dormitories around it. All of them are by Gyo Obata, who was drawing the Air and Space Museum in Washington in the same years.
+src: fac:3212 architects; northwiki North Campus Union; obata Air and Space Museum
+
+appel-commons | Appel Commons | building | north | 2
+year: 2001 | 2001
+by: Dagit Saylor
+text: Dining hall and gym, built when Cornell decided to move all its first-year students to this side of the gorge.
+src: list architects; fac:3204 year; northnew first-year students
+
+helen-newman-hall | Helen Newman Hall | building | north | 2
+year: 1963 | 1963
+text: A gym with sixteen bowling lanes. In a case are the skates in which Floyd Newman, who gave the building, skated the length of Cayuga Lake in his senior year.
+src: helen 1963, lanes; newman skates, length of Cayuga
+
+court-kay-bauer | Court, Kay and Bauer Halls | building | north | 2
+aka: CKB
+year: 2001 | 2001
+by: The Hillier Group
+text: One building until 2005, when its wings began to be named for donors. Bridges join them on the second and third floors.
+src: list architects; northwiki 2001, names, bridges
+
+mews-hall | Mews Hall | building | north | 2
+year: 2001 | 2001
+by: The Hillier Group
+text: Two long wings face each other across a courtyard, as stables and coach houses did in a London mews.
+src: list architects; northwiki name, two halves
+
+morrison-hall | Toni Morrison Hall | building | north | 2
+year: 2021 | 2021
+by: ikon.5
+text: Named for the novelist, who took her master's degree here in 1955 with a thesis on Virginia Woolf and William Faulkner: 46 typed pages.
+src: names21 Morrison M.A. 1955; thesis title, length; halls22 opened 2021; portfolio architects
+
+ganedago-hall | Ganędagǫ: Hall | building | north | 2
+aka: Ganedago
+year: 2021 | 2021
+by: ikon.5
+text: Say gah-NEH-dah-go. It means "it's in the hill" in Gayogo̱hó꞉nǫɁ, the language of the Cayuga Nation, whose old name for this place it is.
+src: names21 meaning, pronunciation, ancestral name; halls22 opened 2021; portfolio architects
+
+ginsburg-hall | Ruth Bader Ginsburg Hall | building | north | 2
+aka: RBG Hall
+year: 2022 | 2022
+by: ikon.5
+text: Named for the Supreme Court justice, class of 1954. She met her husband at Cornell on a blind date. It was blind only for her, he said: he had asked a friend to point her out first.
+src: names21 class of 1954; rbgd blind date; halls22 opened 2022; portfolio architects
+
+hu-shih-hall | Hu Shih Hall | building | north | 3
+year: 2022 | 2022
+by: ikon.5
+text: Hu Shih, class of 1914, led the campaign to write Chinese the way people speak it. As a sophomore he got the library its first 300 Chinese books.
+src: names21 Hu Shih, language reform, 300 books; halls22 opened 2022; portfolio architects
+
+mcclintock-hall | Barbara McClintock Hall | building | north | 3
+year: 2022 | 2022
+by: ikon.5
+text: Barbara McClintock took three degrees at Cornell in the 1920s. She found that genes can change places, and waited until 1983 for the Nobel Prize.
+src: names21 degrees, transposition, 1983; halls22 opened 2022; portfolio architects
+
+high-rise-5 | High Rise 5 | building | north | 3
+year: 1970s | 1972
+by: Gyo Obata
+text: One of a pair of brick towers at the two ends of the 1970s campus. The lounge on the top floor looks over all of it.
+src: fac:3205 architects; northwiki pair of towers, sky lounges
+
+low-rise-6 | Low Rise 6 | building | north | 3
+year: 1970s | 1972
+by: Gyo Obata
+text: There are no Low Rises 2, 3 and 4. They were planned, and the money ran out.
+src: fac:3207 architects of the group; northwiki planned Low Rises 2 to 4
+
+low-rise-7 | Low Rise 7 | building | north | 3
+year: 1970s | 1972
+by: Gyo Obata
+text: Four small houses joined end to end, each with six suites, a kitchen and a lounge.
+src: fac:3207 architects; northwiki plan
+
+fuertes-observatory | Fuertes Observatory | building | north | 1
+year: 1917 | 1917
+by: L. P. Burnham
+text: Cornell's fourth observatory; the others kept being moved to make room for buildings. The 12-inch telescope has followed the sky by hand-wound clockwork since 1923, and on clear Friday nights anyone can look through it.
+src: fac:2018 1916, architect; fuertes fourth observatory, built 1917, telescope, clockwork, Fridays
+
+toboggan-lodge | Toboggan Lodge | building | north | 3
+aka: Institute for Comparative Modernities
+year: 1929 | 1929
+text: It stood at the head of a toboggan slide that ran out onto the ice of Beebe Lake. After 21 people were hurt in the winter of 1939-40, seven of them with broken vertebrae, the slide was closed for good.
+src: fac:2605 year; beebe slide, injuries, closing, present use
+
+# ================================================================ Not buildings. These carry their own position.
+# ---------------------------------------------------------------- Statues, gates, memorials
+
+ezra-cornell-statue | Ezra Cornell | statue | arts-quad | 1
+aka: Statue of Ezra Cornell
+at: -19.8 160.2
+osm: n5369329358
+year: 1919 | 1919
+by: Hermon Atkins MacNeil
+text: He stands with his hat and stick in one hand and the other on the university's charter. The telegraph receiver behind him is where the money came from. His daughter Mary unveiled him in June 1919.
+src: ezrastatue sculptor, date, Mary Cornell; whitebio hat, stick, charter, telegraph; art sculptor
+
+ad-white-statue | Andrew Dickson White | statue | arts-quad | 1
+aka: Statue of A. D. White
+at: 95.7 165.6
+osm: n5369329357
+year: 1915 | 1915
+by: Karl Bitter
+text: White came to the unveiling of his own statue. He had once written: "I can bear to die, but not to be forgotten."
+src: art sculptor, year; whitebio unveiling, quotation
+
+song-of-the-vowels | Song of the Vowels | statue | arts-quad | 2
+aka: Le Chant des Voyelles; Lipchitz
+at: 15.5 7.5
+year: 1931, here since 1962 | 1931
+by: Jacques Lipchitz
+text: A harp that turns into a bird that turns into a hand. When it arrived in 1962 a man from Ithaca called it "this scandalous piece of foolery."
+src: vowels sculptor, dates, both quotations
+
+touchdown | Touchdown | statue | athletics | 2
+aka: The Bear; Big Red Bear; Touchdown the Bear
+at: 461 -249
+year: 2015 | 2015
+by: Brian Caverly
+text: The mascot has never been made official. The first one was real: a cub bought for $25 in 1915, who climbed the goalposts while the team won every game. Three more cubs followed, the last in 1939.
+src: bear sculptor, four cubs, goalposts, site; bearuse price, unofficial; bear15 dedicated 2015, unbeaten season
+
+sheldon-memorial | Sheldon Memorial | statue | arts-quad | 3
+aka: Sheldon Sundial
+at: 132 95
+year: |
+text: A half circle of marble with a sundial. Charles Sheldon gave it for two sons who had both studied here and both died young.
+src: sheldon marble monument, sundial, outside Goldwin Smith, two sons
+
+pew-sundial | Pew Sundial | statue | engineering | 2
+aka: Engineering Sundial
+at: 118 -298
+osm: n10223923930
+year: 1980 | 1980
+by: Dale Corson and Richard Phelan
+text: One of the two professors who designed it had been the university's president. It is right to within half a minute, as long as the first person to pass on a sunny morning turns the dial to the date.
+src: sundial designers, year, date setting; vtour accurate within 30 seconds
+
+sesquicentennial-grove | Sesquicentennial Grove | viewpoint | arts-quad | 2
+at: -62 160
+year: 2014 | 2014
+by: Weiss/Manfredi
+text: Stone benches cut with things Cornellians have said, on the line that runs through both founders' statues. It was proposed when somebody noticed that nothing at all had been built to mark the university's hundredth birthday.
+src: grove dedicated October 2014, designers, benches, no marker of 1965; grove2 line of the statues
+
+eddy-gate | Eddy Gate | gate | collegetown | 1
+aka: Andrew D. White Gate
+at: -204 -577
+year: 1896 | 1896
+by: William Henry Miller
+text: Andrew White paid for it and borrowed the words from the gate at Padua: "So enter that daily thou mayest become more learned and thoughtful; so depart that daily thou mayest become more useful to thy country and to mankind." The bands of sandstone and limestone got it the name of Andy White's chocolate layer cake.
+src: adwauto inscription, Padua; eddygate year, architect, stone, nickname
+
+alpha-phi-alpha-memorial | Alpha Phi Alpha Memorial | statue | central | 2
+at: 33 -134
+osm: w468549145
+year: 2005 | 2005
+text: A low wall in the shape of a J, for the Seven Jewels: the seven Cornell students who founded the first Black intercollegiate fraternity in the country on December 4, 1906.
+src: alpha05 wall, bench, place, November 2005; alpha founding date, seven founders, first
+
+fire-memorial | Memorial to the Fire of 1967 | statue | central | 2
+aka: Cornell Heights Residential Club; Res Club memorial
+at: 86 -39
+osm: n11298676605
+year: 2019 | 2019
+text: Nine boulders from the shore of Beebe Lake, for the eight students and the professor who died in a fire at the Cornell Heights Residential Club on April 5, 1967. The professor, John Finch, had got out and went back in for the others.
+src: resclub boulders, date, victims, Finch, dedicated October 2019
+
+carl-sagan-grave | Grave of Carl Sagan | statue | valley | 2
+aka: Lake View Cemetery
+at: -650 985
+osm: n3763123642
+year: 1996 | 1996
+text: A black stone, flat in the grass, in Lake View Cemetery. People leave blue marbles on it, for the picture of the earth as a pale blue dot that he talked NASA into taking.
+src: sagan29 stone, blue marbles, photograph; sagan died 1996
+
+city-cemetery | Ithaca City Cemetery | viewpoint | west | 3
+at: -575 -292
+year: 1790s | 1791
+text: Students used to take the short cut to class through the gravestones and called it the boneyard cut. Ezra Cornell was buried here first, before he was moved to Sage Chapel.
+src: citycem burials from the 1790s, boneyard cut, Ezra
+
+baldwin-stairway | Baldwin Memorial Stairway | statue | west | 3
+aka: Baldwin Stairs
+at: -651 -139
+osm: w1133979969 w1133979970
+year: 1925 | 1925
+text: Arthur Baldwin built these steps for his son Morgan, who died of wounds in 1918. In 2006 masons found a copper box of the young man's college things hidden at the top, and put it back in a new one.
+src: timecaps donor, son, 1925, box found 2006; osm position
+
+# ---------------------------------------------------------------- Bridges
+
+suspension-bridge | Suspension Bridge | bridge | gorges | 1
+aka: Fall Creek Suspension Bridge
+at: -83 497
+osm: w116421789
+year: 1961 | 1961
+by: S. C. Hollister and William McGuire
+text: Two professors of civil engineering designed it, in place of a footbridge of 1913. If you refuse a kiss on it at midnight, students say, it falls into the gorge. It is still there.
+src: waymark designers; bridgem 1961, replaced a bridge of 1913; legends kiss; ithac08 designers, midnight
+
+triphammer-footbridge | Triphammer Footbridge | bridge | gorges | 2
+at: 417 460
+osm: w116391295
+year: 1997 | 1997
+text: The bridge before it was put up as a temporary one and stayed for about 35 years. This one weighs 127 tons and stands in the spray of the falls.
+src: triphammerbridge opened December 1997, length, weight, old span, spray
+
+thurston-avenue-bridge | Thurston Avenue Bridge | bridge | gorges | 1
+aka: Triphammer Bridge
+at: 281 448
+osm: w107457231
+year: 1960, rebuilt 2007 | 1960
+text: The way to North Campus. The first bridge here opened in 1897 and carried a trolley line later. The present one kept its two steel arches of 1960 when it was widened, and gained new ones beside them.
+src: cayheights first bridge 1897, trolley; ped 1960 arches kept, new arches, 2007; thurston new arches
+
+stewart-avenue-bridge | Stewart Avenue Bridge | bridge | gorges | 2
+at: -391 532
+osm: w107457243
+year: |
+text: The creek is about 125 feet below. Edward Wyckoff, heir to a share of the Remington typewriter company, owned farmland on the far side, and paid for the first bridge in 1899 so that people could get to it.
+src: cayheights Wyckoff, Remington, farmland, 1899; survey height from the 2020 lidar
+
+college-avenue-bridge | College Avenue Bridge | bridge | gorges | 2
+aka: Stone Arch Bridge
+at: -20 -494
+osm: w547196403
+year: |
+text: William Henry Sage had this stone arch built between the town and the campus. The gorge trail comes up beside it.
+src: fac:3090 stone bridge built by William Henry Sage; nrx3 trail entrance
+
+trolley-bridge | Trolley Bridge | bridge | gorges | 3
+at: 66 -488
+osm: w90029374
+year: |
+text: Built for the streetcars that came up from downtown and crossed the campus. Only people on foot use it now.
+src: sneewiki pedestrian bridge originally built for trolleys, trolley line
+
+sackett-footbridge | Sackett Footbridge | bridge | gorges | 2
+at: 982 464
+osm: w199586126
+year: |
+text: It closes the walk around Beebe Lake, a mile in all, at the upper end, where Fall Creek cuts through hard rock on its way in.
+src: nrx1 loop of a mile; beebenat resistant rock at Sackett Bridge
+
+# ---------------------------------------------------------------- Water
+
+triphammer-falls | Triphammer Falls | falls | gorges | 1
+at: 442 475
+osm: n1236639322
+year: |
+text: Named for a hammer that the water used to work. Fall Creek leaves Beebe Lake over a dam and then goes down this ledge, 87 feet from the lake to the pool, between walls more than 100 feet high.
+src: fallcreekfalls triphammer, walls; survey drop from the 2020 lidar
+
+ithaca-falls | Ithaca Falls | falls | gorges | 1
+at: -542 583
+osm: n1236639324
+year: |
+text: 150 feet high and wider than that. In 1830 Ezra Cornell, a mechanic of 23, blasted a 200-foot tunnel through the rock beside it to bring water to the mills below. It has been shut with a gate since 2018.
+src: fallswiki height, width; tunnel tunnel, 1830; tunnel18 200 feet, gate
+
+horseshoe-falls | Horseshoe Falls | falls | gorges | 2
+at: -67 490
+osm: n10101824431
+year: |
+text: About 30 feet, right under the Suspension Bridge. Cornell's power plant stands beside the pool above it.
+src: falls height, seen from the bridge, by the hydro plant
+
+giants-staircase | Giant's Staircase | falls | gorges | 2
+at: -107 -492
+osm: n10074173867
+year: |
+text: The creek comes down 35 feet of ledges just below College Avenue. The stone for Cascadilla Hall was cut here.
+src: falls height, place; fac:3001 quarry
+
+cascadilla-gorge | Cascadilla Gorge | gorge | gorges | 1
+aka: Cascadilla Gorge Trail
+at: -300 -490
+year: trail 1928 to 1931 | 1931
+text: The trail climbs 400 feet from downtown to College Avenue and passes six waterfalls on the way. Robert Treman bought the gorge to keep it as it was and gave it to Cornell in 1909.
+src: cascadilla gift of 1909, trail dates, 400 feet; cascadilla2 six waterfalls
+
+fall-creek-gorge | Fall Creek Gorge | gorge | gorges | 1
+at: 60 505
+year: |
+text: Nearly 200 feet deep at the lower end. The creek cut it since the last ice sheet melted, through mud and sand of a sea that was here in the Devonian.
+src: fallcreek depth; gorge ten thousand years; falls Devonian
+
+beebe-lake | Beebe Lake | lake | gorges | 1
+at: 707 407
+osm: r1530035
+year: 1838, raised 1898 | 1838
+text: It was a swamp until Ezra Cornell dammed the creek in 1838 for the mills of Jeremiah Beebe, his employer. The first hockey games were played on it; the first win was 7 to 0, against Rochester in 1907.
+src: beebe swamp, dam, hockey; beebefacts named for his employer
+
+hydro-plant | Hydroelectric Plant | building | gorges | 3
+at: -3 500
+osm: w825267812
+year: 1904, rebuilt 1981 | 1904
+text: A pipe carries water from Beebe Lake 1,700 feet down the gorge to turn the turbines here. They make 3 to 5 percent of the electricity the campus uses.
+src: hydro2 year, penstock, share
+
+cayuga-lake | Cayuga Lake | lake | valley | 1
+at: -1900 3300
+year: |
+text: The water in the song. It is 38 miles long and 435 feet deep, and the bottom stays at 39 degrees all year; since 2000 that cold has been pumped up the hill to cool the campus.
+src: cayuga length, depth; lsc temperature, intake; energylsc began July 2000
+
+# ---------------------------------------------------------------- Quads and open places
+
+arts-quad | Arts Quad | quad | arts-quad | 1
+aka: Arts Quadrangle; The Quad
+at: 47 211
+year: |
+text: Frederick Law Olmsted advised against it. He wanted buildings scattered among trees, but Andrew White "had been dreaming since boyhood of Quadrangles." The elms that closed over the paths are gone: more than a thousand on campus were lost to disease by the 1970s.
+src: ezraquad Olmsted, quotation of Morris Bishop; elms over 1,000 lost
+
+engineering-quad | Engineering Quad | quad | engineering | 2
+aka: Rock Park
+at: 112 -321
+year: 1950s | 1955
+text: Barracks and a Quonset hut from the war stood here until the new halls were built around them. The forty labeled rocks in the southeast corner are for geology classes; some are more than a billion years old.
+src: ilr barracks and Quonset hut; minimuseums rock park, 40 rocks, age, place
+
+ag-quad | Ag Quad | quad | ag | 2
+at: 581 134
+year: |
+text: Until about 1912 a barn a hundred feet tall stood at the corner, with a thresher and conveyors inside. The hall at this end is named for the professor who built it, Isaac Roberts.
+src: list Roberts Barn, dates, height, machinery; robertswiki named for Isaac Roberts
+
+ho-plaza | Ho Plaza | quad | central | 1
+aka: Central Avenue; The Stump
+at: -6 -93
+year: |
+text: The top of what used to be Central Avenue. By the door of the Straight stood the Stump: six feet of a dead elm, felled in 1968, which speakers used as a platform until it was taken away in 1977.
+src: cayheights formerly Central Avenue; stump elm, dates, use
+
+libe-slope | Libe Slope | quad | arts-quad | 1
+aka: The Slope; Library Slope
+at: -110 132
+year: |
+text: Library Slope, to be exact. It drops about 90 feet from the libraries to West Avenue. Students went down it on dining-hall trays until that was forbidden around 1970.
+src: nrx18 Library Slope; ezra14 trays, ban; survey drop from the 2020 lidar
+
+bailey-plaza | Bailey Plaza | quad | central | 2
+at: 405 128
+year: 2007 | 2007
+by: Michael Van Valkenburgh
+text: A parking lot until 2007. The tilted pile of stone slabs, fifty feet long, drips on purpose, like the walls of the gorges.
+src: baileyplaza designer, slabs, seeping water; mvva parking lot
+
+uris-terrace | Uris Library Terrace | viewpoint | arts-quad | 1
+aka: The Cocktail Lounge
+at: -50 18
+year: 1982 | 1982
+by: Gunnar Birkerts
+text: There is a reading room under your feet, dug into the slope with its windows to the west. It opened in 1982 and has been the Cocktail Lounge to everybody ever since.
+src: cocktail2 1982, architect, name; cocktail open day and night, view
+
+# ---------------------------------------------------------------- Gardens
+
+ad-white-garden | A. D. White Garden | garden | central | 2
+aka: Daisy Farrand Garden
+at: 300 58
+year: |
+text: Begun by Helen Magill White, the first woman in the country to earn a doctorate, and made larger by Daisy Farrand, a later president's wife.
+src: adwhouse Helen White, Daisy Farrand
+
+willard-straight-rock-garden | Willard Straight Rock Garden | garden | central | 3
+at: -36 -158
+year: 1933 | 1933
+text: Edith Ouzt, who ran the social side of the student union, started it on the bank of Wee Stinky Creek in 1933.
+src: nrx12 founder, year, creek
+
+wee-stinky-glen | Wee Stinky Glen | gorge | central | 3
+at: 66 -148
+year: |
+text: A small wooded ravine in the middle of campus. Its creek, Wee Stinky Creek, runs in the open between long stretches of pipe.
+src: nrx12 Wee Stinky Creek; sneewiki the glen; osm culverts
+
+minns-garden | Minns Garden | garden | ag | 3
+at: 625 21
+osm: w316156328
+year: 1960 | 1960
+text: Named for Lua Minns, who taught her students to garden by gardening. The steel gates copy real plants, roots and all, and a blacksmith hid seven apples in the one on the south side.
+src: minnsgate gates, roots; consv seven apples; minnspdf Minns, moved here in 1960
+
+deans-garden | Deans Garden | garden | ag | 3
+at: 679 203
+year: |
+text: Students of a course called Creating the Urban Eden planted much of it. It lies behind Warren Hall, with formal beds and benches.
+src: consv Urban Eden students; nrx15 beds, benches
+
+mundy-wildflower-garden | Mundy Wildflower Garden | garden | gardens | 3
+at: 1368 325
+year: |
+text: Woods, wet meadow and flood plain beside Fall Creek, planted only with what grows wild around here.
+src: nrx7 native plants, floodplain, meadows
+
+botanic-gardens | Cornell Botanic Gardens | garden | gardens | 1
+aka: Cornell Plantations; Herb Garden; Nevin Welcome Center
+at: 1040 214
+year: 1944 | 1944
+text: Called the Cornell Plantations until 2016. The herb garden by the welcome center grows some 500 kinds of plants, sorted by what people do with them.
+src: botanic names, dates; nrx11 herb garden
+
+nevin-welcome-center | Nevin Welcome Center | building | gardens | 3
+at: 1050 221
+year: 2010 | 2010
+by: Baird Sampson Neuert
+text: The front door of the Botanic Gardens, dedicated in October 2010, with the herb garden on one side and a planted knoll on the other.
+src: list year, architects; nevin dedicated October 2010; nrx11 beside the herb garden
+
+# ---------------------------------------------------------------- More buildings that people look for
+
+newman-lab | Newman Laboratory | building | central | 3
+at: 386 294
+year: 1948 | 1948
+by: Skidmore, Owings and Merrill
+text: The first air-conditioned building on campus. The physicists got it by arguing that damp would ruin their electronics.
+src: fac:2029 architects; newman 1948, air conditioning, Wilson's argument
+
+wilson-lab | Wilson Synchrotron Laboratory | building | athletics | 2
+aka: CESR; CHESS; Synchrotron
+at: 998 -294
+year: 1967 | 1967
+text: The door to a ring half a mile around, buried 40 feet under the playing fields, in which electrons travel at almost the speed of light.
+src: fac:2085 1967; cesr2 ring of 768 meters, 40 feet under Alumni Field
+
+stocking-hall | Stocking Hall | building | ag | 2
+aka: Dairy Bar; Cornell Dairy
+at: 1166 -53
+year: 1923 and 2015 | 1923
+by: Lewis F. Pilcher; Mitchell Giurgola
+text: Milk comes a quarter of a mile from the teaching barn and leaves by the front door as ice cream. The cows are milked three times a day, starting at four in the morning.
+src: list years, architects; dairy quarter mile, milking, plant, Dairy Bar
+
+the-foundry | The Foundry | building | arts-quad | 3
+at: 124 438
+year: 1890 | 1890
+by: Charles Babcock
+text: Engineers learned to cast iron and work a forge here, and made the big round seals of the university that are still on Eddy Gate and the tower. Sculptors have it now.
+src: list year, architect, foundry and smithy; seal cast seals; milstein06 sculpture studios
+
+tang-welcome-center | Tang Welcome Center | building | gorges | 3
+aka: Noyes Lodge; The Pancake House
+at: 390 508
+year: 1958 | 1958
+text: For years this was the Pancake House, a dining hall that looked down on Triphammer Falls. It was rebuilt in 2018 to receive visitors.
+src: fac:3126 1958; list Pancake House, 2018
+
+akwekon | Akwe:kon | residence | north | 2
+at: 380 952
+year: 1991 | 1991
+by: Flynn and Battaglia
+text: Say ah-GWAY-gohn, which is Mohawk for "all of us." It was the first university residence in the country built to celebrate American Indian heritage. The shingles are painted purple and white, like a wampum belt.
+src: akwekon2 name, 1991, first, shingles; fac:3091 architects
+
+ujamaa | Ujamaa | residence | north | 3
+aka: Low Rise 10
+at: 688 872
+year: 1972 | 1972
+by: Gyo Obata
+text: Students founded it in 1972, three years after the occupation of Willard Straight Hall, as a house for the history and culture of Black people everywhere. The Swahili word means that everyone in the family shares.
+src: ujam40 founding, 1972; ujamstud meaning, 1972; fac:3210 architect
+
+# ---------------------------------------------------------------- Traditions
+
+cornell-chimes | The Chimes | tradition | arts-quad | 1
+aka: Chimesmasters; Bells; Jennie McGraw Rag
+at: 0 0
+year: since 1868 | 1868
+text: Students play the bells three times a day in term, working wooden levers with their hands and pedals with their feet. To join them you must learn the Jennie McGraw Rag, all 549 notes of it, by heart.
+src: chimes26 three concerts, 549 notes, by memory; chimessun hands and feet; chimesnews wooden playing stand
+
+footprints | The Footprints | tradition | arts-quad | 3
+at: 40 162
+year: 1936 | 1936
+text: White footprints were first painted between the two founders at Halloween in 1936. When a virgin crosses the quad at midnight, the story goes, the statues walk to the middle and shake hands.
+src: haunted2 Halloween 1936; legends virgin, midnight, handshake
+
+dragon-day | Dragon Day | tradition | arts-quad | 1
+at: 60 345
+year: since 1901 | 1901
+text: On the Friday before spring break the first-year architects haul a dragon across campus, up to 100 feet of it. Willard Straight began the custom as a senior in 1901. The clock faces go green for the occasion.
+src: dragon founded 1901, Straight, day, length; chimes26 green clock faces
+
+slope-day | Slope Day | tradition | arts-quad | 2
+at: -130 105
+year: since 1901 | 1977
+text: A party for the end of spring classes. It came to this slope for good in 1977, when the university handed out free barbecued chicken and beer.
+src: slopeday Spring Day 1901, SpringFest 1977, chicken
+
+lynah-faithful | The Lynah Faithful | tradition | athletics | 3
+at: 623 -204
+year: since 1972 | 1972
+text: Cornell fans throw fish at the Harvard game, to repay a chicken that was once put on the ice in Cambridge. The student who says he threw the first one, in February 1972, only wanted something disgusting. It is against the rules of the rink.
+src: fish06 chicken, first fish, February 1972; fish20 rink rules
+
+# ---------------------------------------------------------------- Gone
+
+boardman-hall | Boardman Hall | vanished | arts-quad | 2
+at: 67 38
+year: 1892 to 1959 | 1892
+by: William Henry Miller
+text: The law school's first home stood here, in yellow limestone, and was pulled down to make way for Olin Library. Pieces of its carving are built into the library's ground floor.
+src: list dates, architect; miller law school; fac:2047 yellow limestone and sculpture reused
+
+morse-hall | Morse Hall | vanished | arts-quad | 2
+at: -92 352
+year: 1889 to 1916 | 1889
+text: The chemistry building burned on February 13, 1916. What was left of it got a makeshift roof and served until 1954, some of that time as an art gallery. The art museum stands here now.
+src: list dates, fire, roof, 1954; tremel art gallery
+
+mcgraw-fiske-mansion | McGraw-Fiske Mansion | vanished | gorges | 2
+aka: Chi Psi Lodge
+at: -248 383
+year: 1881 to 1906 | 1881
+by: William Henry Miller
+text: Jennie McGraw, who gave the bells, had this house built for her life with Willard Fiske, the librarian. She died in 1881, the year it was finished, and never lived in it. It burned in 1906, and four students and three firemen died.
+src: miller mansion, dates, fire
+
+hydraulic-laboratory | Hydraulic Laboratory | vanished | gorges | 3
+at: 442 447
+year: 1898 to 2009 | 1898
+text: A stone laboratory clung to the cliff beside Triphammer Falls, where engineers studied moving water. A flood closed it in the 1960s, and in 2009 it fell into the gorge.
+src: list dates, flood, collapse; hydro2 1898, 2009
+
+toboggan-slide | The Toboggan Slide | vanished | gorges | 3
+at: 545 415
+year: 1902 to 1940 | 1902
+text: It shot people out onto the ice of Beebe Lake, among them President Schurman. In the winter of 1939-40 it hurt 21, seven of them with broken vertebrae, and that was the end of it.
+src: ezra14 1902; beebe injuries, Schurman, closing
+
+stone-hall | Stone Hall and old Roberts Hall | vanished | ag | 3
+at: 470 95
+year: 1906 to 1990 | 1906
+by: George L. Heins
+text: The law allowed only so much money for one building, so the first home of the agricultural college was built as three. Local preservationists tried to save them; the last came down in July 1990.
+src: robertswiki 1905 to 1906, spending limit, demolition, protest; list architect

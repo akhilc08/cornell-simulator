@@ -1,0 +1,17 @@
+{
+ "_": "Buildings the 2020 survey does not know, or knows only as a building site. h = roof height in metres above the ground, from storeys and the 2023 aerial. tower = a higher part on one side. drop = gone or never there. add = missing from the map, campus metres.",
+ "set": {
+  "w683142651": { "h": 19, "storeys": 4, "note": "Atkinson Hall, 2024" },
+  "w1107009352": { "h": 40, "storeys": 12, "note": "The Ithacan, on the old parking deck" },
+  "w1103707601": { "h": 42, "storeys": 12, "note": "Asteri" },
+  "w995607275": { "h": 19, "storeys": 12, "tower": { "side": "s", "share": 0.5, "h": 43 }, "note": "Harold's Square" },
+  "w539355180": { "h": 14, "storeys": 4, "note": "Library Place" },
+  "w542935862": { "h": 9, "storeys": 2 },
+  "w1382910460": { "h": 23, "storeys": 7, "note": "Catherine Commons" },
+  "w1446345610": { "h": 19, "storeys": 4, "note": "Bowers CIS, 2025" },
+  "w931488905": { "h": 17, "storeys": 5 }, "w931488904": { "h": 17, "storeys": 5 }, "w931488900": { "h": 18, "storeys": 5 }, "w931488899": { "h": 18, "storeys": 5 }, "w931491813": { "h": 17, "storeys": 5 },
+  "w199734708": { "h": 1.2, "storeys": 1, "note": "Cornell Store, under the lawn" }
+ },
+ "drop": ["w548703787", "w825240954"],
+ "add": [ { "id": "n1", "addr": "121 College Avenue", "use": "apartments", "year": 2020, "h": 16.5, "storeys": 5, "poly": [[4.5, -1003], [35.5, -1003], [35.5, -958.5], [4.5, -958.5], [4.5, -972.3], [13, -972.3], [13, -984], [4.5, -984]] } ]
+}

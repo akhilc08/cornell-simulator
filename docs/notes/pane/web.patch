@@ -1,0 +1,64 @@
+--- a/web/src/core/arch-material.ts
++++ b/web/src/core/arch-material.ts
+@@ -6,6 +6,7 @@
+ import { getMaterialSet, type MaterialSet } from './arch/set'
+ import { createOpaque } from './arch/opaque'
+ import { createGlass } from './arch/glass'
++import { createIndoor, createPane } from './arch/pane'
+ import { createSurround } from './arch/reflect'
+ import { createRooms } from './arch/room'
+ import { dress, undress, type WeatherInfo } from './arch/weather'
+@@ -15,6 +16,8 @@
+ 
+ export interface ArchMaterials {
+   opaque: THREE.Material; glass: THREE.Material; set: MaterialSet
++  /** See-through glass, and what stands in the lit room behind it: docs/notes/pane.md. */
++  pane: THREE.Material; indoor: THREE.Material
+   /** The opaque material for one mesh of a landmark, with the weather map its file names (glTF extras `weather`). Waits for the map. Without one: the shared material. */
+   dress(info?: WeatherInfo | null): Promise<THREE.Material>
+   /** Call when that mesh goes. */
+@@ -33,7 +36,7 @@
+     const quality = (v: Quality) => { q.value.set(...RELIEF[v], +set.tall) }; quality(ctx.quality); ctx.on('quality', quality); void set.ready.then(() => quality(ctx.quality))
+     const around = createSurround(ctx), rooms = createRooms(ctx)
+     const opaque = createOpaque(ctx, set, q)
+-    return { opaque, glass: createGlass(ctx, set, { ...around.uniforms, ...rooms.uniforms }), set, dress: i => dress(ctx, opaque, i), undress: m => void undress(ctx, m) }
++    return { opaque, glass: createGlass(ctx, set, { ...around.uniforms, ...rooms.uniforms }), pane: createPane(ctx, set, around.uniforms), indoor: createIndoor(ctx), set, dress: i => dress(ctx, opaque, i), undress: m => void undress(ctx, m) }
+   })())
+   return p
+ }
+--- a/web/src/world/heroes/decode.ts
++++ b/web/src/world/heroes/decode.ts
+@@ -1,7 +1,7 @@
+ // Unpacks landmark GLBs away from the main thread: meshopt buffers in, plain typed arrays out. Format: art/kit/pack.mjs.
+ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+ 
+-export interface Part { name: 'opaque' | 'glass'; count: number; min: [number, number, number]; scale: number; attrs: Record<string, { a: any; n: number; norm: boolean }>; index: Uint16Array | Uint32Array; sphere: [number, number, number, number]; weather?: { map: string; age?: number; tone?: number } }
++export interface Part { name: 'opaque' | 'glass' | 'pane' | 'indoor'; count: number; min: [number, number, number]; scale: number; attrs: Record<string, { a: any; n: number; norm: boolean }>; index: Uint16Array | Uint32Array; sphere: [number, number, number, number]; weather?: { map: string; age?: number; tone?: number } }
+ const T: Record<number, any> = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }
+ const NAME: Record<string, string> = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv', TEXCOORD_1: 'uv1', COLOR_0: 'color', _MATID: '_matid', _LIGHTS: '_lights', _FRAME: '_frame' }
+ 
+--- a/web/src/world/heroes.ts
++++ b/web/src/world/heroes.ts
+@@ -82,11 +82,11 @@
+   mat.shadowSide = THREE.FrontSide     // the faces towards the sun throw the shadow. With the far ones, the edges of stones on a shaded wall lay in front of their own shadow and shone white
+   const m = new THREE.BatchedMesh(1, p.count, p.index.length, mat), g = geometry(p); m.addInstance(m.addGeometry(g)); m.sortObjects = false; m.perObjectFrustumCulled = false; m.boundingSphere = g.boundingSphere!.clone()
+   for (const a of [...Object.values(m.geometry.attributes), m.geometry.index!] as any[]) a.onUpload(function (this: any) { this.array = new (this.array.constructor)(0) })   // the page's copy goes once the card has it
+-  m.name = `hero ${h.slug} ${p.name} ${k}`; m.position.set(p.min[0], p.min[1], p.min[2]).add(h.at); m.scale.setScalar(p.scale); m.updateMatrix(); m.matrixAutoUpdate = false; m.castShadow = m.receiveShadow = true; m.userData.shadow = { max: COARSE_TEXEL }; m.visible = false; root.add(m); m.updateMatrixWorld(true); return m
++  m.name = `hero ${h.slug} ${p.name} ${k}`; m.position.set(p.min[0], p.min[1], p.min[2]).add(h.at); m.scale.setScalar(p.scale); m.updateMatrix(); m.matrixAutoUpdate = false; m.castShadow = p.name === 'opaque' || p.name === 'glass'; m.receiveShadow = p.name !== 'indoor'; if (p.name === 'pane') m.renderOrder = 2; m.userData.shadow = { max: COARSE_TEXEL }; m.visible = false; root.add(m); m.updateMatrixWorld(true); return m
+ }
+ async function load(h: Hero, k: number): Promise<void> {
+   const l = h.lv[k]; if (l.state) return; l.state = 1; flying++
+-  try { const parts = await fetchParts(h, l.f), own = await Promise.all(parts.map(p => p.name === 'glass' ? mats.glass : mats.dress(p.weather))); const made: THREE.BatchedMesh[] = []; for (const [i, p] of parts.entries()) { const m = single(h, p, k, own[i]); made.push(m); await sendGeometry(ctx.renderer, m.geometry) } l.meshes = made; l.tris = parts.reduce((n, p) => n + p.index.length / 3, 0); l.state = 2; l.seen = now() } catch (e: any) { l.state = 3; console.warn(`[heroes] ${h.slug}: ${e.message}`) } finally { flying-- }
++  try { const parts = await fetchParts(h, l.f), own = await Promise.all(parts.map(p => p.name === 'opaque' ? mats.dress(p.weather) : mats[p.name])); const made: THREE.BatchedMesh[] = []; for (const [i, p] of parts.entries()) { const m = single(h, p, k, own[i]); made.push(m); await sendGeometry(ctx.renderer, m.geometry) } l.meshes = made; l.tris = parts.reduce((n, p) => n + p.index.length / 3, 0); l.state = 2; l.seen = now() } catch (e: any) { l.state = 3; console.warn(`[heroes] ${h.slug}: ${e.message}`) } finally { flying-- }
+ }
+ function drop(l: Level): void { for (const m of l.meshes as any[]) { root.remove(m); m.userData.fade?.dispose(); mats.undress(m.material); m.dispose() } l.meshes = []; l.state = 0 }
+ const now = () => performance.now() / 1000
+@@ -182,7 +182,7 @@
+   async load(c, progress) {
+     dir = c.flags.get('herodir') ?? 'heroes'; if (c.flags.get('heroes') === '0' || !(await c.assets.exists(dir + '/manifest.json'))) return
+     ctx = c; detail = DETAIL[c.quality]; budget = BUDGET[c.quality]; root.name = 'heroes'; c.scene.add(root)
+-    const [man, m] = await Promise.all([c.assets.json<{ heroes: Record<string, Info> }>(dir + '/manifest.json'), createArchMaterials(c)]); mats = m; dissolve(m.opaque); dissolve(m.glass)
++    const [man, m] = await Promise.all([c.assets.json<{ heroes: Record<string, Info> }>(dir + '/manifest.json'), createArchMaterials(c)]); mats = m; for (const q of [m.opaque, m.glass, m.pane, m.indoor]) dissolve(q)
+     worker = new Worker(new URL('./heroes/decode.ts', import.meta.url), { type: 'module' }); worker.onmessage = e => { const { id, parts, error } = e.data, w = waiting.get(id)!; waiting.delete(id); error ? w.no(new Error(error)) : w.ok(parts) }
+     worker.onerror = e => { console.error('[heroes] worker', e.message); for (const w of waiting.values()) w.no(new Error('worker failed')); waiting.clear() }
+     // Middle levels made by art/kit/mids.mjs. An entry counts only for the very build it was made from.

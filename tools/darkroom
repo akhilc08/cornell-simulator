@@ -1,0 +1,3 @@
+#!/bin/bash
+# Same as tools/forge, for the second machine that reconstructs the Arts Quad from photographs.
+FA_IID=i-0154ed76e8aa14eb0 FA_BOX=-darkroom exec "$(dirname "$0")/forge" "$@"

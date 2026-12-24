@@ -1,0 +1,17 @@
+#!/bin/bash
+# Contact sheets of tree models in the real app's renderer.  usage: art/trees/look <name> '<js>' [json with extra job options]
+# The js sees L (art/trees/lab.ts) and fa, and calls L.sheet(fa, tiles, { cols, w, h }).  Picture: scratchpad/treemodels/<name>.jpg
+# Uses its own capture daemon (port 5189, own Chrome profile), so that heavy tests never disturb the shared one. Stop it with: art/trees/look --stop
+set -euo pipefail
+H="$(cd "$(dirname "$0")/../.." && pwd)"; export FA_BOX="${FA_BOX:--trees}"
+if [ "$1" = --stop ]; then "$H/tools/forge" run 'curl -s http://127.0.0.1:5189/health | sed "s/.*\"pid\":\([0-9]*\).*/\1/" | xargs -r kill'; exit; fi
+O=/private/tmp/claude-501/s/615895575180/scratchpad/treemodels; mkdir -p "$O"; rm -f "$O/$1.jpg"
+"$H/tools/forge" push art/trees/lab.ts >/dev/null
+J=$(python3 -I - "$1" "$2" "${3:-}" <<'PY'
+import sys, json, random
+n, js, x = sys.argv[1:4]
+print(json.dumps({**dict(views=[dict(pos=[3000, 2960, 302], look=[3000, 3000, 310], fov=40)], names=[n], size=[640, 480], only='none', flags='grey=0', timeout=170000, settle=20000, dir='/home/ubuntu/scratch/trees/shots', eval="const fa = window.__fa, L = await import('/@fs/home/ubuntu/far-above/art/trees/lab.ts?t=%d'); %s" % (random.randrange(10**9), js)), **(json.loads(x) if x else {})}))
+PY
+)
+printf '%s' "$J" | "$H/tools/forge" run 'mkdir -p ~/scratch/trees/home ~/scratch/trees/shots; cat > ~/scratch/trees/job.json; HOME=~/scratch/trees/home FA_SHOT_PORT=5189 node tools/shot.mjs shoot - < ~/scratch/trees/job.json' | grep -v "^NOTICE\|^Read docs" || true
+"$H/tools/forge" pull "scratch/trees/shots/$1.jpg" "$O/"

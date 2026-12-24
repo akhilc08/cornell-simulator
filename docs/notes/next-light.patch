@@ -1,0 +1,381 @@
+--- a/web/src/core/api-clock.ts	2026-12-23 08:17:25
++++ b/web/src/core/api-clock.ts	2026-12-23 08:17:25
+@@ -39,6 +39,9 @@
+   /** True while something is still on its way. */
+   get busy(): boolean { return !!(this.h || this.s || this.w || this.n) }
+ 
++  /** The weather is on its way to another. */
++  get changing(): boolean { return !!this.w }
++
+   setHour(h: number, seconds = 0): void {
+     h = ((h % 24) + 24) % 24
+     if (seconds <= 0) { this.h = null; this.hour = h; this.dirty = true; this.onChange('time', h); return }
+--- a/web/src/core/engine.ts	2026-12-23 08:17:25
++++ b/web/src/core/engine.ts	2026-12-23 08:17:25
+@@ -281,7 +281,7 @@
+     if (!dt) dt = real * 1e-4                                                              // 0 means a still of its own to the sky and the light meter
+     lookAhead(this.camera.position, dt)
+     for (const [name, m] of this.modules) if (m.state === 'ready' && m.mod?.update) { try { m.mod.update(this.ctx, dt) } catch (e: any) { m.state = 'error'; m.error = String(e?.stack ?? e); console.error(`[world/${name}] update`, e) } }
+-    this.sky.gliding = this.clock.busy; this.sky.toDay = this.clock.busy && this.clock.sunAt(this.clock.goal).alt > 3; this.sky.update(this.camera, this.target, this.light, dt, this.weather.mix, this.state)
++    this.sky.gliding = this.clock.busy; this.sky.changing = this.clock.changing; this.sky.toDay = this.clock.busy && this.clock.sunAt(this.clock.goal).alt > 3; this.sky.update(this.camera, this.target, this.light, dt, this.weather.mix, this.state)
+     this.light.update(this.renderer); lamps.update(this.camera, Math.max(this.globals.uNight.value, 0.3 * this.globals.uDusk.value), this.globals.uNits.value)
+     this.scene.updateMatrixWorld(); takeShared(this.uploads); this.uploads.check()
+     if (still?.draw()) return this.drew(real)
+--- a/web/src/core/light-volume.ts	2026-12-23 08:17:25
++++ b/web/src/core/light-volume.ts	2026-12-23 08:17:25
+@@ -113,7 +113,7 @@
+ vec3 faAmbientGround(vec3 P, vec3 N) {
+   float h = faLvAbove(P); vec4 H; float U; faLvSkyAt(P, N, h, H, U); H *= H; U *= U;
+   vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; vec3 g = texture(faLvGnd, u).rgb; float v = mix(g.y, g.x, faLvMix.x), a = faLvIn(u, vec2(1.), .02) * faLvMix.z * (1. - smoothstep(1.5, 3., abs(h)));
+-  return faSkyOpen(N) * faLvShare(H, mix(U, v * v, a), N) + faLvBounce(P, N, h, false) + faLvLamp * (g.b * g.b * a * max(N.y, 0.));
++  return faSkyOpen(N) * faLvShare(H, mix(U, v * v, a), N) + faLvBounce(P, N, h, false) + (faLampPart = faLvLamp * (g.b * g.b * a * max(N.y, 0.)));
+ }
+ /** Right beside a lantern the light on leaves is held: they let it through, but keep their colour instead of bleaching to white. */
+ vec3 faLeafHold(vec3 c) { float l = dot(c, vec3(.2126, .7152, .0722)) / .8; return c * inversesqrt(1. + l * l); }
+--- a/web/src/core/pipeline.ts	2026-12-23 08:17:25
++++ b/web/src/core/pipeline.ts	2026-12-23 08:17:25
+@@ -105,7 +105,7 @@
+     this.bloom.render(lit, 1, short); this.film.u.tColor.value = lit.texture; this.film.u.tBloom.value = this.bloom.texture; this.film.u.tLocal.value = this.bloom.around; this.film.u.uLift.value = 0.3 - 0.2 * this.globals.uNight.value
+     // A jump is metered at once, and so is every frame of a still (dt 0).
+     this.fresh = sky.jumped ? 3 : this.fresh - 1; this.meter.update(this.bloom.small, dt, this.fresh > 0 || dt === 0, this.globals.uSnow.value * (1 - this.globals.uNight.value), sky.white, g.uSkyE.value, sky.hurry > 0); this.exposure = this.meter.value
+-    this.film.u.uExposure.value = this.exposure * 2 ** this.bias; this.steady.update(this.bloom.small.texture, this.bloom.around, this.film.u.uLift.value, sky.white, this.film.u.uExposure.value, sky.gliding, sky.hold, dt, (sky.jumped && !sky.gliding) || dt === 0); this.film.u.tSteady.value = this.steady.texture; this.film.u.uBloom.value = 0.03 + 0.03 * this.globals.uNight.value; this.film.u.uWhite.value.copy(sky.white)
++    this.film.u.uExposure.value = this.exposure * 2 ** this.bias; this.steady.update(this.bloom.fine.texture, this.bloom.around, this.film.u.uLift.value, sky.white, this.film.u.uExposure.value, sky.gliding, sky.hold, dt, (sky.jumped && !sky.gliding) || dt === 0); this.film.u.tSteady.value = this.steady.texture; this.film.u.uBloom.value = 0.03 + 0.03 * this.globals.uNight.value; this.film.u.uWhite.value.copy(sky.white)
+     if (short) { this.filmed.u.tHist.value = lit.textures[0]; this.filmed.u.tDist.value = lit.textures[1]; this.filmed.render(r, null) } else this.film.render(r, null)
+   }
+ }
+--- a/web/src/core/post/bloom.ts	2026-12-23 08:17:25
++++ b/web/src/core/post/bloom.ts	2026-12-23 08:17:25
+@@ -32,6 +32,8 @@
+   get texture(): THREE.Texture { return this.ups[0].texture }
+   /** Mean brightness around each place, in stops (r), sky and lamps left out. */
+   get around(): THREE.Texture { return this.local[0].texture }
++  /** The picture an eighth as large: fine enough that dark twigs before snow are still dark. */
++  get fine(): THREE.WebGLRenderTarget { return this.levels[Math.min(1, this.n - 1)] }
+   /** Small picture for the light meter. */
+   get small(): THREE.WebGLRenderTarget { return this.levels[Math.min(4, this.n - 1)] }
+   setSize(w: number, h: number): void { for (let i = 0; i < this.n; i++) { const q = i ? 2 : 4; w = Math.max(2, Math.round(w / q)); h = Math.max(2, Math.round(h / q)); this.levels[i].setSize(w, h); this.ups[i]?.setSize(w, h); if (i === 2) for (const t of this.local) t.setSize(w, h) } }
+--- a/web/src/core/post/film.ts	2026-12-23 08:17:25
++++ b/web/src/core/post/film.ts	2026-12-23 08:17:25
+@@ -5,6 +5,7 @@
+ /** Lifts what lies in broad shade, as eyes and phones do. Read from a wide mean that leaves the sky out, so nothing glows along the skyline. */
+ // The mean's second channel says how much of the surroundings it speaks for. On snow or against the sky that can be one dark figure or a roof alone, and what is
+ // bright beside it is not in its shade: lifting that drew a pale halo round the student. Dark places keep their lift whole.
++// steady.ts reckons with the same rule: change both together.
+ float localGain(vec2 uv, vec3 c) { vec2 l = texture(tLocal, uv).rg; float own = log2(max(dot(c, vec3(.2126, .7152, .0722)), 1e-4)) - l.r;
+   return exp2(clamp((-2.45 - l.r) * uLift, 0., .9) * mix(1., smoothstep(.4, .9, l.g), smoothstep(1., 2.2, own))); }
+ const mat3 F_2020 = mat3(vec3(.6274, .0691, .0164), vec3(.3293, .9195, .0880), vec3(.0433, .0113, .8956));
+--- a/web/src/core/post/steady.ts	2026-12-23 08:17:25
++++ b/web/src/core/post/steady.ts	2026-12-23 08:17:25
+@@ -4,14 +4,28 @@
+ import * as THREE from 'three'
+ import { Pass, rt } from './fullscreen'
+ 
++/** Places the picture is read at, and steps of the correction the mean is worked out for, from -7 to 7 stops. */
++const NX = 28, NY = 18, STEPS = 64
++
+ export class Steady {
+-  private a = rt(1, 1, { type: THREE.FloatType }); private b = rt(1, 1, { type: THREE.FloatType }); private pass: Pass; private idle = 9; private on = false; private clean = false
++  private a = rt(1, 1, { type: THREE.FloatType }); private b = rt(1, 1, { type: THREE.FloatType }); private idle = 9; private on = false; private clean = false
++  // In three passes, so that the card can work side by side: all in one pixel these are ten thousand lookups one after the other, more than a millisecond.
++  private at = rt(NX, NY, { type: THREE.FloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); private curve = rt(STEPS, 1, { type: THREE.FloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })
++  private places: Pass; private means: Pass; private pass: Pass
+   constructor(private r: THREE.WebGLRenderer) {
+-    this.pass = new Pass('steady', `uniform sampler2D tSmall, tOld, tLocal; uniform float uLift; uniform vec3 uWhite; uniform float uExp, uHold, uEase;
+-      // Mean of the finished picture for a correction of c stops: the film's curve on 96 places.
+-      float mean(float c) { float m = 0.; for (int j = 0; j < 8; j++) for (int i = 0; i < 12; i++) { vec2 p = (vec2(i, j) + .5) / vec2(12., 8.); float x = dot(textureLod(tSmall, p, 0.).rgb * uWhite, vec3(.2126, .7152, .0722)) * uExp * exp2(clamp((-2.45 - textureLod(tLocal, p, 0.).r) * uLift, 0., .9)), t = (log2(max(x, 1e-7) / .18) + c) * .192, u = max(t, 0.), d = max(-t, 0.); m += .4587 + u / pow(1. + pow(u / .5413, 2.5), .4) - d / pow(1. + pow(d / .4587, 1.65), .60606); } return m / 96.; }
+-      void main(){ vec4 o = texelFetch(tOld, ivec2(0), 0); float c = o.g * uEase; if (uHold > .5) { float lo = -7., hi = 7.; for (int k = 0; k < 11; k++) { c = (lo + hi) * .5; if (mean(c) < o.r) lo = c; else hi = c; } } gl_FragColor = vec4(uHold > .5 ? o.r : mean(c), c, 0., 1.); }`,
+-      { tSmall: { value: null }, tOld: { value: null }, tLocal: { value: null }, uLift: { value: 0 }, uWhite: { value: new THREE.Vector3(1, 1, 1) }, uExp: { value: 1 }, uHold: { value: 0 }, uEase: { value: 0 } })
++    // 1. How bright each place is before the curve, in stops from grey. The lift for broad shade is localGain() of film.ts: change both together. A fairly sharp picture: in a blurred one black twigs before snow
++    // are lost, and the hold drifted by 7 of 255 between snow and fog.
++    this.places = new Pass('steady-places', `varying vec2 vUv; uniform sampler2D tSmall, tLocal; uniform float uLift, uExp; uniform vec3 uWhite;
++      void main(){ vec3 q = textureLod(tSmall, vUv, 0.).rgb; vec2 l = textureLod(tLocal, vUv, 0.).rg; float own = log2(max(dot(q, vec3(.2126, .7152, .0722)), 1e-4)) - l.r, x = dot(q * uWhite, vec3(.2126, .7152, .0722)) * uExp * exp2(clamp((-2.45 - l.r) * uLift, 0., .9) * mix(1., smoothstep(.4, .9, l.g), smoothstep(1., 2.2, own)));
++        gl_FragColor = vec4(log2(max(x, 1e-7) / .18), 0., 0., 1.); }`, { tSmall: { value: null }, tLocal: { value: null }, uLift: { value: 0 }, uWhite: { value: new THREE.Vector3(1, 1, 1) }, uExp: { value: 1 } })
++    // 2. Mean of the finished picture for each step of the correction: the film's curve on all places.
++    this.means = new Pass('steady-means', `uniform highp sampler2D tAt;
++      void main(){ float c = -7. + 14. * floor(gl_FragCoord.x) / ${STEPS - 1}., m = 0.; for (int j = 0; j < ${NY}; j++) for (int i = 0; i < ${NX}; i++) { float t = (texelFetch(tAt, ivec2(i, j), 0).r + c) * .192, u = max(t, 0.), d = max(-t, 0.); m += .4587 + u / pow(1. + pow(u / .5413, 2.5), .4) - d / pow(1. + pow(d / .4587, 1.65), .60606); } gl_FragColor = vec4(m / ${NX * NY}., 0., 0., 1.); }`, { tAt: { value: this.at.texture } })
++    // 3. Where that line, which only rises, passes the brightness that is kept.
++    this.pass = new Pass('steady', `uniform highp sampler2D tOld, tCurve; uniform float uHold, uEase; float at(int i) { return texelFetch(tCurve, ivec2(i, 0), 0).r; }
++      void main(){ vec4 o = texelFetch(tOld, ivec2(0), 0); float c = o.g * uEase;
++        if (uHold > .5) { int lo = 0, hi = ${STEPS - 1}; for (int k = 0; k < 6; k++) { if (hi - lo < 2) break; int m = (lo + hi) / 2; if (at(m) < o.r) lo = m; else hi = m; } float p = at(lo), q = at(hi); gl_FragColor = vec4(o.r, -7. + 14. * (float(lo) + clamp((o.r - p) / max(q - p, 1e-6), 0., 1.)) / ${STEPS - 1}., 0., 1.); return; }
++        float x = clamp((c + 7.) / 14. * ${STEPS - 1}., 0., ${STEPS - 1}. - .001); int i = int(x); gl_FragColor = vec4(mix(at(i), at(i + 1), fract(x)), c, 0., 1.); }`, { tOld: { value: null }, tCurve: { value: this.curve.texture }, uHold: { value: 0 }, uEase: { value: 0 } })
+   }
+   get texture(): THREE.Texture { return this.a.texture }
+   /** local, lift: the film's own help for broad shade. exposure: what the film will use. now: a jump or a still, nothing to keep. */
+@@ -19,7 +33,7 @@
+     // Outside a glide, and three seconds after it, nothing is drawn: the state stands at 0.
+     if (!glide && this.idle > 3) { this.on = false; if (this.clean) return; this.clean = true } else this.clean = false
+     const first = glide && !this.on; if (glide) this.on = true                      // its first frame measures what is to be kept
+-    const u = this.pass.u; u.tSmall.value = small; u.tLocal.value = local; u.uLift.value = lift; u.uWhite.value.copy(white); u.tOld.value = this.a.texture; u.uExp.value = exposure; u.uHold.value = hold && !now && !first ? 1 : 0; u.uEase.value = now || first || this.clean ? 0 : Math.exp(-dt / 0.42); this.idle = glide ? 0 : now ? 9 : this.idle + dt
+-    this.pass.render(this.r, this.b); [this.a, this.b] = [this.b, this.a]
++    const p = this.places.u, u = this.pass.u; p.tSmall.value = small; p.tLocal.value = local; p.uLift.value = lift; p.uWhite.value.copy(white); p.uExp.value = exposure; u.tOld.value = this.a.texture; u.uHold.value = hold && !now && !first ? 1 : 0; u.uEase.value = now || first || this.clean ? 0 : Math.exp(-dt / 0.42); this.idle = glide ? 0 : now ? 9 : this.idle + dt
++    this.places.render(this.r, this.at); this.means.render(this.r, this.curve); this.pass.render(this.r, this.b); [this.a, this.b] = [this.b, this.a]
+   }
+ }
+--- a/web/src/core/shade.ts	2026-12-23 08:17:25
++++ b/web/src/core/shade.ts	2026-12-23 08:17:25
+@@ -15,8 +15,8 @@
+ ;(THREE.ShaderChunk as any).fa_light = FA_LIGHT_GLSL; (THREE.ShaderChunk as any).fa_shadow = FA_SHADOW_GLSL
+ 
+ const COMMON = /* glsl */`
+-#ifdef FA_LEAF
+-uniform float uNight;
++#ifdef FA_PALE
++uniform float uNight; float faPale = 1.;      // share of this pixel that goes grey by moonlight
+ #endif
+ uniform float uSnow, uWet, uNits, uMove, uFaMoves; uniform vec3 uWind, uMe; uniform vec4 uShadeOpt; // snow, wet, visibility, translucent
+ varying vec3 vFaPos; varying float vFaCloud;
+@@ -133,7 +133,7 @@
+     if (done.has(m)) return m
+     done.add(m); materials.add(m)
+     m.addEventListener('dispose', () => materials.delete(m))
+-    const uShadeOpt = { value: new THREE.Vector4(o.snow ?? 1, o.wet ?? 1, o.visibility ?? 1, o.translucent ?? 0) }, leaf = (o.translucent ?? 0) > 0, moves = o.moves ?? (leaf ? 0.25 : 0), uFaMoves = { value: moves }, snow = (o.snow ?? 1) > 0, wet = (o.wet ?? 1) > 0
++    const uShadeOpt = { value: new THREE.Vector4(o.snow ?? 1, o.wet ?? 1, o.visibility ?? 1, o.translucent ?? 0) }, leaf = (o.translucent ?? 0) > 0, pale = o.pale ?? (leaf && (o.translucent ?? 0) < 0.99), moves = o.moves ?? (leaf ? 0.25 : 0), uFaMoves = { value: moves }, snow = (o.snow ?? 1) > 0, wet = (o.wet ?? 1) > 0
+     if ((m as any).isShaderMaterial) { const u = (m as any).uniforms; for (const src of [globals as any, light, shadow]) for (const k in src) u[k] ??= src[k]; return m }
+     const inject: Hook = s => {
+       if (!s.fragmentShader.includes('#include <common>') || !s.vertexShader.includes('#include <common>')) return
+@@ -148,7 +148,7 @@
+             faW = instanceMatrix * faW;
+           #endif
+           vFaPos = (modelMatrix * faW).xyz; vFaCloud = ${c ? 'faCloudShadow(vFaPos)' : '1.'};`)
+-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define FA_PIXEL gl_FragCoord.xy\n${moves ? '#define FA_MOVES\n' : ''}${leaf ? '#define FA_LEAF\n' : ''}${snow ? '#define FA_SNOW\n' : ''}${wet ? '#define FA_WET\n' : ''}` + DEFS + (DEBUG ? `#define FA_SHOW ${DEBUG === 'levels' ? 1 : DEBUG === 'pick' ? 2 : 3}\nint faDbgA, faDbgL; float faDbgW; vec3 faDebug;\n` : '') + COMMON + FA_LIGHT_GLSL + FA_SHADOW_GLSL)
++      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define FA_PIXEL gl_FragCoord.xy\n${moves ? '#define FA_MOVES\n' : ''}${leaf ? '#define FA_LEAF\n' : ''}${pale ? '#define FA_PALE\n' : ''}${snow ? '#define FA_SNOW\n' : ''}${wet ? '#define FA_WET\n' : ''}` + DEFS + (DEBUG ? `#define FA_SHOW ${DEBUG === 'levels' ? 1 : DEBUG === 'pick' ? 2 : 3}\nint faDbgA, faDbgL; float faDbgW; vec3 faDebug;\n` : '') + COMMON + FA_LIGHT_GLSL + FA_SHADOW_GLSL)
+       if (s.fragmentShader.includes('#include <normal_fragment_maps>') && s.fragmentShader.includes('diffuseColor')) {
+         s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + SURFACE)
+         s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + DIRECT)
+@@ -170,9 +170,21 @@
+               gl_FragColor.a = clamp(dot(reflectedLight.indirectDiffuse, vec3(1.)) / max(dot(outgoingLight, vec3(1.)), 1e-6), 0., .996);
+             #endif
+           #endif
+-          #if defined( FA_LEAF ) && defined( RE_IndirectDiffuse )
+-            // By moonlight an eye sees no colour, and what little it sees is cool. Only near a lamp do leaves keep theirs.
+-            if (uNight > 0.) { float a = dot(faLeafLamp, vec3(.2126, .7152, .0722)), l = dot(gl_FragColor.rgb, vec3(.2126, .7152, .0722)); gl_FragColor.rgb = mix(gl_FragColor.rgb, l * vec3(.42, .48, .45), uNight * (.84 - .2 * smoothstep(0., .02, dot(faKeyE, vec3(.2126, .7152, .0722)))) * step(uShadeOpt.w, .01) * (1. - smoothstep(.05, .35, a / max(dot(irradiance, vec3(.2126, .7152, .0722)), 1e-5)))); }
++          #if defined( FA_PALE ) && defined( RE_IndirectDiffuse )
++            #ifdef FA_LEAF
++              #define FA_LAMPLIGHT faLeafLamp
++            #else
++              #define FA_LAMPLIGHT faLampPart
++            #endif
++            // Crowns are lit from one side; what is low or lies on the ground takes its colour back sooner.
++            #define FA_KEEP uShadeOpt.w > 0. && uShadeOpt.w < .01 ? .05 : .01, uShadeOpt.w > 0. && uShadeOpt.w < .01 ? .35 : .1
++            // By moonlight an eye sees no colour, and what little it sees is cool. Only near a lamp do leaves keep theirs: crowns, bushes, creeper and what lies on the ground.
++            #ifdef FA_STILL_LIGHT
++              #define FA_ALLLIGHT (irradiance + .5 * stSky)      // there the sky comes as single directions and is not in it
++            #else
++              #define FA_ALLLIGHT irradiance
++            #endif
++            if (uNight * faPale > 0.) { float a = dot(FA_LAMPLIGHT, vec3(.2126, .7152, .0722)), l = dot(gl_FragColor.rgb, vec3(.2126, .7152, .0722)); gl_FragColor.rgb = mix(gl_FragColor.rgb, l * vec3(.42, .48, .45), uNight * (.84 - .2 * smoothstep(0., .02, dot(faKeyE, vec3(.2126, .7152, .0722)))) * faPale * (1. - smoothstep(FA_KEEP, a / max(dot(FA_ALLLIGHT, vec3(.2126, .7152, .0722)), 1e-5)))); }
+           #endif
+           if (!(dot(gl_FragColor, vec4(1.)) < 6e4)) gl_FragColor = vec4(min(max(gl_FragColor.rgb, vec3(0.)), vec3(2e3)), .996); if (!(gl_FragColor.r >= 0. && gl_FragColor.g >= 0. && gl_FragColor.b >= 0.)) gl_FragColor.rgb = vec3(0.);
+           #ifdef FA_LEAF
+@@ -195,7 +207,7 @@
+     let userKey: () => string = Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? (m as any).customProgramCacheKey.bind(m) : () => user.toString()
+     const both: Hook = (s, r) => { user(s, r); inject(s, r) }
+     Object.defineProperty(m, 'onBeforeCompile', { configurable: true, enumerable: false, get: () => both, set: (f: Hook) => { user = f.bind(m) } })
+-    Object.defineProperty(m, 'customProgramCacheKey', { configurable: true, enumerable: false, get: () => () => `${userKey()}|fa2|${+!!o.worldNormalUp}${+leaf}${+snow}${+wet}${+!!moves}`, set: (f: () => string) => { userKey = f.bind(m) } })
++    Object.defineProperty(m, 'customProgramCacheKey', { configurable: true, enumerable: false, get: () => () => `${userKey()}|fa2|${+!!o.worldNormalUp}${+leaf}${+pale}${+snow}${+wet}${+!!moves}`, set: (f: () => string) => { userKey = f.bind(m) } })
+     m.needsUpdate = true
+     return m
+   }
+--- a/web/src/core/sky.ts	2026-12-23 08:17:25
++++ b/web/src/core/sky.ts	2026-12-23 08:17:25
+@@ -87,6 +87,10 @@
+   private turn = 0
+   /** Share of the town's light that reaches the ground past the clouds, 0..1. */
+   around = 0
++  /** The town's light that reaches the ground without being in the picture of the sky, as radiance from everywhere, pre-exposed. For the settled picture (still.ts), which takes its light from that picture. */
++  town = new THREE.Color(0, 0, 0)
++  /** How far the light of the sky is drawn towards grey where it falls on things, 0..1. The settled picture does the same. */
++  greyer = 0
+   /** 0..1: the sun is low in the evening, the sky open. */
+   gold = 0
+   private held = 0
+@@ -96,6 +100,8 @@
+   gliding = false
+   /** ... and ends by day: then the brightness is kept from the start, for on the way the moon may set. */
+   toDay = false
++  /** The weather is on its way to another. Set by the engine from the clock: the look itself, rounded, stands still for single frames at the slow ends of a change. */
++  changing = false
+   /** The sun is in twilight and the hour on its way through. */
+   hold = false
+   /** Seconds for which the light meter should hurry. */
+@@ -178,7 +184,8 @@
+     const lamps = lum(CLEAR_TOWN) * Math.PI * (1 - grey) * g.uNight.value * (1 - THREE.MathUtils.smoothstep(s.y, -0.2, -0.05)) + lum(CLOUD_TOWN) * Math.PI * this.around
+     this.level = 2 ** stops * (meter + lamps * 0.55) / light_
+     // Through twilight in a glide the film keeps its brightness (post/steady.ts), and the light meter hurries.
+-    this.hold = this.gliding && s.y < 0.1 && (this.toDay || s.y > -0.15); this.hurry = this.gliding ? 1.5 : Math.max(0, this.hurry - dt)
++    // The same while the weather changes in the evening: the clouds thicken before the light meter has followed, and the picture sagged on the way.
++    this.hold = this.gliding && ((s.y < 0.1 && (this.toDay || s.y > -0.15)) || (this.changing && s.y < 0.2 && s.y > -0.15 && when.hour > 12)); this.hurry = this.gliding ? 1.5 : Math.max(0, this.hurry - dt)
+     h.uTownAir.value.copy(TOWN_LOW).multiplyScalar(pre * lit * 0.3)
+     // An hour of gold before sunset: the sky towards the sun is held back, as a graduated filter does, so that sky and lawn both keep their drawing.
+     this.gold = when.hour > 12 ? (1 - grey) * (1 - THREE.MathUtils.smoothstep(s.y, 0.12, 0.26)) * THREE.MathUtils.smoothstep(s.y, -0.14, -0.02) : 0
+@@ -220,13 +227,13 @@
+     }
+     L.sun.copy(s); L.eye.copy(camera.position); L.look = look; this.jumped = jump
+ 
+-    this.updateProbe(jump, look); let town = 0
++    this.updateProbe(jump, look); let town = 0; this.town.setRGB(0, 0, 0)
+     if (this.haveProbe) {
+       for (let i = 0; i < 9; i++) this.sh.coefficients[i].copy(this.rawSH.coefficients[i]).multiplyScalar(pre * this.fade)
+       const air = (1 - grey) * g.uNight.value * (1 - THREE.MathUtils.smoothstep(s.y, -0.2, -0.05)) * pre, c = this.sh.coefficients[0]; c.x += CLEAR_TOWN.r * air * 3.545; c.y += CLEAR_TOWN.g * air * 3.545; c.z += CLEAR_TOWN.b * air * 3.545; town = air
+-      const q = this.around * pre * 3.545; c.x += CLOUD_TOWN.r * q; c.y += CLOUD_TOWN.g * q; c.z += CLOUD_TOWN.b * q
++      const q = this.around * pre * 3.545; c.x += CLOUD_TOWN.r * q; c.y += CLOUD_TOWN.g * q; c.z += CLOUD_TOWN.b * q; this.town.copy(CLEAR_TOWN).multiplyScalar(air).add(tmp.copy(CLOUD_TOWN).multiplyScalar(this.around * pre))
+       // Shade is grey with a slightly cool cast, not slate blue: on the same paving, photographs of the quad go from sun to shade by 0.4 to 0.7 stops of blue against red, the bare tables by 1.3. Snow throws enough warm light about by itself.
+-      const f = 0.45 * (1 - g.uSnow.value) * THREE.MathUtils.smoothstep(s.y, -0.05, 0.05); if (f) for (const v of this.sh.coefficients) { const l = v.x * 0.2126 + v.y * 0.7152 + v.z * 0.0722; v.x += (l - v.x) * f; v.y += (l - v.y) * f; v.z += (l - v.z) * f }
++      const f = this.greyer = 0.45 * (1 - g.uSnow.value) * THREE.MathUtils.smoothstep(s.y, -0.05, 0.05); if (f) for (const v of this.sh.coefficients) { const l = v.x * 0.2126 + v.y * 0.7152 + v.z * 0.0722; v.x += (l - v.x) * f; v.y += (l - v.y) * f; v.z += (l - v.z) * f }
+       light?.setSky(this.sh); this.scene.environmentIntensity = this.probeGain
+     }
+     g.uSkyE.value.copy(this.haveProbe ? raw.sky : raw.est).multiplyScalar(pre).add(tmp.copy(CLEAR_TOWN).multiplyScalar(Math.PI * town)).add(tmp.copy(CLOUD_TOWN).multiplyScalar(Math.PI * this.around * pre))
+--- a/web/src/core/still/maps.ts	2026-12-23 08:17:25
++++ b/web/src/core/still/maps.ts	2026-12-23 08:17:25
+@@ -92,7 +92,7 @@
+     let i = 0; const mk = (n: number): Map1 => { const slot = take(n); slots.push(slot); return { i: i++, slot, R: new THREE.Vector3(), U: new THREE.Vector3(), L: new THREE.Vector3(), a: 0, b: 0, ha: 1, hb: 1, top: 0, range: 1, texel: 1, camera: new THREE.OrthographicCamera(), light: null, packs: new WeakMap(), prox: new WeakMap() } }
+     this.key = Array.from({ length: l.key.levels }, () => mk(l.key.tile)); this.sky = Array.from({ length: l.sky.lights }, () => Array.from({ length: l.sky.levels }, () => mk(l.sky.tile)))
+     const gl = this.gl, st = this.r.state as any, layers = layer + 1, t = this.tex = gl.createTexture()!
+-    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, this.clamp ? gl.DEPTH_COMPONENT16 : gl.DEPTH_COMPONENT32F, S, S, layers); this.stats.bytes = S * S * layers * (this.clamp ? 2 : 4)
++    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.DEPTH_COMPONENT32F, S, S, layers); this.stats.bytes = S * S * layers * 4
+     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, this.reversed ? gl.GEQUAL : gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v)
+     this.ext.sourceTexture = t; this.ext.name = 'still-shadows'
+     for (let k = 0; k < layers; k++) {
+@@ -158,14 +158,16 @@
+       if (q[1] < q[0]) { q[0] = fwd.dot(R) - 1; q[1] = q[0] + 2; q[2] = 0; q[3] = 2; q[4] = 0; q[5] = 2 }
+       let ha = Math.max((q[1] - q[0]) / 2, 0.4), hb = Math.max((q[3] - q[2]) / 2, 0.4); ha *= 1.03 + 6 / n; hb *= 1.03 + 6 / n; const tx = (2 * ha) / n, ty = (2 * hb) / n
+       m.R.copy(R); m.U.copy(U); m.L.copy(L); m.ha = ha; m.hb = hb; m.a = (q[0] + q[1]) / 2 + (j[0] - 0.5) * tx; m.b = (q[2] + q[3]) / 2 + (j[1] - 0.5) * ty; m.texel = Math.sqrt(tx * ty)
+-      const pad = 0.5 + (q[5] - q[4]) * 0.02; m.top = q[5] + pad + (this.clamp ? 0 : Math.min(3200, 110 / Math.max(L.y, 0.03))); m.range = m.top - q[4] + pad
++      // Room for whatever stands towards the light, however far: 110 m high at most. Pressing it onto the near end instead (depth clamp) lost whole pieces of the shadow of a building when the sun was low: a wedge of
++      // sun on the lawn, and the maple before McGraw pale in the evening light. Over such a length 16 bits are too coarse, hence 32.
++      const pad = 0.5 + (q[5] - q[4]) * 0.02; m.top = q[5] + pad + Math.min(3200, 110 / Math.max(L.y, 0.03)); m.range = m.top - q[4] + pad
+       const c = m.camera; c.left = -ha; c.right = ha; c.bottom = -hb; c.top = hb; c.near = 0; c.far = m.range; c.updateProjectionMatrix()
+       c.matrixWorld.makeBasis(R, U, L).setPosition(this.v.set(0, 0, 0).addScaledVector(R, m.a).addScaledVector(U, m.b).addScaledVector(L, m.top)); c.matrixWorldInverse.copy(c.matrixWorld).invert()
+       const u = this.uniforms, ka = 1 / (2 * ha), kb = 1 / (2 * hb), kz = (this.reversed ? 1 : -1) / m.range
+       u.stX.value[m.i].set(R.x * ka, R.y * ka, R.z * ka, 0.5 - m.a * ka); u.stY.value[m.i].set(U.x * kb, U.y * kb, U.z * kb, 0.5 - m.b * kb)
+       // depth from the light's side: (top - p.L) / range, or 1 minus that when depth is reversed
+       u.stZ.value[m.i].set(L.x * kz, L.y * kz, L.z * kz, this.reversed ? 1 - m.top / m.range : m.top / m.range)
+-      const grain = m.range / 65536; u.stP.value[m.i].set(2 * ha * tx, 2 * hb * ty, 0.12 * Math.max(tx, ty) + 1.5 * grain, 1.2 * Math.max(tx, ty) + 0.004 + 1.5 * grain)
++      const grain = m.range / 4e6; u.stP.value[m.i].set(2 * ha * tx, 2 * hb * ty, 0.12 * Math.max(tx, ty) + 1.5 * grain, 1.2 * Math.max(tx, ty) + 0.004 + 1.5 * grain)
+     })
+   }
+ 
+--- a/web/src/core/still/variant.ts	2026-12-23 08:17:25
++++ b/web/src/core/still/variant.ts	2026-12-23 08:17:25
+@@ -17,19 +17,20 @@
+ const LIGHT = FA_LIGHT_GLSL.replace(/\bvec3 (faAmbient(?:Ground|Leaf)?)\(/g, 'vec3 $1Live(') + /* glsl */`
+ #ifndef FA_STILL_LIGHT
+ #define FA_STILL_LIGHT
+-uniform float stBounceGain;
++uniform float stBounceGain; uniform vec3 stTown, stSky;      // the town's light at night, which is in no picture of the sky (radiance); all light of the sky on open ground, for telling lamp light apart
++vec3 stTownOn(vec3 P, vec3 N) { return dot(stTown, vec3(1.)) > 0. ? stTown * PI * faSkyVis(P, N) : vec3(0.); }
+ vec3 stBounce(vec3 P, vec3 N) { return faLvBounce(P, N, faLvAbove(P), false) * stBounceGain; }
+ #ifdef ST_LIVE_AMBIENT
+ vec3 faAmbient(vec3 P, vec3 N) { return faAmbientLive(P, N); }
+ #else
+-vec3 faAmbient(vec3 P, vec3 N) { return stBounce(P, N) + (faLampPart = faLamps(P, N)); }
++vec3 faAmbient(vec3 P, vec3 N) { return stBounce(P, N) + stTownOn(P, N) + (faLampPart = faLamps(P, N)); }
+ #endif
+ vec3 faAmbientGround(vec3 P, vec3 N) {
+-  float h = faLvAbove(P); vec3 o = faLvBounce(P, N, h, false) * stBounceGain;
+-  if (dot(faLvLamp, vec3(1.)) > 0.) { vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; float b = texture(faLvGnd, u).b; o += faLvLamp * (b * b * faLvIn(u, vec2(1.), .02) * faLvMix.z * (1. - smoothstep(1.5, 3., abs(h))) * max(N.y, 0.)); }
++  float h = faLvAbove(P); vec3 o = faLvBounce(P, N, h, false) * stBounceGain + stTownOn(P, N);
++  if (dot(faLvLamp, vec3(1.)) > 0.) { vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; float b = texture(faLvGnd, u).b; o += faLampPart = faLvLamp * (b * b * faLvIn(u, vec2(1.), .02) * faLvMix.z * (1. - smoothstep(1.5, 3., abs(h))) * max(N.y, 0.)); }
+   return o;
+ }
+-vec3 faAmbientLeaf(vec3 P) { return faLvBounce(P, vec3(0.), faLvAbove(P), true) * stBounceGain + (faLeafLamp = faLampsLeaf(P)); }
++vec3 faAmbientLeaf(vec3 P) { return faLvBounce(P, vec3(0.), faLvAbove(P), true) * stBounceGain + .7 * stTownOn(P, vec3(0., 1., 0.)) + (faLeafLamp = faLampsLeaf(P)); }
+ #endif
+ `
+ 
+@@ -46,7 +47,7 @@
+ export class Variant {
+   /** True while programs for the still target are being chosen. */
+   on = false
+-  uniforms: Record<string, THREE.IUniform> = { stBounceGain: { value: 1 } }
++  uniforms: Record<string, THREE.IUniform> = { stBounceGain: { value: 1 }, stTown: { value: new THREE.Color(0, 0, 0) }, stSky: { value: new THREE.Color(0, 0, 0) } }
+   private known = new WeakSet<THREE.Material>()
+   private made = new WeakSet<THREE.Material>()
+   private odd = new Set<string>()
+--- a/web/src/core/still.ts	2026-12-23 08:17:25
++++ b/web/src/core/still.ts	2026-12-23 08:17:25
+@@ -102,8 +102,8 @@
+       const only = this.n === 0 ? -1 : i % m.layout.key.levels; m.setKey(light++, d, E, this.seen, this.fwd, this.pixel, J, only); list.push({ from: -1, only })
+     }
+     const keys = light
+-    for (let k = 0; k < this.skies; k++) { const [u, v] = pair(i * this.skies + k, ASK.sky, q), s = this.sky.pick(u, v, this.s); s.E.multiplyScalar(1 / this.skies); m.setSky(light++, k, s.dir, s.E, this.seen, this.fwd, this.pixel, [J[1], (J[0] + k * 0.618) % 1, J[2]]); list.push({ from: k }) }
+-    m.uniforms.stN.value.set(light, keys, 1.5 / m.layout.size, i); m.draw(list)
++    for (let k = 0; k < this.skies; k++) { const [u, v] = pair(i * this.skies + k, ASK.sky, q), s = this.sky.pick(u, v, this.s), g = lum(s.E), f = e.sky.greyer; s.E.setRGB(s.E.r + (g - s.E.r) * f, s.E.g + (g - s.E.g) * f, s.E.b + (g - s.E.b) * f).multiplyScalar(1 / this.skies); m.setSky(light++, k, s.dir, s.E, this.seen, this.fwd, this.pixel, [J[1], (J[0] + k * 0.618) % 1, J[2]]); list.push({ from: k }) }
++    this.variant.uniforms.stTown.value.copy(e.sky.town); this.variant.uniforms.stSky.value.copy(e.globals.uSkyE.value); m.uniforms.stN.value.set(light, keys, 1.5 / m.layout.size, i); m.draw(list)
+     // where in the pixel, and where in the opening of the lens: the eye moves aside, the picture is sheared back so that the plane in focus stays where it is
+     const [x, y] = pair(i, ASK.pixel, q), c = this.camera, P = c.projectionMatrix.copy(this.base).elements, lens = e.pipeline.lens; P[8] += (2 * this.filter.at(x)) / this.sum.width; P[9] += (2 * this.filter.at(y)) / this.sum.height
+     if (lens) {
+--- a/web/src/core/types.ts	2026-12-23 08:17:25
++++ b/web/src/core/types.ts	2026-12-23 08:17:25
+@@ -35,6 +35,7 @@
+   visibility?: number    // strength of baked sky visibility, 0..1 (default 1)
+   translucent?: number   // leaves, awnings: light through the back face, 0..1 (default 0)
+   moves?: number         // how fast it moves by itself, metres per second in a fresh breeze; negative: whatever the wind does (people). Leaves (translucent) have 0.25 unless you say 0. The antialiasing needs to know
++  pale?: boolean         // loses its colour by moonlight and keeps it near a lamp, as leaves do. Default: the crowns of trees (translucent up to .01). A shader may set faPale (0..1) to say how much of a pixel is leaves
+   worldNormalUp?: boolean // light as if facing up (grass, small plants)
+ }
+ 
+--- a/web/src/world/life/figures.ts	2026-12-23 08:17:25
++++ b/web/src/world/life/figures.ts	2026-12-23 08:17:25
+@@ -174,7 +174,7 @@
+         #endif`))
+         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pRough;')
+         .replace('#include <normal_fragment_begin>', hair ? 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;' : '#include <normal_fragment_begin>\n#ifdef PHOTO\nif (vPKind.x < ' + (PLAIN - 1) + '.) normal = normalize(pFrame(-vViewPosition, normal, vPUv) * pN);\n#endif')
+-        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n// A lit walk throws the light of its lamp back at whoever stands on it: most on what looks down, a good part on every side.\nif (faLampOn.w > .5) reflectedLight.indirectDiffuse += faLampsLeaf(vFaPos) * (1. - .6 * inverseTransformDirection(normal, viewMatrix).y) * BRDF_Lambert(material.diffuseColor);\nreflectedLight.indirectDiffuse *= vPTint.a; reflectedLight.indirectSpecular *= vPTint.a;\npDissolve();     // last: after a discard, derivatives and mip levels of the pixels next to it are undefined')
++        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n// A lit walk throws the light of its lamp back at whoever stands on it: most on what looks down, a good part on every side.\nif (faLampOn.w > .5) { vec3 e = faLampPart + faLampsLeaf(vFaPos) * (1. - .6 * inverseTransformDirection(normal, viewMatrix).y); float l = dot(e, vec3(.2126, .7152, .0722)) / 3.; reflectedLight.indirectDiffuse += (e * inversesqrt(1. + l * l) - faLampPart) * BRDF_Lambert(material.diffuseColor); }      // right under a lamp it is held, as on leaves: a red sweater is not a neon sign\nreflectedLight.indirectDiffuse *= vPTint.a; reflectedLight.indirectSpecular *= vPTint.a;\npDissolve();     // last: after a discard, derivatives and mip levels of the pixels next to it are undefined')
+     }
+     m.customProgramCacheKey = () => 'people' + +hair + (m.defines as any).PHOTO
+     return this.ctx.shade(m, { snow: 0, wet: 0.25, moves: -1 })
+--- a/web/src/world/plants/shrubs.ts	2026-12-23 08:17:25
++++ b/web/src/world/plants/shrubs.ts	2026-12-23 08:17:25
+@@ -208,7 +208,7 @@
+         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vNs; varying vec4 vS; uniform vec4 uTint[4], uSeason;').replace('#include <color_fragment>', `{ vec3 c = vec3(0.); for (int i = 0; i < 4; i++) c += uSeason[i] * mix(vec3(.05, .085, .03) * uTint[i].rgb, uTint[i].rgb, uTint[i].a);
+           float n = faNoise(vFaPos.xz * 9. + vFaPos.y * 7.) * .6 + faNoise(vFaPos.zy * 23. + vFaPos.x * 17.) * .4; diffuseColor.rgb = c * mix(.24, .75 + 1. * n, vS.y) * mix(.45, 1., vS.x); }`).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+ { vec3 q = vFaPos * 6.; vec3 b = vec3(faNoise(q.yz), faNoise(q.zx + 7.), faNoise(q.xy + 13.)) + .6 * vec3(faNoise(q.zy * 2.7), faNoise(q.xz * 2.7 + 3.), faNoise(q.yx * 2.7 + 9.)) - .8; normal = normalize(normal + (viewMatrix * vec4(b, 0.)).xyz * 1.1 * vS.y); }`); seeThrough(s, this.ctx.globals) } } }
+-    wireCore(cm, false); cm.customProgramCacheKey = () => 'shrub-core'; this.ctx.shade(cm, { snow: 0.9 })
++    wireCore(cm, false); cm.customProgramCacheKey = () => 'shrub-core'; this.ctx.shade(cm, { snow: 0.9, pale: true })
+     const core = new THREE.Mesh(cg, cm); core.name = 'shrub-core-' + k.name; core.frustumCulled = false; core.castShadow = core.receiveShadow = true; const cd = new THREE.MeshDepthMaterial(); wireCore(cd, true); cd.customProgramCacheKey = () => 'shrub-core-depth'; core.customDepthMaterial = cd
+     const set: (typeof this.sets)[0] = { k, id, sprigs, core, tris: idx.length / 3 / N, nS: 0, nC: 0, nT: 0 }
+     if (k.stems) set.stems = this.stems(k, U, inst)
+--- a/web/src/world/terrain/ground-material.ts	2026-12-23 08:17:25
++++ b/web/src/world/terrain/ground-material.ts	2026-12-23 08:17:25
+@@ -156,7 +156,7 @@
+   s.a = int(c.y * 7. + c.x); vec2 o = c - n; s.b = o.x < 0. || o.y < 0. || o.x > 6. || o.y > 3. ? 1 : int(o.y * 7. + o.x); s.d = e * 6.; s.n = n;
+ }
+ 
+-float gRough, gAO, gSpec, gSunny, gGrass = 0.;             // gSunny: share of the direct light that gets past blades, leaves and banks of snow
++float gRough, gAO, gSpec, gSunny, gGrass = 0., gFallen = 0.;             // gFallen: share of leaves lying here; gSunny: share of the direct light that gets past blades, leaves and banks of snow
+ /** Everything. Returns false when the grass camera only wants colour and cover (they are in col and nw.x then). */
+ bool gSurface(vec3 P, vec3 N, out vec3 c, out vec3 nw) {
+   if (uGDebug == 7) { c = vec3(.07, .09, .035); nw = N; gRough = .9; gAO = gSpec = gSunny = 1.; return true; }   // ?ground=flat: what everything else costs
+@@ -256,7 +256,7 @@
+     if (am > .003) {
+       vec3 old = vec3(.13, .08, .045); float age = uGSeason.w * .85 + uGSeason.x + uGSeason.z * (a == 4 ? .75 : .2);
+       vec2 ln; float ls; vec4 q = gLeaves(xz, dx, dy, am, can.a, mix(lit.rgb * lit.rgb, old, age), foot, mix(texture2D(uArchNoise, xz * .19 + .13), vec4(.42), smoothstep(.03, .12, foot)), mix(texture2D(uArchNoise, xz * .047 + .71), vec4(.5), smoothstep(.2, .6, foot)), ln, ls);
+-      gSunny *= 1. - .8 * ls * (1. - q.a); c = mix(c, q.rgb * mix(1., clamp(gLum(c) / max(gLum(big), .01), .5, 1.6), smoothstep(.006, .022, foot) * near), q.a); nw = normalize(mix(nw, normalize(N + vec3(ln.x, 0., ln.y) * 1.1), q.a)); r = mix(r, ha ? .6 : .82, q.a); ao = mix(ao, ha ? 1. : .86, q.a); gSpec = mix(gSpec, ha ? .7 : .22, q.a); h = mix(h, .8, q.a); gGrass *= 1. - q.a;
++      gSunny *= 1. - .8 * ls * (1. - q.a); c = mix(c, q.rgb * mix(1., clamp(gLum(c) / max(gLum(big), .01), .5, 1.6), smoothstep(.006, .022, foot) * near), q.a); nw = normalize(mix(nw, normalize(N + vec3(ln.x, 0., ln.y) * 1.1), q.a)); r = mix(r, ha ? .6 : .82, q.a); ao = mix(ao, ha ? 1. : .86, q.a); gSpec = mix(gSpec, ha ? .7 : .22, q.a); h = mix(h, .8, q.a); gGrass *= 1. - q.a; gFallen = q.a;
+     }
+   }
+ 
+@@ -295,7 +295,7 @@
+     vec3 sn = vec3(.82, .85, .895) * mix(vec3(1.), vec3(.62, .6, .57), dirt * (.4 + .9 * n1.b)); vec2 sl = -(g1 * .085 * (keep > .5 ? 1. : .3) + g2 * .006); if (bank > 0.) sl += en * (keep > .5 ? (d - .3) * 3. : 1.) * bank;
+     gSunny = mix(gSunny, 1., cv); if (keep < .35 && kb > .5 && over > 0. && drawn > 0.) gSunny *= 1. - drawn + drawn * smoothstep(.7, 1.1, d / max((.13 + .1 * q0.r) * uGSnow * over, .01));   // the bank's shadow on the shovelled path
+     vec2 ps = vec2(0.); float tread = D < 16. ? gPrints(xz, texture2D(uArchNoise, xz * 5.3).r, ps) * smoothstep(.5, .95, cv) : 0.; if (tread > 0. || dot(ps, ps) > 0.) { sl += ps * .42 * cv; sn *= mix(vec3(1.), vec3(.68, .73, .83), tread) * (1. - .12 * tread * n1.b); }
+-    c = mix(c, sn, cv); nw = normalize(mix(nw, normalize(N + vec3(sl.x, 0., sl.y)), cv)); r = mix(r, .72, cv); ao = mix(ao, 1. - .42 * tread, cv); gSpec = mix(gSpec, .8 - .5 * tread, cv); gGrass *= 1. - cv;
++    c = mix(c, sn, cv); nw = normalize(mix(nw, normalize(N + vec3(sl.x, 0., sl.y)), cv)); r = mix(r, .72, cv); ao = mix(ao, 1. - .42 * tread, cv); gSpec = mix(gSpec, .8 - .5 * tread, cv); gGrass *= 1. - cv; gFallen *= 1. - cv;
+     if (keep < .35) { float damp = uGSnow * (1. - cv); c *= mix(1., .62, damp); r = mix(r, .5, damp); }                 // salt and meltwater on what was cleared
+   }
+ 
+@@ -336,10 +336,10 @@
+       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvGP = (modelMatrix * vec4(position, 1.)).xyz; vGN = normalize(mat3(modelMatrix) * normal); vGUv = ${uv ? 'uv' : 'vec2(vGP.x, -vGP.z)'};`)
+     s.fragmentShader = s.fragmentShader.replace('void main() {', `${uv ? '#define GROUND_UV' : ''}\n${MATERIAL_GLSL}\n${PAGES_GLSL}\n${GRASS_GROUND_GLSL}\n${PRINTS_GLSL}\n${PARS}\n${LIGHT_PARS}\nvoid main() {`)
+       .replace('#include <normal_fragment_maps>', `${SURFACE}\n#include <normal_fragment_maps>`)
+-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= gSpec; material.specularColorBlended *= gSpec; material.specularF90 *= gSpec;')
++      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nfaPale = gFallen;\nmaterial.specularColor *= gSpec; material.specularColorBlended *= gSpec; material.specularF90 *= gSpec;')
+       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= gAO * (1. + gGrass * (grassAmbient(vec3(1.), normalize(vGN), normalize(cameraPosition - vGP)).x - 1.)); reflectedLight.indirectSpecular *= gAO;')
+   }
+   m.customProgramCacheKey = () => 'ground' + +uv
+   m.userData.debug = own.uGDebug
+-  return ctx.shade(m, { snow: 0, wet: 0 })
++  return ctx.shade(m, { snow: 0, wet: 0, pale: true })
+ }

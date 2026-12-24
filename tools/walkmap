@@ -1,0 +1,6 @@
+#!/bin/bash
+# What feet stand on in the Arts Quad, taken from the drawn geometry itself (web/public/gen/nav/quad.*, used by core/ground.ts).
+#   tools/walkmap make     look down on everything that is drawn and write the map. Needed after any change to buildings, paving, stairs, benches or terrain of the quad
+#   tools/walkmap check    compare the walking height with the drawn surface every half metre and list every place that is off by more than 5 cm
+#   tools/walkmap walk [n] walk with the W key to every landing and door step of the eleven buildings and back, and to n places at random
+set -uo pipefail; H="$(cd "$(dirname "$0")/.." && pwd)"; "$H/tools/forge" push tools/walkmap.mjs tools/walkmap.js tools/walkmap-walk.js; "$H/tools/forge" run "node tools/walkmap.mjs ${*:-check}"

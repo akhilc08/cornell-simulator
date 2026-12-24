@@ -1,0 +1,45 @@
+--- a/web/src/core/sky-clouds.ts	2026-12-23 06:09:16
++++ b/web/src/core/sky-clouds.ts	2026-12-23 06:09:16
+@@ -263,9 +263,13 @@
+     u.uCloudsOn.value = this.on ? 1 : 0; u.uCirrus.value.set(this.look.cirrus, this.drift.x * 2.2, this.drift.y * 2.2, 8800 - eye.y)
+     if (now || this.time - this.shadowAt > 1.5) this.drawShadow(eye, key)
+     const s = this.shadow.uCloudShadow.value; s.w = this.time - this.shadowAt; this.shadow.uCloudSlant.value.set(key.x / Math.max(key.y, 0.03), 250, key.z / Math.max(key.y, 0.03))
+-    s.x = this.plane.x + w.x * s.w; s.y = this.plane.y + w.y * s.w
++    s.x = this.plane.x + w.x * s.w; s.y = this.plane.y + w.y * s.w; s.w = this.open
+   }
+   private plane = new THREE.Vector2()
++  /** 0..1: how far the shadows of single clouds are left out. While one weather turns into another their map lags behind and jumps, and the weather dims the sun by itself. */
++  open = 0
++  /** Draw the shadow map anew in the next frame. */
++  renew(): void { this.shadowAt = -1e9 }
+   private drawShadow(eye: THREE.Vector3, key: THREE.Vector3): void {
+     if (this.tile !== 0 && this.fresh === 0) return
+     const v = this.vol, keep = [v.uCl.value.clone(), v.uCl2.value.clone(), v.uClMove.value.clone(), v.uClHole.value.clone(), v.uKey.value.clone(), v.uO.value.clone()]
+@@ -280,6 +284,6 @@
+ #ifndef FA_CLOUD_SHADOW
+ #define FA_CLOUD_SHADOW
+ uniform sampler2D tCloudShadow; uniform vec4 uCloudShadow; uniform vec3 uCloudSlant;
+-float faCloudShadow(vec3 P) { vec2 q = P.xz - uCloudSlant.xz * (P.y - uCloudSlant.y); return texture(tCloudShadow, clamp((q - uCloudShadow.xy) * uCloudShadow.z + .5, .002, .998)).r; }
++float faCloudShadow(vec3 P) { vec2 q = P.xz - uCloudSlant.xz * (P.y - uCloudSlant.y); return mix(texture(tCloudShadow, clamp((q - uCloudShadow.xy) * uCloudShadow.z + .5, .002, .998)).r, 1., uCloudShadow.w); }
+ #endif
+ `
+--- a/web/src/core/sky.ts	2026-12-23 06:09:16
++++ b/web/src/core/sky.ts	2026-12-23 06:09:16
+@@ -90,6 +90,8 @@
+   /** 0..1: the sun is low in the evening, the sky open. */
+   gold = 0
+   private held = 0
++  private was = 0
++  private turned = false
+   /** The hour or the weather is gliding to another. Set by the engine. */
+   gliding = false
+   /** ... and ends by day: then the brightness is kept from the start, for on the way the moon may set. */
+@@ -205,6 +207,8 @@
+     if (lit) { const f = 1 - 0.8 * lit; u.uCloudSun.value.multiplyScalar(f); u.uCloudSky.value.multiplyScalar(f); u.uCirrusSun.value.multiplyScalar(f) }                          // what the moon sends through a closed cover is as little as the town
+     u.uCloudTown.value.copy(TOWN).multiplyScalar(pre * g.uNight.value * 1.5).add(tmp.copy(CLOUD_TOWN).multiplyScalar(pre * lit * CLOUD_SHARE))
+ 
++    { const turning = this.gliding && dt > 0 && Math.abs(grey - this.was) > 1e-5, c = this.clouds; if (this.turned && !turning) c.renew(); this.turned = turning; this.was = grey
++      c.open = dt === 0 ? 0 : c.open + (+turning - c.open) * (1 - Math.exp(-dt / (turning ? 0.3 : 0.9))); if (c.open < 1e-3) c.open = 0 }
+     // Clouds. A jump of the hour, the weather or the place redraws everything at once.
+     const look = [q.base, q.thick, q.cover, q.stratus, q.cirrus].map(x => x.toFixed(2)).join(), L = this.last
+     Object.assign(this.clouds.look, { base: q.base, thick: q.thick, cover: q.cover, density: q.density, stratus: q.stratus, detail: q.detail, soft: q.soft, cirrus: q.cirrus })

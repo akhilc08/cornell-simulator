@@ -1,0 +1,39 @@
+--- base/src/core/post/film.ts	2026-12-22 13:28:52
++++ mine/src/core/post/film.ts	2026-12-23 05:03:52
+@@ -3,7 +3,10 @@
+ uniform vec3 uWhite;
+ uniform sampler2D tLocal; uniform float uLift;
+ /** Lifts what lies in broad shade, as eyes and phones do. Read from a wide mean that leaves the sky out, so nothing glows along the skyline. */
+-float localGain(vec2 uv) { float l = texture(tLocal, uv).r; return exp2(clamp((-2.45 - l) * uLift, 0., .9)); }
++// The mean's second channel says how much of the surroundings it speaks for. On snow or against the sky that can be one dark figure or a roof alone, and what is
++// bright beside it is not in its shade: lifting that drew a pale halo round the student. Dark places keep their lift whole.
++float localGain(vec2 uv, vec3 c) { vec2 l = texture(tLocal, uv).rg; float own = log2(max(dot(c, vec3(.2126, .7152, .0722)), 1e-4)) - l.r;
++  return exp2(clamp((-2.45 - l.r) * uLift, 0., .9) * mix(1., smoothstep(.4, .9, l.g), smoothstep(1., 2.2, own))); }
+ const mat3 F_2020 = mat3(vec3(.6274, .0691, .0164), vec3(.3293, .9195, .0880), vec3(.0433, .0113, .8956));
+ const mat3 F_709 = mat3(vec3(1.6605, -.1246, -.0182), vec3(-.5876, 1.1329, -.1006), vec3(-.0728, -.0083, 1.1187));
+ // A little of each colour spills into the others before the curve and most of it is taken back after: bright saturated light pales towards white instead of clipping.
+--- base/src/core/pipeline.ts	2026-12-23 02:52:34
++++ mine/src/core/pipeline.ts	2026-12-23 05:00:37
+@@ -59,11 +59,11 @@
+     this.blur = new LensBlur(renderer, this.cam, this.depthTex)
+     this.mist = new Mist(renderer, this.cam, this.depthTex)
+     this.film = new Pass('film', `#include <common>\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tColor, tBloom; uniform sampler2D tSteady; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
+-      void main(){ vec3 c = mix(texture2D(tColor, vUv).rgb, texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv), vUv, uSize, uTime), 1.); }`,
++      void main(){ vec3 c = mix(texture2D(tColor, vUv).rgb, texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv, c), vUv, uSize, uTime), 1.); }`,
+       { tColor: { value: this.airRT.texture }, tBloom: { value: null }, tLocal: { value: null }, tSteady: { value: null }, uLift: { value: 0.3 }, uBloom: { value: 0.035 }, uExposure: { value: 1 }, uSize: { value: new THREE.Vector2() }, uTime: globals.uTime, uWhite: { value: new THREE.Vector3(1, 1, 1) } })
+     // The same with the gathered frames sharpened right here: one full-size picture less to write and to read back.
+     this.filmed = new Pass('film-sharp', `#include <common>\n${SHARPEN}\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tBloom; uniform sampler2D tSteady; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
+-      void main(){ vec3 c = mix(sharpened(), texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv), vUv, uSize, uTime), 1.); }`, { ...this.film.u, tHist: { value: null }, tDist: { value: null }, uCrisp: this.aa.crisp, uReach: this.aa.reach })
++      void main(){ vec3 c = mix(sharpened(), texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv, c), vUv, uSize, uTime), 1.); }`, { ...this.film.u, tHist: { value: null }, tDist: { value: null }, uCrisp: this.aa.crisp, uReach: this.aa.reach })
+   }
+ 
+   /** The scene's depth after the last frame: float, one sample. */
+@@ -100,7 +100,7 @@
+     this.air.render(r, this.airRT)
+     this.aa.end(camera); if (sky.jumped) this.aa.reset()
+     const short = this.aa.mode === 'temporal' && !this.lens && (!this.after || !this.afterOn())      // nobody needs the finished picture but the screen
+-    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre, level: sky.level }, !short)
++    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre, level: sky.level, glide: sky.gliding }, !short)
+     const seen = this.lens ? this.blur.render(full, this.lens) : full, lit = short ? this.aa.gathered : this.after ? this.after(seen) : seen
+     this.bloom.render(lit, 1, short); this.film.u.tColor.value = lit.texture; this.film.u.tBloom.value = this.bloom.texture; this.film.u.tLocal.value = this.bloom.around; this.film.u.uLift.value = 0.3 - 0.2 * this.globals.uNight.value
+     // A jump is metered at once, and so is every frame of a still (dt 0).

@@ -1,0 +1,12 @@
+// Names on the map that are not buildings. Water is set in italics along its course, quarters in spaced capitals, as on the old survey sheets.
+export interface MapName { t: string; kind: 'lake' | 'creek' | 'area' | 'quarter' | 'field'; at?: [number, number]; path?: number[]; min: number; max?: number; size?: number }
+/** min and max: pixels per metre between which a name is shown. */
+export const NAMES: MapName[] = [
+  { t: 'Cayuga Lake', kind: 'lake', path: [-2830, 2700, -2330, 2230], min: 0, max: 2, size: 34 },
+  { t: 'Beebe Lake', kind: 'lake', path: [530, 552, 640, 560, 770, 556], min: .5, size: 19 },
+  { t: 'Fall Creek', kind: 'creek', path: [20, 512, 120, 545, 250, 543, 330, 530], min: .62, size: 15 }, { t: 'Fall Creek', kind: 'creek', path: [1190, 640, 1290, 560, 1390, 520], min: .4, size: 15 }, { t: 'Fall Creek', kind: 'creek', path: [-1240, 1050, -1050, 880, -900, 800], min: .22, max: .9, size: 15 },
+  { t: 'Cascadilla Creek', kind: 'creek', path: [150, -632, 260, -618, 370, -640], min: .62, size: 15 }, { t: 'Cascadilla Creek', kind: 'creek', path: [-560, -560, -420, -610, -290, -640], min: .62, size: 15 }, { t: 'Six Mile Creek', kind: 'creek', path: [-560, -1130, -430, -1060, -330, -1130], min: .3, size: 15 },
+  { t: 'Arts Quad', kind: 'area', at: [72, 212], min: .55, size: 14 }, { t: 'Ag Quad', kind: 'area', at: [655, 122], min: .7, size: 13 }, { t: 'Engineering Quad', kind: 'area', at: [152, -372], min: .8, size: 12.5 }, { t: 'Libe Slope', kind: 'area', at: [-128, 30], min: .6, size: 13 }, { t: 'Ho Plaza', kind: 'area', at: [8, -112], min: 1.1, size: 12 },
+  { t: 'West Campus', kind: 'quarter', at: [-318, 20], min: .22, max: .74, size: 15 }, { t: 'North Campus', kind: 'quarter', at: [560, 900], min: .22, max: 1.4, size: 15 }, { t: 'Collegetown', kind: 'quarter', at: [-60, -760], min: .22, size: 15 }, { t: 'Cayuga Heights', kind: 'quarter', at: [-250, 1330], min: .2, size: 15 }, { t: 'Fall Creek', kind: 'quarter', at: [-1010, 480], min: .2, size: 14 },
+  { t: 'Downtown Ithaca', kind: 'quarter', at: [-1330, -880], min: .2, size: 16 }, { t: 'East Hill', kind: 'quarter', at: [-560, -520], min: .22, max: 1.2, size: 14 }, { t: 'Forest Home', kind: 'quarter', at: [1290, 760], min: .2, size: 14 }, { t: 'Botanic Gardens', kind: 'quarter', at: [1420, 350], min: .3, size: 14 }, { t: 'Stewart Park', kind: 'field', at: [-1880, 1560], min: .2, size: 16 }, { t: 'Cornell', kind: 'quarter', at: [330, 60], min: .1, max: .4, size: 26 },
+]

@@ -1,0 +1,59 @@
+#!/bin/bash
+# Pictures of the real app, taken on the forge's GPU and pulled back here.
+#   tools/shot <view>... [options]                 views are the names in docs/views.json
+#   tools/shot --pos E,N,Z --look E,N,Z [--fov F]  a view of your own; Z can be +1.7 for height above ground
+# Options
+#   -o DIR            where the JPEGs go (default: the session scratchpad, printed at the end)
+#   --only a,b        load only these modules from web/src/world       --skip a,b   leave these out
+#   --season S  --hour H  --weather W  --quality Q                      override what the view asks for
+#   --size 1600x900   --scale 2 (pixel ratio)  --crop x,y,w,h           --png
+#   --tag NAME        added to the file name    --name N1,N2            file names for --pos views
+#   --flags 'grey=0&x=1'  extra URL flags       --ui                    with the interface drawn on top
+#   --eval 'js'       run after the view is set, before settling        --print 'js expr'  print a value from the page
+#   --still N         the settled picture instead of the live one: N sub-frames (64 to look, 256 to judge, 1024 for keeps), docs/notes/still.md
+#   --verbose         all console output        --timeout SEC           for worlds that load slowly
+#   --push            push web/ and docs/ first (only pushes text you edit; other people's files too, so prefer pushing your own)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; [ $# -gt 0 ] || { sed -n 2,19p "$0"; exit 1; }
+exec python3 -I - "$HERE" "$@" <<'PY'
+import sys, json, os, subprocess, shlex, time, random, glob
+here, args = sys.argv[1], sys.argv[2:]
+job = dict(views=[]); out = None; pos = []; look = []; fov = None; names = None; push = False
+def num(s):
+    p = s.split(','); assert len(p) == 3, 'three numbers, comma separated: ' + s
+    return [float(p[0]), float(p[1]), p[2] if p[2][0] in '+' else float(p[2])]
+it = iter(args)
+for a in it:
+    if a in ('-o', '--out'): out = next(it)
+    elif a in ('--only', '--skip', '--season', '--weather', '--quality', '--flags', '--eval', '--print', '--tag'): job[a[2:]] = next(it)
+    elif a == '--hour': job['hour'] = float(next(it)); job['hour'] = int(job['hour']) if job['hour'].is_integer() else job['hour']
+    elif a == '--size': job['size'] = [int(v) for v in next(it).lower().split('x')]
+    elif a == '--scale': job['scale'] = float(next(it))
+    elif a == '--still': job['still'] = int(next(it))
+    elif a == '--crop': job['crop'] = [int(v) for v in next(it).split(',')]
+    elif a == '--fov': fov = float(next(it))
+    elif a == '--pos': pos.append(num(next(it)))
+    elif a == '--look': look.append(num(next(it)))
+    elif a == '--name': names = next(it).split(',')
+    elif a == '--timeout': job['timeout'] = job['settle'] = int(float(next(it)) * 1000)
+    elif a in ('--png', '--ui', '--verbose'): job[a[2:]] = True
+    elif a == '--push': push = True
+    elif a.startswith('-'): sys.exit('unknown option ' + a)
+    else: job['views'].append(a)
+assert len(pos) == len(look), '--pos and --look come in pairs'
+if fov and job['views']: job['fov'] = fov
+nn = list(job['views'])
+for i, (p, l) in enumerate(zip(pos, look)): job['views'].append(dict(pos=p, look=l, **({'fov': fov} if fov else {}))); nn.append(names[i] if names and i < len(names) else 'custom%d' % (i + 1))
+if not job['views']: sys.exit('no view given')
+job['names'] = nn; job.setdefault('size', [1600, 900])
+forge = os.path.join(here, 'tools/forge')
+if push: subprocess.run([forge, 'push', 'web', 'docs'], check=True)
+rid = '%d-%04x' % (time.time(), random.randrange(65536)); job['dir'] = '/home/ubuntu/scratch/shots/' + rid
+out = os.path.abspath(out or '/private/tmp/claude-501/s/615895575180/scratchpad/shots'); os.makedirs(out, exist_ok=True)
+r = subprocess.run([forge, 'run', 'node tools/shot.mjs shoot ' + shlex.quote(json.dumps(job)) + '; r=$?; find ~/scratch/shots -maxdepth 1 -mmin +180 -exec rm -rf {} + 2>/dev/null; exit $r'])
+p = subprocess.run([forge, 'pull', 'scratch/shots/%s/' % rid, out + '/'], stderr=subprocess.DEVNULL)
+if p.returncode == 0: print('->', out)
+nt = os.path.join(here, 'docs/notes/NOTICE.txt')
+if os.path.exists(nt): print(open(nt).read().strip())
+sys.exit(r.returncode)
+PY

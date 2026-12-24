@@ -1,0 +1,11 @@
+# Brief: valley
+
+YOUR TRACK: valley and water. Everything beyond CORE, plus all water and the gorges. You own geo/valley/*, web/src/world/valley.ts, web/src/world/water.ts, web/src/world/gorge.ts, gen/valley/*, gen/water/*, gen/gorge/*.
+
+The view west and north from the hill IS Cornell: West Hill across the valley, downtown Ithaca on the flat, the inlet, and Cayuga Lake running away to the north-north-west between long parallel hills.
+1. Far terrain. 3DEP elevation (public domain, for example the 1/3 arc-second COGs in the public prd-tnm bucket, or the AWS terrain tiles). About 12 km around at 5 to 10 m, then out to about 60 km for the skyline. Include the earth's curvature. Seamless join with CORE.
+2. Its colour. New York State aerials, NAIP or Sentinel-2 (check that the licence allows redistribution), turned into albedo without baked shadow, then driven by season using a land cover map: forest, pasture, crops, town, water. In late October the hillsides are a patchwork of rust, gold and dark pine between pale fields.
+3. It must not look like a painted sheet. Forest needs canopy relief and broken edges from the lidar (the same public EPT survey covers the valley at lower density), hedgerows, and scattered real tree impostors close to CORE when the trees track publishes them. The buildings track supplies valley houses.
+4. Water. Cayuga Lake with wind patches, sun glitter and sky reflection that holds up at 2 km and 30 km. Beebe Lake calm enough to mirror its trees. Fall Creek and Cascadilla Creek following the lidar down their gorges with flow, riffles and pools. Waterfalls with real sheets, strands, foam and drifting mist: Triphammer Falls below the Beebe dam, the falls under and below the suspension bridge down to Ithaca Falls, and Cascadilla's steps. OSM has 15 waterfall nodes. Winter ice at the edges.
+5. Gorges. The walls are thin horizontal beds of Devonian shale and siltstone, dark grey to buff, wet and mossy with ferns, ledges casting small shadows. The terrain grid cannot carry that, so make displaced rock faces over the steep parts in CORE that meet the ground cleanly.
+Judge from: to-the-lake, uris-terrace, signature, dawn-mist, beebe-lake, triphammer-falls, suspension-bridge, drone-high. Compare with photographs of the real views (Wikimedia Commons is good for looking).

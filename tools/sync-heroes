@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copy landmarks from the second machine to the main one, building by building, wherever the second machine's build is newer. Never deletes.
+#   tools/sync-heroes            all        tools/sync-heroes --watch   every 4 minutes until stopped
+set -euo pipefail; H="$(cd "$(dirname "$0")/.." && pwd)"; D=web/public/gen/heroes; T="$HOME/.cache/far-above/heroes"; mkdir -p "$T/in"
+once() {
+  local L='mkdir -p '$D'; cd '$D'; for f in *.lod0.glb; do [ -e "$f" ] && echo "${f%.lod0.glb} $(stat -c %Y "$f")"; done; true'
+  "$H/tools/forge" run "$L" > "$T/main.txt" 2>/dev/null & "$H/tools/on2" "$H/tools/forge" run "$L" > "$T/second.txt" 2>/dev/null & wait
+  local N; N=$(python3 -I - "$T" <<'PY'
+import sys; t=sys.argv[1]; r=lambda f:{l.split()[0]:int(l.split()[1]) for l in open(t+'/'+f) if len(l.split())==2}; a,b=r('main.txt'),r('second.txt'); print(' '.join(s for s in b if b[s]>a.get(s,0)+2 and s!='kit-test'))
+PY
+)
+  [ -n "$N" ] || { echo "$(date +%H:%M) nothing newer"; return; }
+  rm -rf "$T/in"; mkdir -p "$T/in"
+  "$H/tools/on2" "$H/tools/forge" run "cd $D && tar cf - manifest.json $(for s in $N; do printf '%s ' "$s.*"; done)" 2>/dev/null | tar xf - -C "$T/in"
+  tar cf - -C "$T/in" . | "$H/tools/forge" run "rm -rf ~/scratch/hsync && mkdir -p ~/scratch/hsync && tar xf - -C ~/scratch/hsync && cd ~/far-above/$D && python3 - $N <<'PY'
+import json,os,shutil,sys,glob,fcntl
+S=os.path.expanduser('~/scratch/hsync'); k=open('.lock','a'); fcntl.flock(k,fcntl.LOCK_EX)
+a=json.load(open('manifest.json')) if os.path.exists('manifest.json') else {'version':1,'heroes':{}}; b=json.load(open(S+'/manifest.json'))
+for s in sys.argv[1:]:
+    if s not in b['heroes']: continue
+    for f in glob.glob(S+'/'+s+'.*'): shutil.copy2(f,os.path.basename(f)+'.new'); os.replace(os.path.basename(f)+'.new',os.path.basename(f))
+    a['heroes'][s]=b['heroes'][s]
+json.dump(a,open('manifest.new','w')); os.replace('manifest.new','manifest.json'); print(len(a['heroes']),'landmarks on the main machine')
+PY
+cat manifest.json > /dev/null" 2>/dev/null
+  "$H/tools/forge" run "cat $D/manifest.json" > "$T/manifest.json" 2>/dev/null; echo "$(date +%H:%M) copied: $N"
+}
+if [ "${1:-}" = --watch ]; then while :; do once || echo "$(date +%H:%M) failed, trying again"; sleep 240; done; else once; fi

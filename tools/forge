@@ -1,0 +1,23 @@
+#!/bin/bash
+# Run heavy work on the AWS build machine instead of this Mac.
+#   tools/forge run '<command>'          run in ~/far-above on the machine
+#   tools/forge push [path...]           sync code from here to there (never deletes)
+#   tools/forge pull <remote> <local>    copy results back
+#   tools/forge up | down | status       start, stop, show the machine
+set -euo pipefail
+IID=${FA_IID:-i-07a357f93e3f4991c}; KEY=$HOME/.ssh/far-above; REG=us-east-1; SG_NAME=far-above
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; CACHE="$HOME/.cache/far-above${FA_BOX:-}"; mkdir -p "$CACHE"
+ip() { [ -s "$CACHE/ip" ] || refresh; cat "$CACHE/ip"; }
+refresh() { aws ec2 describe-instances --region $REG --instance-ids $IID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text > "$CACHE/ip"; }
+allow() { local sg; sg=$(aws ec2 describe-security-groups --region $REG --filters Name=group-name,Values=$SG_NAME --query 'SecurityGroups[0].GroupId' --output text); aws ec2 authorize-security-group-ingress --region $REG --group-id "$sg" --protocol tcp --port 22 --cidr "$(curl -s -m 8 https://checkip.amazonaws.com)/32" >/dev/null 2>&1 || true; }
+OPT=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$CACHE/known_hosts" -o LogLevel=ERROR -o ConnectTimeout=12 -o ServerAliveInterval=8 -o ServerAliveCountMax=3 -o ControlMaster=auto -o ControlPath="$CACHE/cm-%C" -o ControlPersist=600)
+case "${1:-}" in
+  run) shift; exec ssh "${OPT[@]}" ubuntu@"$(ip)" "mkdir -p ~/far-above && cd ~/far-above && source ~/.forge_env 2>/dev/null; $*";;
+  push) shift; [ $# -gt 0 ] || set -- tools docs art geo bake web; for p in "$@"; do ssh "${OPT[@]}" ubuntu@"$(ip)" "mkdir -p ~/far-above/$(dirname "$p")"; if [ -d "$HERE/$p" ]; then rsync -az --exclude node_modules --exclude dist --exclude .git --exclude __pycache__ --exclude /gen --exclude public/gen -e "ssh ${OPT[*]}" "$HERE/${p%/}/" ubuntu@"$(ip)":far-above/"${p%/}"/; else rsync -az -e "ssh ${OPT[*]}" "$HERE/$p" ubuntu@"$(ip)":far-above/"$p"; fi; done;;
+  pull) shift; rsync -az -e "ssh ${OPT[*]}" ubuntu@"$(ip)":"$1" "$2";;
+  up) allow; aws ec2 start-instances --region $REG --instance-ids $IID --query 'StartingInstances[0].CurrentState.Name' --output text; aws ec2 wait instance-running --region $REG --instance-ids $IID; refresh; ip;;
+  down) aws ec2 stop-instances --region $REG --instance-ids $IID --query 'StoppingInstances[0].CurrentState.Name' --output text;;
+  status) aws ec2 describe-instances --region $REG --instance-ids $IID --query 'Reservations[0].Instances[0].[InstanceType,State.Name,PublicIpAddress,LaunchTime]' --output text;;
+  allow) allow; refresh; ip;;
+  *) sed -n 2,7p "$0"; exit 1;;
+esac

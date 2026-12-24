@@ -1,0 +1,207 @@
+# Lincoln Hall, frame turned 2.35 degrees (frames.json). See photo_fit.py for the format.
+var XE = 0 ~.08
+var XW = -21.25 ~.08
+var YS = -30.6 ~.08
+var YSn = -18.1 ~.12
+var YSe = -18.45 ~.2
+var YN = 30.3 ~.08
+var YNs = 18.1 ~.12
+var Zs = 6.7 ~.3
+var Zb = 2.2 ~.3
+var YG = -31.1 ~.15
+var ZG = 17.2 ~.15
+var YGn = 30.8 ~.15
+var ZD = 17.65 ~.15
+var XDW = -21.75 ~.25
+var XDE = .5 ~.25
+var XRD = -19.2 ~.3
+var ZRD = 14.3 ~.15
+var ZF = 21.4 ~.6
+var AXW = 12.4 ~.08
+var AXE = 24.9 ~.08
+var AYS = -19.6 ~.1
+var AYw = -19.1 ~.12
+var AYb = -8.8 ~.15
+var ZA1 = 6.8 ~.3
+var ZA2 = 10.6 ~.3
+var ZA3 = 14 ~.4
+pt se.str = XE YS Zs
+pt sw.str = XW YS Zs
+pt nw.str = XW YSn Zs
+pt ne.str = XE YSe Zs
+pt se.bas = XE YS Zb
+pt sw.bas = XW YS Zb
+pt nw.bas = XW YSn Zb
+pt gE.apex = -4.25~.12 YG ZG
+pt gW.apex = -17.05~.12 YG ZG
+pt dS.apex = -10.7~.12 -30.5~.3 19.45~.2
+pt dW.apex = XDW -24.45~.12 ZD
+pt dE.apex = XDE -24.45~.12 ZD
+pt fin.w = -15.4~.3 -24.5~.15 ZF
+pt fin.e = -5.7~.3 -24.5~.15 ZF
+pt rid.w = -15.4~.3 -24.5~.15 19.8~.15
+pt rid.e = -5.7~.3 -24.5~.15 19.8~.15
+pt se.eave = .65~.15 -31.1~.2 10.1~.15
+pt ne.eave = .65~.15 -17.7~.3 10.1~.15
+pt sw.eave = -21.95~.15 -31.1~.2 10.1~.15
+pt np.nw.bas = XW YN Zb
+pt np.sw.bas = XW YNs Zb
+pt np.sw.str = XW YNs Zs
+pt np.sw.eave = -21.95~.15 17.5~.3 10.1~.15
+pt np.dW.apex = XDW 24.45~.15 ZD
+pt np.gW.apex = -17.05~.15 YGn ZG
+pt np.dN.apex = -10.7~.15 30.2~.3 19.45~.2
+pt np.gE.apex = -4.25~.15 YGn ZG
+pt np.rid.w = -15.4~.3 24.4~.2 19.8~.15
+pt mg.apex = -20.4~.2 -.05~.1 17.6~.2
+pt mg.e = -4.1~.3 0~.12 17.5~.2
+pt rd1 = XRD -7? ZRD
+pt rd2 = XRD -10.3? ZRD
+pt rd3 = XRD -13.4? ZRD
+pt rd4 = XRD -16.6? ZRD
+pt rn1 = XRD 7? ZRD
+pt rn2 = XRD 10.3? ZRD
+pt rn3 = XRD 13.4? ZRD
+pt rn4 = XRD 16.6? ZRD
+pt re1 = -4.9~.3 -7? 14.2~.2
+pt re2 = -4.9~.3 -10? 14.2~.2
+pt re3 = -4.9~.3 -13? 14.2~.2
+pt a.sw.b1 = AXW AYw ZA1
+pt a.sw.b2 = AXW AYw ZA2
+pt a.sw.b3 = AXW AYw ZA3
+pt a.se.b1 = AXE AYS ZA1
+pt a.se.b2 = AXE AYS ZA2
+pt a.se.b3 = AXE AYS ZA3
+pt a.ne.b1 = AXE AYb ZA1
+pt a.ne.b2 = AXE AYb ZA2
+pt a.sg.apex = 20.2~.15 -20.1~.25 21.7~.25
+pt a.d1 = 25~.3 -14~.2 19.0~.2
+pt a.d2 = 25~.3 14~.2 19.0~.2
+pt a.ped = 26.8~.3 0~.2 15.4~.2
+pt a.w.eave = 11.75~.2 -19.7~.25 13.6~.2
+
+photo q0988 known
+gE.apex 591.6 78.9
+gW.apex 42.1 108.9
+dS.apex 324.7 14.7
+se.str 780 573.7
+se.bas 776.3 805.8
+dE.apex 835 171.1
+se.eave 802.2 394.4
+ne.eave 857 522
+a.sg.apex 1565.6 109.4
+a.sw.b1 1300 640
+a.sw.b2 1298.9 501.7
+a.sw.b3 1298.3 412.2
+
+photo q3550 known
+gW.apex 885.1 61.7
+dS.apex 1089.7 91.4
+gE.apex 1291.4 248
+dW.apex 537.7 114.3
+sw.str 669.7 538.3
+sw.bas 671.4 844
+se.str 1438.9 680
+fin.w 786.3 100
+a.sg.apex 1401.7 428.6
+
+photo q1050 known
+dW.apex 1016.8 32
+nw.str 761.6 519.5
+nw.bas 777.6 752
+sw.str 1337.6 506
+sw.bas 1373.6 725
+rd1 156 220
+rd2 326.4 220
+rd3 493.6 218.4
+rd4 657.6 216
+
+photo q1286 known
+np.dW.apex 440.8 301.6
+mg.apex 926.4 344.8
+rn4 590.4 400
+rn3 669.6 404
+rn2 745.6 408
+rn1 814.4 412.8
+rd1 1014.4 425.6
+rd2 1080 429.6
+rd3 1139.2 432.8
+rd4 1197.6 436
+fin.e 1155.2 352
+rid.w 1266.4 345.6
+np.nw.bas 302.4 689.6
+np.gW.apex 260 318.4
+np.dN.apex 218.4 289.6
+np.rid.w 386.4 276
+
+photo q4241 known
+np.nw.bas 410.4 548.8
+np.sw.str 893.6 342.4
+np.sw.bas 909.6 657.6
+np.sw.eave 926.4 130.4
+mg.apex 1016 128
+dW.apex 1175.2 342.4
+sw.eave 1201.6 539.2
+
+photo q2996 known
+a.se.b2 1000 397.6
+a.se.b1 1000 590.4
+a.se.b3 1000 272
+a.sw.b2 464 415.2
+a.sw.b1 462.4 588
+a.sw.b3 464 300.8
+a.ne.b2 1155.2 432.8
+a.ne.b1 1153.6 592.8
+mg.e 345.6 248.8
+a.d1 1074.4 19.2
+a.ped 1297.6 276
+a.d2 1348.8 212.8
+re1 212 336
+re2 144 324
+re3 74.4 313.6
+
+photo q3541 known
+se.str 470.4 625.6
+se.bas 466.4 883
+ne.str 982.4 654.4
+sw.bas 152 854
+sw.str 170.4 681.6
+gE.apex 394.4 132.8
+gW.apex 224 299.2
+dS.apex 321.6 148.8
+dE.apex 769.6 106.4
+fin.e 621.6 94.4
+rid.e 624 128
+se.eave 477.6 416.8
+ne.eave 1009.6 497.6
+mg.e 1297.6 362.4
+a.sw.b1 1526.4 588
+a.sw.b2 1504 357.6
+a.w.eave 1432.8 170.4
+
+# ---- East Avenue front
+var AYn = 8.7 ~.3
+var XMd = 23.4 ~.08
+pt a.se.top = 18.7~.3 -13.9~.2 22.1~.2
+pt a.ne.top = 18.7~.3 13.7~.2 22.1~.2
+pt a.ne.b3 = AXE AYb ZA3
+pt b.se.b3 = AXE AYn ZA3
+pt b.se.b2 = AXE AYn ZA2
+pt en.s.b2 = 26.6~.12 -3.95~.2 ZA2
+pt en.n.b2 = 26.6~.12 3.8~.2 ZA2
+
+photo 05 shift=150
+a.d1 293.8 262.3
+a.d2 1032.3 293.1
+a.ped 689.2 378.5
+a.sg.apex 150 208.5
+a.se.top 304.6 200.8
+a.ne.top 969.6 235.4
+a.se.b3 139.2 431.5
+a.ne.b3 445.4 436.2
+a.ne.b2 443.5 506.2
+a.ne.b1 442.3 610.8
+b.se.b3 891.2 448.8
+b.se.b2 889.2 514.2
+en.s.b2 588 509
+en.n.b2 784 513

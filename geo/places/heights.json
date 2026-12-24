@@ -1,0 +1,702 @@
+{
+"ad-white-statue": {
+"z": 246.6,
+"top": 251.1
+},
+"arts-quad": {
+"z": 244.0,
+"top": 250.0
+},
+"dragon-day": {
+"z": 245.8,
+"top": 251.8
+},
+"ezra-cornell-statue": {
+"z": 242.8,
+"top": 247.3
+},
+"goldwin-smith-hall": {
+"z": 247.3,
+"top": 265.9
+},
+"johnson-museum": {
+"z": 243.1,
+"top": 277.3
+},
+"libe-slope": {
+"z": 229.9,
+"top": 235.9
+},
+"mcgraw-hall": {
+"z": 243.3,
+"top": 282.9
+},
+"mcgraw-tower": {
+"z": 243.9,
+"top": 294.3
+},
+"milstein-hall": {
+"z": 246.8,
+"top": 262.4
+},
+"morrill-hall": {
+"z": 242.1,
+"top": 263.6
+},
+"olin-library": {
+"z": 244.9,
+"top": 271.2
+},
+"sibley-hall": {
+"z": 246.2,
+"top": 274.1
+},
+"cornell-chimes": {
+"z": 243.9,
+"top": 294.6
+},
+"uris-library": {
+"z": 242.2,
+"top": 284.8
+},
+"uris-terrace": {
+"z": 241.3,
+"top": 247.3
+},
+"white-hall": {
+"z": 242.3,
+"top": 264.3
+},
+"boardman-hall": {
+"z": 245.3,
+"top": 257.3
+},
+"klarman-hall": {
+"z": 252.2,
+"top": 263.6
+},
+"lincoln-hall": {
+"z": 248.0,
+"top": 270.0
+},
+"morse-hall": {
+"z": 243.3,
+"top": 255.3
+},
+"tjaden-hall": {
+"z": 245.8,
+"top": 273.5
+},
+"rand-hall": {
+"z": 247.5,
+"top": 267.0
+},
+"sesquicentennial-grove": {
+"z": 240.9,
+"top": 246.9
+},
+"slope-day": {
+"z": 226.9,
+"top": 232.9
+},
+"song-of-the-vowels": {
+"z": 244.2,
+"top": 248.7
+},
+"stimson-hall": {
+"z": 252.1,
+"top": 271.1
+},
+"sheldon-memorial": {
+"z": 250.5,
+"top": 255.0
+},
+"footprints": {
+"z": 243.4,
+"top": 249.4
+},
+"the-foundry": {
+"z": 246.7,
+"top": 255.7
+},
+"ad-white-house": {
+"z": 262.2,
+"top": 278.8
+},
+"bailey-hall": {
+"z": 266.1,
+"top": 287.1
+},
+"barnes-hall": {
+"z": 241.1,
+"top": 268.6
+},
+"ho-plaza": {
+"z": 238.1,
+"top": 244.1
+},
+"myron-taylor-hall": {
+"z": 226.6,
+"top": 255.9
+},
+"sage-chapel": {
+"z": 244.6,
+"top": 259.7
+},
+"sage-hall": {
+"z": 245.9,
+"top": 283.2
+},
+"willard-straight-hall": {
+"z": 229.7,
+"top": 259.5
+},
+"ad-white-garden": {
+"z": 263.5,
+"top": 269.5
+},
+"alpha-phi-alpha-memorial": {
+"z": 239.3,
+"top": 243.8
+},
+"anabel-taylor-hall": {
+"z": 229.5,
+"top": 256.2
+},
+"bailey-plaza": {
+"z": 265.5,
+"top": 271.5
+},
+"baker-laboratory": {
+"z": 260.3,
+"top": 301.0
+},
+"big-red-barn": {
+"z": 263.9,
+"top": 279.9
+},
+"day-hall": {
+"z": 248.8,
+"top": 269.0
+},
+"ives-hall": {
+"z": 254.9,
+"top": 284.4
+},
+"physical-sciences-building": {
+"z": 259.3,
+"top": 295.9
+},
+"rockefeller-hall": {
+"z": 259.7,
+"top": 282.5
+},
+"statler-hotel": {
+"z": 249.2,
+"top": 284.9
+},
+"uris-hall": {
+"z": 250.5,
+"top": 273.2
+},
+"clark-hall": {
+"z": 260.4,
+"top": 293.3
+},
+"cornell-health": {
+"z": 230.0,
+"top": 253.7
+},
+"malott-hall": {
+"z": 263.3,
+"top": 277.9
+},
+"fire-memorial": {
+"z": 246.9,
+"top": 251.4
+},
+"newman-lab": {
+"z": 266.7,
+"top": 285.0
+},
+"olin-chemistry": {
+"z": 258.5,
+"top": 304.6
+},
+"space-sciences": {
+"z": 263.1,
+"top": 292.5
+},
+"statler-hall": {
+"z": 249.5,
+"top": 276.4
+},
+"telluride-house": {
+"z": 216.4,
+"top": 233.8
+},
+"cornell-store": {
+"z": 246.3,
+"top": 256.4
+},
+"wee-stinky-glen": {
+"z": 240.6,
+"top": 249.0
+},
+"willard-straight-rock-garden": {
+"z": 227.8,
+"top": 233.8
+},
+"gates-hall": {
+"z": 250.5,
+"top": 269.8
+},
+"duffield-hall": {
+"z": 244.3,
+"top": 270.9
+},
+"carpenter-hall": {
+"z": 237.0,
+"top": 252.3
+},
+"cis-building": {
+"z": 249.7,
+"top": 270.7
+},
+"engineering-quad": {
+"z": 239.0,
+"top": 245.0
+},
+"hollister-hall": {
+"z": 236.2,
+"top": 257.0
+},
+"olin-hall": {
+"z": 237.2,
+"top": 259.0
+},
+"pew-sundial": {
+"z": 240.2,
+"top": 244.7
+},
+"phillips-hall": {
+"z": 245.4,
+"top": 266.0
+},
+"rhodes-hall": {
+"z": 247.2,
+"top": 286.9
+},
+"snee-hall": {
+"z": 230.2,
+"top": 253.9
+},
+"upson-hall": {
+"z": 243.7,
+"top": 271.4
+},
+"bard-hall": {
+"z": 232.0,
+"top": 262.0
+},
+"kimball-hall": {
+"z": 236.9,
+"top": 264.4
+},
+"ward-center": {
+"z": 236.7,
+"top": 256.1
+},
+"barton-hall": {
+"z": 257.9,
+"top": 292.5
+},
+"schoellkopf-crescent": {
+"z": 261.3,
+"top": 305.8
+},
+"bartels-hall": {
+"z": 267.6,
+"top": 284.9
+},
+"lynah-rink": {
+"z": 266.5,
+"top": 276.5
+},
+"schoellkopf-hall": {
+"z": 259.7,
+"top": 273.6
+},
+"teagle-hall": {
+"z": 261.0,
+"top": 278.5
+},
+"touchdown": {
+"z": 260.6,
+"top": 265.1
+},
+"wilson-lab": {
+"z": 254.3,
+"top": 266.3
+},
+"lynah-faithful": {
+"z": 265.7,
+"top": 271.7
+},
+"bradfield-hall": {
+"z": 270.6,
+"top": 322.8
+},
+"mann-library": {
+"z": 270.3,
+"top": 295.8
+},
+"weill-hall": {
+"z": 266.8,
+"top": 296.3
+},
+"ag-quad": {
+"z": 269.4,
+"top": 275.4
+},
+"caldwell-hall": {
+"z": 269.6,
+"top": 290.7
+},
+"fernow-hall": {
+"z": 272.2,
+"top": 290.3
+},
+"human-ecology-building": {
+"z": 252.9,
+"top": 289.5
+},
+"kennedy-hall": {
+"z": 265.8,
+"top": 289.4
+},
+"martha-van-rensselaer-hall": {
+"z": 264.1,
+"top": 291.5
+},
+"plant-science": {
+"z": 269.5,
+"top": 291.2
+},
+"roberts-hall": {
+"z": 266.9,
+"top": 291.0
+},
+"stocking-hall": {
+"z": 272.5,
+"top": 295.0
+},
+"warren-hall": {
+"z": 268.3,
+"top": 292.0
+},
+"biotechnology-building": {
+"z": 262.1,
+"top": 293.6
+},
+"central-heating-plant": {
+"z": 258.0,
+"top": 321.3
+},
+"comstock-hall": {
+"z": 261.2,
+"top": 289.4
+},
+"corson-mudd": {
+"z": 261.7,
+"top": 288.8
+},
+"deans-garden": {
+"z": 267.8,
+"top": 273.8
+},
+"emerson-hall": {
+"z": 271.2,
+"top": 319.9
+},
+"minns-garden": {
+"z": 267.1,
+"top": 273.1
+},
+"rice-hall": {
+"z": 270.2,
+"top": 287.6
+},
+"savage-hall": {
+"z": 268.5,
+"top": 287.6
+},
+"stone-hall": {
+"z": 267.7,
+"top": 279.7
+},
+"baker-tower": {
+"z": 212.2,
+"top": 238.1
+},
+"llenroc": {
+"z": 177.7,
+"top": 192.4
+},
+"lyon-hall": {
+"z": 212.1,
+"top": 243.6
+},
+"war-memorial": {
+"z": 212.1,
+"top": 243.6
+},
+"boldt-hall": {
+"z": 206.4,
+"top": 226.1
+},
+"founders-hall": {
+"z": 212.1,
+"top": 228.6
+},
+"mennen-hall": {
+"z": 210.4,
+"top": 224.1
+},
+"north-baker-hall": {
+"z": 206.3,
+"top": 223.0
+},
+"south-baker-hall": {
+"z": 208.6,
+"top": 225.2
+},
+"cook-house": {
+"z": 201.5,
+"top": 224.3
+},
+"baldwin-stairway": {
+"z": 171.7,
+"top": 176.2
+},
+"becker-house": {
+"z": 201.8,
+"top": 228.5
+},
+"rose-house": {
+"z": 205.3,
+"top": 227.0
+},
+"bethe-house": {
+"z": 206.1,
+"top": 232.8
+},
+"city-cemetery": {
+"z": 164.4,
+"top": 170.4
+},
+"noyes-center": {
+"z": 210.5,
+"top": 222.0
+},
+"keeton-house": {
+"z": 200.6,
+"top": 222.4
+},
+"balch-hall": {
+"z": 252.0,
+"top": 276.4
+},
+"fuertes-observatory": {
+"z": 275.6,
+"top": 287.1
+},
+"risley-hall": {
+"z": 241.2,
+"top": 270.8
+},
+"akwekon": {
+"z": 258.8,
+"top": 268.8
+},
+"appel-commons": {
+"z": 264.1,
+"top": 282.1
+},
+"clara-dickson-hall": {
+"z": 258.0,
+"top": 281.5
+},
+"court-kay-bauer": {
+"z": 259.6,
+"top": 278.5
+},
+"ganedago-hall": {
+"z": 259.6,
+"top": 278.1
+},
+"helen-newman-hall": {
+"z": 259.6,
+"top": 275.5
+},
+"mary-donlon-hall": {
+"z": 261.4,
+"top": 284.8
+},
+"mews-hall": {
+"z": 263.4,
+"top": 279.4
+},
+"robert-purcell": {
+"z": 262.6,
+"top": 282.8
+},
+"ginsburg-hall": {
+"z": 269.9,
+"top": 288.9
+},
+"morrison-hall": {
+"z": 257.6,
+"top": 275.5
+},
+"mcclintock-hall": {
+"z": 271.6,
+"top": 288.6
+},
+"high-rise-5": {
+"z": 267.9,
+"top": 302.0
+},
+"hu-shih-hall": {
+"z": 271.9,
+"top": 288.9
+},
+"low-rise-6": {
+"z": 271.6,
+"top": 284.8
+},
+"low-rise-7": {
+"z": 272.7,
+"top": 287.8
+},
+"toboggan-lodge": {
+"z": 248.5,
+"top": 269.9
+},
+"ujamaa": {
+"z": 266.5,
+"top": 279.4
+},
+"beebe-lake": {
+"z": 238.1,
+"top": 241.1
+},
+"cascadilla-gorge": {
+"z": 178.9,
+"top": 202.5
+},
+"fall-creek-gorge": {
+"z": 202.2,
+"top": 246.1
+},
+"ithaca-falls": {
+"z": 155.7,
+"top": 188.8
+},
+"suspension-bridge": {
+"z": 190.5,
+"top": 229.0
+},
+"thurston-avenue-bridge": {
+"z": 210.7,
+"top": 246.5
+},
+"triphammer-falls": {
+"z": 233.3,
+"top": 242.4
+},
+"college-avenue-bridge": {
+"z": 202.3,
+"top": 226.9
+},
+"giants-staircase": {
+"z": 177.9,
+"top": 226.0
+},
+"horseshoe-falls": {
+"z": 189.5,
+"top": 226.8
+},
+"mcgraw-fiske-mansion": {
+"z": 231.2,
+"top": 243.2
+},
+"sackett-footbridge": {
+"z": 240.2,
+"top": 248.9
+},
+"stewart-avenue-bridge": {
+"z": 165.7,
+"top": 204.8
+},
+"triphammer-footbridge": {
+"z": 224.1,
+"top": 240.5
+},
+"hydraulic-laboratory": {
+"z": 230.1,
+"top": 242.1
+},
+"hydro-plant": {
+"z": 194.5,
+"top": 206.2
+},
+"tang-welcome-center": {
+"z": 243.6,
+"top": 249.6
+},
+"toboggan-slide": {
+"z": 244.8,
+"top": 256.8
+},
+"trolley-bridge": {
+"z": 214.5,
+"top": 231.3
+},
+"eddy-gate": {
+"z": 210.8,
+"top": 218.2
+},
+"schwartz-center": {
+"z": 222.0,
+"top": 254.0
+},
+"cascadilla-hall": {
+"z": 216.4,
+"top": 239.6
+},
+"sheldon-court": {
+"z": 225.2,
+"top": 244.6
+},
+"botanic-gardens": {
+"z": 256.3,
+"top": 262.3
+},
+"mundy-wildflower-garden": {
+"z": 252.2,
+"top": 258.2
+},
+"nevin-welcome-center": {
+"z": 254.5,
+"top": 263.3
+},
+"cayuga-lake": {
+"z": 116.5,
+"top": 122
+},
+"carl-sagan-grave": {
+"z": 171.8,
+"top": 176.3
+}
+}

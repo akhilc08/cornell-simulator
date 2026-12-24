@@ -1,0 +1,14 @@
+#!/bin/bash
+# Age landmarks: rain, run-off, soot, damp and wear, traced on the GPU over the finished model. Run it after tools/hero; 20 to 45 s a building.
+#   tools/on2 tools/weather <slug>...      bake these, second machine (drop tools/on2 for the main one)
+#   tools/on2 tools/weather --stale        every landmark whose model has no map yet, or was rebuilt since
+#   options: --quick (light compression, for trying things)  --again (new look from the last simulation, after editing stone.py or look())
+#            --size 6 (million texels, default 4.2)  --look x,y,z,tx,ty,tz[,fov] (picture of the raw channels from there, local metres, repeat for more)
+# Settings per building: art/weather/buildings.json. Per material: art/weather/stone.py. How it works: docs/notes/weathering.md
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; cd "$HERE"; [ $# -gt 0 ] || { sed -n 2,8p "$0"; exit 1; }
+OUT="${FA_OUT:-/private/tmp/claude-501/s/615895575180/scratchpad/weather}"; mkdir -p "$OUT"
+P=(art/weather art/materials.json); for a in "$@"; do [ -f "art/heroes/$a.py" ] && P+=("art/heroes/$a.py"); done; tools/forge push "${P[@]}"
+q=""; for a in "$@"; do q="$q $(printf %q "$a")"; done
+tools/forge run "[ -x ~/opt/weather-venv/bin/python ] || { python3 -m venv ~/opt/weather-venv && ~/opt/weather-venv/bin/pip -q install warp-lang numpy numba scipy pillow shapely rasterio; }; rm -f ~/scratch/weather/channels-*.jpg; nice -n 5 ~/opt/weather-venv/bin/python art/weather/bake.py $q"
+case " $* " in *" --look "*) tools/forge pull 'scratch/weather/channels-*.jpg' "$OUT/"; ls -t "$OUT"/channels-*.jpg | head -4;; esac

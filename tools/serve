@@ -1,0 +1,49 @@
+#!/bin/bash
+# The app's dev server (port 5173) and the capture daemon (port 5188) on the forge. Both are user services that restart by themselves.
+#   tools/serve start | stop | restart | status | log [vite|shot]
+#   tools/serve tunnel     http://localhost:5173 on this Mac shows the forge's server, until you press Ctrl-C
+#   tools/serve build      production build into web/dist on the forge
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; F="$HERE/tools/forge"
+case "${1:-status}" in
+  start|restart)
+    "$F" push tools web/package.json >/dev/null
+    "$F" run 'mkdir -p ~/.config/systemd/user ~/logs; [ "$(loginctl show-user ubuntu -p Linger --value 2>/dev/null)" = yes ] || sudo loginctl enable-linger ubuntu
+cat > ~/.config/systemd/user/fa-vite.service <<U
+[Unit]
+Description=Far Above dev server
+[Service]
+WorkingDirectory=%h/far-above/web
+Environment=PATH=%h/opt/node/bin:/usr/bin:/bin
+ExecStart=%h/opt/node/bin/node node_modules/vite/bin/vite.js
+Restart=always
+RestartSec=1
+StandardOutput=append:%h/logs/vite.log
+StandardError=append:%h/logs/vite.log
+[Install]
+WantedBy=default.target
+U
+cat > ~/.config/systemd/user/fa-shot.service <<U
+[Unit]
+Description=Far Above capture daemon
+[Service]
+WorkingDirectory=%h/far-above
+Environment=PATH=%h/opt/node/bin:/usr/bin:/bin
+ExecStart=%h/opt/node/bin/node tools/shot.mjs daemon
+Restart=always
+RestartSec=1
+TimeoutStopSec=70
+KillMode=mixed
+StandardOutput=append:%h/logs/shot-daemon.log
+StandardError=append:%h/logs/shot-daemon.log
+[Install]
+WantedBy=default.target
+U
+systemctl --user daemon-reload; systemctl --user enable -q fa-vite fa-shot; systemctl --user '"$1"' fa-vite fa-shot; for i in $(seq 40); do curl -sf -o /dev/null http://127.0.0.1:5173/ && curl -sf http://127.0.0.1:5188/health && break; sleep .5; done; echo';;
+  stop) "$F" run 'systemctl --user stop fa-vite fa-shot';;
+  status) "$F" run 'systemctl --user --no-pager -n 0 status fa-vite fa-shot | grep -E "service|Active"; curl -s http://127.0.0.1:5188/health; echo; curl -s -o /dev/null -w "vite %{http_code}\n" http://127.0.0.1:5173/';;
+  log) case "${2:-vite}" in shot) f=shot-daemon;; *) f=vite;; esac; "$F" run "tail -n 60 ~/logs/$f.log";;
+  tunnel) exec ssh -N -L 5173:127.0.0.1:5173 -i ~/.ssh/far-above -o UserKnownHostsFile="$HOME/.cache/far-above/known_hosts" ubuntu@"$(cat "$HOME/.cache/far-above/ip")";;
+  build) "$F" run 'cd web && npx vite build 2>&1 | tail -25';;
+  *) sed -n 2,6p "$0"; exit 1;;
+esac

@@ -1,0 +1,4 @@
+#!/bin/bash
+# art/people/film '<json job>' [out dir]   see film.mjs. Pictures land in the session scratchpad.
+H="$(cd "$(dirname "$0")/../.." && pwd)"; O=${2:-/private/tmp/claude-501/s/615895575180/scratchpad/people}; R=film-$$-$RANDOM; mkdir -p "$O"; q() { grep -vE '^mux_client|ControlSocket'; }
+"$H/tools/forge" push art/people/film.mjs 2>&1 | q; printf '%s' "$1" | "$H/tools/forge" run "timeout 280 node art/people/film.mjs ~/scratch/people/films/$R" 2>&1 | q; "$H/tools/forge" pull "scratch/people/films/$R/" "$O/" 2>&1 | q; "$H/tools/forge" run "rm -rf ~/scratch/people/films/$R" 2>&1 | q

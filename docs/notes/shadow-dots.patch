@@ -1,0 +1,93 @@
+--- base/src/core/shadows.ts	2026-12-23 03:07:20
++++ mine/src/core/shadows.ts	2026-12-23 04:56:09
+@@ -25,7 +25,7 @@
+ uniform vec4 faShX[${MAX}], faShY[${MAX}], faShZ[${MAX}]; // world to map x, map y (0..1) and metres away from the light
+ uniform vec4 faShP[${MAX}];  // metres per texel, depth scale, depth offset, usable half width of the map
+ uniform vec4 faShC;          // levels in use, map size, block map size, taps
+-uniform vec4 faShS;          // width of the light as seen from here (tangent), -, block size in texels, -
++uniform vec4 faShS;          // width of the light as seen from here (tangent), number of the picture 0..63, block size in texels, -
+ uniform vec3 faKeyDir, faKeyE; // the light that casts shadows now: sun by day, moon by night
+ float faIGN(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+ vec3 faShUv(int i, vec3 P) { vec4 p = vec4(P, 1.); return vec3(dot(faShX[i], p), dot(faShY[i], p), dot(faShZ[i], p)); }
+@@ -50,7 +50,7 @@
+   vec3 R = normalize(faShX[a].xyz), U = normalize(faShY[a].xyz), q;
+   vec2 slope = vec2(dot(N, R), dot(N, U)) / max(NL, .1); float steep = length(slope); slope *= min(1., 6. / max(steep, 1e-3)); steep = min(steep, 6.);
+   vec2 acc = vec2(0.); float full[3]; full[0] = 1.; full[1] = 1.; full[2] = 1.;
+-  float reach = 0., any = 0.; bool has[3]; has[0] = true; has[1] = has[2] = false;
++  float reach = 0., any = 0.;
+   for (int k = 0; k < 3; k++) {
+     int i = a + k; if (i >= n) break;
+     float t = faShP[i].x, bm = t * faShS.z, own = t * (.3 + 1.4 * steep);
+@@ -64,16 +64,17 @@
+       // A blocker counts if the light, seen from here, is wide enough to reach round to it.
+       float cone = .5 * faShS.x * d + 1.2 * t, h = 1. - smoothstep(cone, cone + bm, r);
+       if (k > 0) h *= smoothstep(.35 * reach, .7 * reach, d); else any = max(any, step(.05 * t, d) * step(r, 2.2 * bm));
+-      h *= smoothstep(own * .5, own * 1.3, d) * wx[x + 1] * wy[y + 1]; if (b.x < .01 / abs(faShP[i].y)) h *= .02; acc += vec2(h * d, h); has[k] = has[k] || h > 1e-4;
++      h *= smoothstep(own * .5, own * 1.3, d) * wx[x + 1] * wy[y + 1]; if (b.x < .01 / abs(faShP[i].y)) h *= .02; acc += vec2(h * d, h);
+       covered = min(covered, step(own * 1.3, zr - b.y));
+     }
+     full[k] = covered; reach = 10. * t / faShS.x;
+   }
+   #ifndef XT1
+-  if (acc.y < 1e-3 && any < .5) return 1.;
++  if (acc.y < 1e-6 && any < .5) return 1.;
+   #endif
+-  float w = acc.y < 1e-3 ? 0. : faShS.x * acc.x / acc.y; int l = 0;
+-  for (int k = 0; k < 2; k++) { int j = a + l + 1; if (j < n && has[l + 1] /* the visitor is in the innermost map only */ && w > 10. * faShP[a + l].x) { if (faShIn(j, faShUv(j, P)) < 0.) l++; } }
++  // No threshold worth mentioning: where the weights ran out below one, the softness fell to nothing in a single step and drew a thin bright line round every patch of light.
++  float w = acc.y < 1e-6 ? 0. : faShS.x * acc.x / acc.y; int l = 0;
++  for (int k = 0; k < 2; k++) { int j = a + l + 1; if (j < n && w > 10. * faShP[a + l].x) { if (faShIn(j, faShUv(j, P)) < 0.) l++; } }
+   #ifdef FA_SHOW
+     faDbgL = l; faDbgW = w;
+   #endif
+@@ -89,7 +90,16 @@
+   float near = 1.;
+   if (l > 0 && a == 0) { float t0 = faShP[0].x; vec3 q0 = faShUv(0, faShLift(0, P, N, NL)), up0 = q0; q0.z -= .25 * t0; up0.z -= min(10. * t0 / faShS.x, 2.2 / max(faKeyDir.y, .15)) /* what reaches up to 2.2 m above this point: a person, not the leaves of a tree */; vec2 s0 = slope / m * (t0 * faShC.y); near = 1. - clamp(faShCubic(0, up0, s0) - faShCubic(0, q0, s0), 0., 1.); }
+   if (rad < 1.25 * t) return min(faShCubic(i, q, slope), near);
+-  float s = 0.; vec2 v = vec2(.7986, .6018); mat2 G = mat2(-.7373688, .6754903, -.6754903, -.7373688); int taps = int(faShC.w);
++  int taps = int(faShC.w);
++  float s = 0.; vec2 v = vec2(.7986, .6018);
++  // A few lookups on a wide disc copy every gap between leaves as often as there are lookups: a grid of dots under each tree. Turned a little for every pixel and picture, the gathering of pictures fills the disc. By chance, not by a pattern: with interleaved noise a fine weave showed while walking.
++  // Only in fragment shaders (core/shade.ts defines FA_PIXEL); spray and creek use this file in the vertex stage.
++  #ifdef FA_PIXEL
++  { uvec2 h = uvec2(ivec2(FA_PIXEL)) * uvec2(1597334677u, 3812015801u); uint n = (h.x ^ h.y) * 1597334677u; float c = fract(float(n >> 8) / 16777216. + .618034 * faShS.y), g = 6.2832 * c; v = vec2(cos(g), sin(g));
++    // Half as many further away, where the edges are small. From 11 to 17 m by chance, pixel by pixel, so that no line shows.
++    if (fract(c * 7.31) < smoothstep(11., 17., distance(P, cameraPosition))) taps = max(8, taps / 2); }
++  #endif
++  mat2 G = mat2(-.7373688, .6754903, -.6754903, -.7373688);
+   for (int j = 0; j < taps; j++) { vec2 o = v * rad / m * sqrt((float(j) + .5) / float(taps)); v = G * v; s += texture(faShMap, vec4(q.xy + o, float(i), faShRef(i, q.z + dot(o, slope)))); }
+   return min(s / float(taps), near);
+ }
+@@ -268,7 +278,7 @@
+ 
+   /** Once a frame, before the picture is drawn. `above` = height of the camera over the ground. */
+   update(scene: THREE.Scene, camera: THREE.PerspectiveCamera, above: number, dt: number): void {
+-    const L = this.pickKey(), N = this.levels.length; ++this.frame
++    const L = this.pickKey(), N = this.levels.length; ++this.frame; this.uniforms.faShS.value.y = this.frame % 64
+     this.stats.drawn = []
+     if (lum(this.uniforms.faKeyE.value) <= 0 && !this.force) return
+     // The innermost level grows with height above ground: from 400 m up nothing near the camera can be in shadow.
+--- base/src/core/shade.ts	2026-12-22 21:28:42
++++ mine/src/core/shade.ts	2026-12-23 04:31:42
+@@ -141,7 +141,7 @@
+             faW = instanceMatrix * faW;
+           #endif
+           vFaPos = (modelMatrix * faW).xyz; vFaCloud = ${c ? 'faCloudShadow(vFaPos)' : '1.'};`)
+-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${moves ? '#define FA_MOVES\n' : ''}${leaf ? '#define FA_LEAF\n' : ''}${snow ? '#define FA_SNOW\n' : ''}${wet ? '#define FA_WET\n' : ''}` + DEFS + (DEBUG ? `#define FA_SHOW ${DEBUG === 'levels' ? 1 : DEBUG === 'pick' ? 2 : 3}\nint faDbgA, faDbgL; float faDbgW; vec3 faDebug;\n` : '') + COMMON + FA_LIGHT_GLSL + FA_SHADOW_GLSL)
++      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define FA_PIXEL gl_FragCoord.xy\n${moves ? '#define FA_MOVES\n' : ''}${leaf ? '#define FA_LEAF\n' : ''}${snow ? '#define FA_SNOW\n' : ''}${wet ? '#define FA_WET\n' : ''}` + DEFS + (DEBUG ? `#define FA_SHOW ${DEBUG === 'levels' ? 1 : DEBUG === 'pick' ? 2 : 3}\nint faDbgA, faDbgL; float faDbgW; vec3 faDebug;\n` : '') + COMMON + FA_LIGHT_GLSL + FA_SHADOW_GLSL)
+       if (s.fragmentShader.includes('#include <normal_fragment_maps>') && s.fragmentShader.includes('diffuseColor')) {
+         s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + SURFACE)
+         s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + DIRECT)
+--- base/src/core/quality.ts	2026-12-23 02:15:40
++++ mine/src/core/quality.ts	2026-12-23 04:48:57
+@@ -10,8 +10,8 @@
+ 
+ export interface Level { shadows: ShadowSettings; /** Smallest, first and largest share of the picture's pixels along one side. */ scale: [number, number, number]; /** Pixel ratio of the canvas, at most. */ dpr: number }
+ export const LEVELS: Record<Quality, Level> = {
+-  low: { shadows: { levels: 5, size: 2048, taps: 8 }, scale: [0.5, 0.7, 0.7], dpr: 1.25 },
+-  medium: { shadows: { levels: 6, size: 3072, taps: 12 }, scale: [0.5, 0.7, 0.8], dpr: 1.5 },
++  low: { shadows: { levels: 5, size: 2048, taps: 16 }, scale: [0.5, 0.7, 0.7], dpr: 1.25 },
++  medium: { shadows: { levels: 6, size: 3072, taps: 16 }, scale: [0.5, 0.7, 0.8], dpr: 1.5 },
+   high: { shadows: { levels: 6, size: 3072, taps: 16 }, scale: [0.55, 0.75, 1], dpr: 1.5 },
+   ultra: { shadows: { levels: 6, size: 4096, taps: 24 }, scale: [0.8, 1, 1], dpr: 2 },
+ }

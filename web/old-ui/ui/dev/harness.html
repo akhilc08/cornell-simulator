@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>interface harness</title><style>html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}#app{position:fixed;inset:0}</style></head>
+<body><div id="app"></div><div id="ui"></div><script type="module">
+import { boot } from '../index.ts'; import { mock } from './mock.ts'; import { Ink } from '../ink.ts'
+const q = new URLSearchParams(location.search), ui = boot(document.getElementById('ui')), im = new Image(); im.src = q.get('bg'); await im.decode()
+const host = mock(document.getElementById('app'), im, { hour: +(q.get('hour') ?? 16.9), season: q.get('season') ?? 'autumn', weather: q.get('weather') ?? 'clear', pose: { e: +(q.get('e') ?? 6), n: +(q.get('n') ?? -150), z: +(q.get('z') ?? 245.7), heading: +(q.get('heading') ?? 0), pitch: +(q.get('pitch') ?? 4), fov: +(q.get('fov') ?? 60) } })
+ui.expect(['terrain', 'trees', 'heroes', 'buildings', 'water', 'valley']); for (const k of ['terrain', 'trees', 'heroes', 'buildings', 'water', 'valley']) ui.progress(k, 1); ui.ready(host)
+const c = document.createElement('canvas'); c.width = Ink.size[0]; c.height = Ink.size[1]; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'
+const look = () => { const a = window.__ui; if (!a) return; g.drawImage(host.canvas, 0, 0, c.width, c.height); a.ink.take(g.getImageData(0, 0, c.width, c.height).data, false) }; setInterval(look, 200); window.__ready = true
+</script></body></html>

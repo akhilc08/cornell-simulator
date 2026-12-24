@@ -1,0 +1,265 @@
+--- a/web/src/core/arch/pane.ts	2026-12-23 00:02:23
++++ b/web/src/core/arch/pane.ts	2026-12-23 00:02:22
+@@ -4,6 +4,7 @@
+ // pane    one sheet that is only a mirror: sky, lawn and trees from archWorld(), laid over what is already in the picture. No second drawing of the scene.
+ //         It blends colour only. The alpha of the scene target belongs to the contact shading and the antialiasing (shade.ts, motion.ts) and stays untouched.
+ //         It writes no depth: haze, contact shade and reprojection then follow the room behind it, which has the hard edges. The mirrored world lies behind the pane too.
++// tint    coloured glass, a layer of its own under the mirror: one blend can not both filter in colour and add.
+ // indoor  colour in COLOR_0.rgb (linear), its own light in COLOR_0.a. No textures, no shadows, no sky map: daylight that came through a window, and lamps.
+ import * as THREE from 'three'
+ import type { Ctx } from '../types'
+@@ -66,6 +67,18 @@
+   }
+   m.customProgramCacheKey = () => 'arch-pane-4'
+   return ctx.shade(m, { snow: 0, wet: 0 })
++}
++
++/** Coloured glass: takes its share of red, green and blue from what is already in the picture. Drawn just before the mirror of the same sheet, and only where a building asks for it. */
++export function createTint(): THREE.Material {
++  const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }); m.name = 'arch-tint'
++  m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.ZeroFactor; m.blendDst = THREE.SrcColorFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor
++  m.onBeforeCompile = s => {
++    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 color; varying vec3 vTint;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTint = color.rgb;')
++    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <opaque_fragment>', 'outgoingLight = vTint;\n#include <opaque_fragment>')
++  }
++  m.customProgramCacheKey = () => 'arch-tint-1'
++  return m
+ }
+ 
+ export function createIndoor(ctx: Ctx): THREE.Material {
+--- a/web/src/core/arch-material.ts	2026-12-23 00:02:23
++++ b/web/src/core/arch-material.ts	2026-12-23 00:02:22
+@@ -6,7 +6,7 @@
+ import { getMaterialSet, type MaterialSet } from './arch/set'
+ import { createOpaque } from './arch/opaque'
+ import { createGlass } from './arch/glass'
+-import { createIndoor, createPane } from './arch/pane'
++import { createIndoor, createPane, createTint } from './arch/pane'
+ import { createSurround } from './arch/reflect'
+ import { createRooms } from './arch/room'
+ import { dress, undress, type WeatherInfo } from './arch/weather'
+@@ -17,7 +17,7 @@
+ export interface ArchMaterials {
+   opaque: THREE.Material; glass: THREE.Material; set: MaterialSet
+   /** See-through glass, and what stands in the lit room behind it: docs/notes/pane.md. */
+-  pane: THREE.Material; indoor: THREE.Material
++  pane: THREE.Material; tint: THREE.Material; indoor: THREE.Material
+   /** The opaque material for one mesh of a landmark, with the weather map its file names (glTF extras `weather`). Waits for the map. Without one: the shared material. */
+   dress(info?: WeatherInfo | null): Promise<THREE.Material>
+   /** Call when that mesh goes. */
+@@ -36,7 +36,7 @@
+     const quality = (v: Quality) => { q.value.set(...RELIEF[v], +set.tall) }; quality(ctx.quality); ctx.on('quality', quality); void set.ready.then(() => quality(ctx.quality))
+     const around = createSurround(ctx), rooms = createRooms(ctx)
+     const opaque = createOpaque(ctx, set, q)
+-    return { opaque, glass: createGlass(ctx, set, { ...around.uniforms, ...rooms.uniforms }), pane: createPane(ctx, set, around.uniforms), indoor: createIndoor(ctx), set, dress: i => dress(ctx, opaque, i), undress: m => void undress(ctx, m) }
++    return { opaque, glass: createGlass(ctx, set, { ...around.uniforms, ...rooms.uniforms }), pane: createPane(ctx, set, around.uniforms), tint: createTint(), indoor: createIndoor(ctx), set, dress: i => dress(ctx, opaque, i), undress: m => void undress(ctx, m) }
+   })())
+   return p
+ }
+--- a/web/src/core/sky-atmosphere.ts	2026-12-23 00:02:23
++++ b/web/src/core/sky-atmosphere.ts	2026-12-23 00:02:22
+@@ -7,6 +7,7 @@
+ import * as THREE from 'three'
+ import { AtmosphereParameters } from '@takram/three-atmosphere'
+ import { common, definitions, runtime } from '@takram/three-atmosphere/shaders/bruneton'
++import { sunlight } from './sunlight'
+ 
+ export const EARTH_R = 6360000
+ /** Scene units per library unit, before pre-exposure. */
+@@ -45,6 +46,7 @@
+ uniform sampler3D scattering_texture, single_mie_scattering_texture; // the second is part of the first and never read
+ ${common}
+ ${runtime}
++uniform vec3 uAtmLow;          // the same at the horizon
+ uniform vec3 uAtmTint;         // what three wavelengths miss: the ozone layer takes more red and orange from long twilight paths
+ uniform float uAtmScale;       // library units to scene units, with pre-exposure
+ uniform vec3 uAtmSun, uAtmMoon; // directions
+@@ -55,7 +57,7 @@
+   vec3 c = atmPos(p), s = vec3(0.); T = vec3(1.);
+   if (uAtmE.x > 0.) s = GetSkyRadiance(c, d, 0., uAtmSun, T) * uAtmE.x;
+   if (uAtmE.y > 0.) s += GetSkyRadiance(c, d, 0., uAtmMoon, T) * uAtmE.y;
+-  return s * uAtmScale * mix(vec3(1.), uAtmTint, .3 + .7 * smoothstep(.0, .35, d.y));
++  return s * uAtmScale * mix(uAtmLow, uAtmTint, smoothstep(.0, .35, d.y));
+ }
+ #endif
+ `
+@@ -70,11 +72,12 @@
+ export class Atmosphere {
+   uniforms = {
+     transmittance_texture: { value: null as THREE.Texture | null }, irradiance_texture: { value: null as THREE.Texture | null }, scattering_texture: { value: null as THREE.Data3DTexture | null }, single_mie_scattering_texture: { value: null as THREE.Data3DTexture | null },
+-    uAtmScale: { value: REL_TO_SCENE }, uAtmSun: { value: new THREE.Vector3(0, 1, 0) }, uAtmMoon: { value: new THREE.Vector3(0, 1, 0) }, uAtmE: { value: new THREE.Vector2(1, 0) }, uAtmTint: { value: new THREE.Vector3(1, 1, 1) },
++    uAtmLow: { value: new THREE.Vector3(1, 1, 1) }, uAtmScale: { value: REL_TO_SCENE }, uAtmSun: { value: new THREE.Vector3(0, 1, 0) }, uAtmMoon: { value: new THREE.Vector3(0, 1, 0) }, uAtmE: { value: new THREE.Vector2(1, 0) }, uAtmTint: { value: new THREE.Vector3(1, 1, 1) },
+   }
+   ready = false
+   private T = new Float32Array(4).fill(1)
+   private I = new Float32Array(4).fill(0.1)
++  private fit: THREE.Color | null = null
+ 
+   async load(base = '/lib/atmosphere/'): Promise<void> {
+     const get = async (n: string) => { const r = await fetch(base + n + '.bin'); if (!r.ok) throw new Error(`${base + n}.bin: ${r.status}`); return r.arrayBuffer() }
+@@ -84,7 +87,7 @@
+     this.uniforms.irradiance_texture.value = set(new THREE.DataTexture(new Uint16Array(i) as any, 64, 16))
+     const v = new THREE.Data3DTexture(new Uint16Array(s) as any, 256, 128, 32); v.wrapR = THREE.ClampToEdgeWrapping
+     this.uniforms.scattering_texture.value = this.uniforms.single_mie_scattering_texture.value = set(v) as THREE.Data3DTexture
+-    this.T = half(t); this.I = half(i); this.ready = true
++    this.T = half(t); this.I = half(i); this.fit = null; this.ready = true
+   }
+ 
+   /** The big table comes with its bytes sorted and packed (art/materials/skytable.py): less than half the size, bit for bit the same. */
+@@ -103,19 +106,23 @@
+     return o.setRGB(q[0], q[1], q[2])
+   }
+ 
+-  /** Share of direct light that reaches height y (metres) from a body at height angle asin(mu), with the disc sinking below the horizon. */
+-  transmittance(mu: number, y: number, o = new THREE.Color()): THREE.Color {
++  /** 1 while the disc is up, 0 once it has sunk below the horizon as seen from height y (metres). */
++  private disc(mu: number, y: number): number {
++    const r = P.bottomRadius + Math.max(y, 1), st = P.bottomRadius / r, ct = -Math.sqrt(1 - st * st), a = P.sunAngularRadius
++    return THREE.MathUtils.smoothstep(mu - ct, -st * a, st * a)
++  }
++  /** Sunlight by the tables, for a clear sky. */
++  private tableSun(mu: number, y: number, o: THREE.Color): THREE.Color {
+     const B = P.bottomRadius, A = P.topRadius, r = B + Math.max(y, 1), H = Math.sqrt(A * A - B * B), rho = Math.sqrt(r * r - B * B)
+-    const d = Math.max(0, -r * mu + Math.sqrt(Math.max(0, r * r * (mu * mu - 1) + A * A))), dMin = A - r, dMax = rho + H
++    const d = Math.max(0, -r * mu + Math.sqrt(Math.max(0, r * r * (mu * mu - 1) + A * A))), dMin = A - r, dMax = rho + H, s = P.solarIrradiance, k = P.sunRadianceToRelativeLuminance
+     this.sample(this.T, 256, 64, (d - dMin) / (dMax - dMin), rho / H, o)
+-    const st = B / r, ct = -Math.sqrt(1 - st * st), a = P.sunAngularRadius
+-    return o.multiplyScalar(THREE.MathUtils.smoothstep(mu - ct, -st * a, st * a))
++    return o.setRGB(o.r * s.x * k.x * REL_TO_SCENE, o.g * s.y * k.y * REL_TO_SCENE, o.b * s.z * k.z * REL_TO_SCENE)
+   }
+ 
+-  /** Sunlight on a surface that faces the sun, scene units before pre-exposure. */
+-  sun(mu: number, y: number, o = new THREE.Color()): THREE.Color {
+-    this.transmittance(mu, y, o); const s = P.solarIrradiance, k = P.sunRadianceToRelativeLuminance
+-    return o.setRGB(o.r * s.x * k.x * REL_TO_SCENE, o.g * s.y * k.y * REL_TO_SCENE, o.b * s.z * k.z * REL_TO_SCENE)
++  /** Sunlight on a surface that faces the sun, scene units before pre-exposure. Its colour is summed over the spectrum (sunlight.ts); the tables only set the scale, at 35 degrees. haze: optical depth on the way. */
++  sun(mu: number, y: number, o = new THREE.Color(), haze = 0): THREE.Color {
++    if (!this.fit) { const a = Math.sin(THREE.MathUtils.degToRad(35)); this.fit = this.tableSun(a, 250, new THREE.Color()); const s = sunlight(a, 250, 0); this.fit.setRGB(this.fit.r / s.r, this.fit.g / s.g, this.fit.b / s.b) }
++    const up = this.disc(mu, y); return up > 0 ? sunlight(mu, y, haze, o).multiply(this.fit).multiplyScalar(up) : o.setRGB(0, 0, 0)
+   }
+ 
+   /** Skylight on open level ground from a clear sky, scene units before pre-exposure. */
+--- a/web/src/core/sky.ts	2026-12-23 00:02:23
++++ b/web/src/core/sky.ts	2026-12-23 00:02:22
+@@ -7,6 +7,7 @@
+ import type { Globals, Season } from './types'
+ import type { LightVolume } from './light-volume'
+ import { Atmosphere, MOON_RATIO, REL_TO_SCENE } from './sky-atmosphere'
++import { skyRed } from './sunlight'
+ import { AirUniforms, SKY_GLSL, SKY_TABLE } from './sky-air'
+ import { Pass, rt } from './post/fullscreen'
+ import { Clouds } from './sky-clouds'
+@@ -118,17 +119,21 @@
+     this.mist = Math.max(q.mist, 0.75 * rise * (1 - q.cover * q.stratus) * (0.45 * w4.x + 0.5 * w4.y + w4.z + 0.25 * w4.w))
+     h.uHaze.value.set(q.haze * (1 + 0.6 * this.mist), q.hazeH, 240, 0.78); h.uSea.value.x = 0.012 * THREE.MathUtils.smoothstep(this.mist, 0.15, 0.8); h.uSea.value.y = 178 + 22 * this.mist
+     // Direct light.
+-    const clear = (mu: number) => Math.exp(-q.haze * q.hazeH * Math.exp(-(y - 240) / q.hazeH) / Math.max(mu, 0.02))
+-    a.sun(s.y, y, raw.sun).multiplyScalar(clear(s.y))
+-    a.sun(m.y, y, raw.moon).multiplyScalar(MOON_RATIO * clear(m.y)).multiply(MOON_TINT)
++    const haze = (mu: number) => q.haze * q.hazeH * Math.exp(-(y - 240) / q.hazeH) / Math.max(mu, 0.02)
++    a.sun(s.y, y, raw.sun, haze(s.y))
++    a.sun(m.y, y, raw.moon, haze(m.y)).multiplyScalar(MOON_RATIO).multiply(MOON_TINT)
+     // Skylight by the tables: enough to set the exposure and the ground. What the world receives comes from the probe, clouds and all.
+     const dusk = s.y < -0.33 ? 0 : 10 ** (18 * Math.min(s.y + 0.2, 0)), night = s.y < -0.05 && m.y > -0.2 ? MOON_RATIO : 0, tmp = new THREE.Color()
+     a.sky(s.y, y, raw.est).multiplyScalar(s.y < -0.2 ? dusk : 1).add(a.sky(m.y, y, tmp).multiplyScalar(night)).add(GLOW_E)
+-    const ozone = THREE.MathUtils.smoothstep(-s.y, -0.16, 0.06), tint = a.uniforms.uAtmTint.value.set(1 - 0.5 * ozone ** 0.6, 1 - 0.06 * ozone, 1 + 0.08 * ozone); raw.est.r *= tint.x; raw.est.g *= tint.y; raw.est.b *= tint.z
++    const ozone = THREE.MathUtils.smoothstep(-s.y, -0.16, 0.06), tint = a.uniforms.uAtmTint.value.set(1 - 0.5 * ozone ** 0.6, 1 - 0.06 * ozone, 1 + 0.08 * ozone), day = THREE.MathUtils.smoothstep(s.y, -0.035, 0.03)
++    tint.set(THREE.MathUtils.lerp(tint.x, skyRed(s.y), day), THREE.MathUtils.lerp(tint.y, 1, day), THREE.MathUtils.lerp(tint.z, 1 + 0.06 * ozone, day))      // by day the computed share (sunlight.ts), in twilight the older estimate
++    raw.est.r *= tint.x; raw.est.g *= tint.y; raw.est.b *= tint.z
+     // With the sun below the horizon the tables, made for three wavelengths, leave far too much red in the blue: a purple dawn that also tints the ground.
+     // Real twilight stays on the line of daylight. The missing step is taken in red, where the ozone layer takes it.
+     const under = THREE.MathUtils.smoothstep(-s.y, -0.02, 0.05) * (1 - THREE.MathUtils.smoothstep(-s.y, 0.2, 0.33))
+     if (under > 0) { let f = 1; for (let i = 0; i < 24 && greenGain(raw.est.r * f, raw.est.g, raw.est.b) > 1.01; i++) f *= 0.96; f = 1 + (f - 1) * under; tint.x *= f; raw.est.r *= f }
++    // Down at the horizon only the computed share, without that step: there the light is warm, and gold instead of salmon. Until the sun is 3 degrees under; at night as it was.
++    { const l = a.uniforms.uAtmLow.value.set(1, 1, 1).lerp(tint, 0.3), d = THREE.MathUtils.smoothstep(s.y, -0.17, -0.06); l.set(THREE.MathUtils.lerp(l.x, skyRed(s.y), d), THREE.MathUtils.lerp(l.y, 1, d), THREE.MathUtils.lerp(l.z, tint.z, d)) }
+     // Under a closed sky a third of all daylight comes through, from everywhere.
+     const grey = Math.min(1, q.cover * q.stratus), all = tmp.copy(raw.sun).multiplyScalar(Math.max(s.y, 0)).add(raw.est).multiplyScalar(0.36); raw.est.lerp(all, grey)
+     raw.sun.multiplyScalar(q.sun); raw.moon.multiplyScalar(q.sun)
+--- a/web/src/core/sunlight.ts	1969-12-31 19:00:00
++++ b/web/src/core/sunlight.ts	2026-12-23 00:02:22
+@@ -0,0 +1,42 @@
++// The colour of direct sunlight, summed over the visible spectrum.
++// The tables of sky-atmosphere.ts know three wavelengths. Over a short path that is enough; with the sun low it leaves too much red for the blue that is left:
++// at 8 degrees red/green 1.86 instead of about 1.6, which on pale stone is salmon, not gold. Real sunlight stays close to the line of glowing bodies: white, yellow, gold, orange.
++// So the path through air, ozone and haze is measured here, and each of 41 wavelengths is dimmed on its own before they become red, green and blue.
++import * as THREE from 'three'
++
++const R = 6360, H_AIR = 8, H_OZONE = 25, W_OZONE = 15, STEPS = 40
++const L: { air: number; ozone: number; haze: number; r: number; g: number; b: number }[] = []
++{
++  const lobe = (x: number, m: number, a: number, b: number) => Math.exp(-0.5 * ((x - m) / (x < m ? a : b)) ** 2)
++  // Chappuis band of ozone, optical depth of the 340 Dobson units over Ithaca, looking straight up
++  const O = [[380, 0], [440, .001], [460, .0029], [480, .0068], [500, .0109], [520, .016], [540, .0272], [560, .0357], [575, .0401], [590, .0381], [602, .0432], [620, .0357], [640, .0255], [660, .0177], [680, .0112], [700, .0071], [740, .0031], [780, .0014]]
++  for (let w = 380; w <= 780; w += 10) {
++    const u = w / 1000, i = Math.max(1, O.findIndex(q => q[0] >= w)), [a, b] = [O[i - 1], O[i]]
++    const sun = (1 - .18 * Math.exp(-(((w - 392) / 14) ** 2)) - .08 * Math.exp(-(((w - 430) / 12) ** 2))) / (u ** 5 * (Math.exp(14.388 / (u * 5.772)) - 1))
++    // How the eye sees one wavelength (Wyman, Sloan and Shirley's fit of the CIE 1931 curves), then to linear sRGB
++    const X = 1.056 * lobe(w, 599.8, 37.9, 31) + .362 * lobe(w, 442, 16, 26.7) - .065 * lobe(w, 501.1, 20.4, 26.2), Y = .821 * lobe(w, 568.8, 46.9, 40.5) + .286 * lobe(w, 530.9, 16.3, 31.1), Z = 1.217 * lobe(w, 437, 11.8, 36) + .681 * lobe(w, 459, 26, 13.8)
++    L.push({ air: .008569 * u ** -4 * (1 + .0113 * u ** -2 + .00013 * u ** -4), ozone: a[1] + (b[1] - a[1]) * (w - a[0]) / (b[0] - a[0]), haze: (u / .55) ** -1.3,
++      r: sun * (3.2406 * X - 1.5372 * Y - .4986 * Z), g: sun * (-.9689 * X + 1.8758 * Y + .0415 * Z), b: sun * (.0557 * X - .204 * Y + 1.057 * Z) })
++  }
++}
++
++/** The scattered light of the sky has the same fault. How much of the tables' red is really there, by the sine of the sun's height: the single scattering of a clear sky summed over the spectrum,
++    against the same sum with the three wavelengths of the tables, mean of twelve directions, 1 at 35 degrees. It hardly depends on where one looks. */
++const RED: [number, number][] = [[0, .622], [.017, .657], [.035, .691], [.061, .74], [.087, .784], [.122, .831], [.156, .868], [.208, .907], [.259, .934], [.342, .963], [.469, .988], [.574, 1]]
++export function skyRed(y: number): number { const i = RED.findIndex(q => q[0] >= y); if (i < 0) return 1; if (!i) return RED[0][1]; const [a, b] = [RED[i - 1], RED[i]]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]) }
++
++/** Air and ozone along the ray, 1 = straight up from sea level. y in metres; the ray may dip below the level of a high eye. */
++function path(mu: number, y: number): [number, number] {
++  const r = R + Math.max(y, 0) / 1000, end = -r * mu + Math.sqrt(Math.max(0, r * r * (mu * mu - 1) + (R + 60) ** 2)); let a = 0, o = 0, s0 = 0
++  for (let i = 1; i <= STEPS; i++) {                                       // short steps where the air is thick
++    const s1 = end * (i / STEPS) ** 2, s = (s0 + s1) / 2, h = Math.max(Math.sqrt(r * r + s * s + 2 * r * s * mu) - R, 0); a += Math.exp(-h / H_AIR) * (s1 - s0); o += Math.max(0, 1 - Math.abs(h - H_OZONE) / W_OZONE) * (s1 - s0); s0 = s1
++  }
++  return [a / H_AIR, o / W_OZONE]
++}
++
++/** Colour and strength of sunlight after that path. `haze`: optical depth of the haze along it at 550 nm; its small grains take blue first. Same unit for every call; Atmosphere.load() fits it to the tables. */
++export function sunlight(mu: number, y: number, haze: number, o = new THREE.Color()): THREE.Color {
++  const [a, z] = path(mu, y); let r = 0, g = 0, b = 0
++  for (const q of L) { const t = Math.exp(-q.air * a - q.ozone * z - q.haze * haze); r += q.r * t; g += q.g * t; b += q.b * t }
++  return o.setRGB(Math.max(r, 0), Math.max(g, 0), Math.max(b, 0))
++}
+--- a/web/src/core/time.ts	2026-12-23 00:02:23
++++ b/web/src/core/time.ts	2026-12-23 00:02:22
+@@ -12,6 +12,9 @@
+   spring: [2026, 4, 30], summer: [2026, 6, 27], autumn: [2026, 10, 24], winter: [2027, 1, 20],
+ }
+ 
++/** ?date=2010-03-06 sets every season on one real day, to stand beside a dated photograph: the sun of 6 March at 16:52 is ten degrees higher than that of 20 January. */
++{ const d = typeof location === 'undefined' ? null : /^(\d{4})-(\d\d?)-(\d\d?)$/.exec(new URLSearchParams(location.search).get('date') ?? ''); if (d) for (const s in SEASON_DATE) SEASON_DATE[s as Season] = [+d[1], +d[2], +d[3]] }
++
+ const fmt = new Intl.DateTimeFormat('en-US', { timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+ function offsetMs(t: number): number {
+   const p: Record<string, number> = {}
+--- a/web/src/world/heroes/decode.ts	2026-12-23 00:02:23
++++ b/web/src/world/heroes/decode.ts	2026-12-23 00:02:22
+@@ -1,7 +1,7 @@
+ // Unpacks landmark GLBs away from the main thread: meshopt buffers in, plain typed arrays out. Format: art/kit/pack.mjs.
+ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+ 
+-export interface Part { name: 'opaque' | 'glass' | 'pane' | 'indoor'; count: number; min: [number, number, number]; scale: number; attrs: Record<string, { a: any; n: number; norm: boolean }>; index: Uint16Array | Uint32Array; sphere: [number, number, number, number]; weather?: { map: string; age?: number; tone?: number } }
++export interface Part { name: 'opaque' | 'glass' | 'pane' | 'tint' | 'indoor'; count: number; min: [number, number, number]; scale: number; attrs: Record<string, { a: any; n: number; norm: boolean }>; index: Uint16Array | Uint32Array; sphere: [number, number, number, number]; weather?: { map: string; age?: number; tone?: number } }
+ const T: Record<number, any> = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }
+ const NAME: Record<string, string> = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv', TEXCOORD_1: 'uv1', COLOR_0: 'color', _MATID: '_matid', _LIGHTS: '_lights', _FRAME: '_frame' }
+ 
+--- a/web/src/world/heroes.ts	2026-12-23 00:02:23
++++ b/web/src/world/heroes.ts	2026-12-23 00:02:22
+@@ -85,7 +85,7 @@
+   for (const [k, a] of Object.entries(g.attributes)) m.geometry.setAttribute(k, a); m.geometry.setIndex(g.index); Object.assign(info, { vertexStart: 0, vertexCount: p.count, reservedVertexCount: p.count, indexStart: 0, indexCount: p.index.length, reservedIndexCount: p.index.length, start: 0, count: p.index.length }); Object.assign(m as any, { _maxVertexCount: p.count, _maxIndexCount: p.index.length })
+   m.sortObjects = false; m.perObjectFrustumCulled = false; m.boundingSphere = g.boundingSphere!.clone()
+   for (const a of [...Object.values(m.geometry.attributes), m.geometry.index!] as any[]) a.onUpload(function (this: any) { this.array = new (this.array.constructor)(0) })   // the page's copy goes once the card has it
+-  m.name = `hero ${h.slug} ${p.name} ${k}`; m.position.set(p.min[0], p.min[1], p.min[2]).add(h.at); m.scale.setScalar(p.scale); m.updateMatrix(); m.matrixAutoUpdate = false; m.castShadow = p.name === 'opaque' || p.name === 'glass'; m.receiveShadow = p.name !== 'indoor'; if (p.name === 'pane') m.renderOrder = 2; m.userData.shadow = { max: COARSE_TEXEL }; m.visible = false; root.add(m); m.updateMatrixWorld(true); return m
++  m.name = `hero ${h.slug} ${p.name} ${k}`; m.position.set(p.min[0], p.min[1], p.min[2]).add(h.at); m.scale.setScalar(p.scale); m.updateMatrix(); m.matrixAutoUpdate = false; m.castShadow = p.name === 'opaque' || p.name === 'glass'; m.receiveShadow = p.name !== 'indoor'; if (p.name === 'pane') m.renderOrder = 2; if (p.name === 'tint') m.renderOrder = 1.5; m.userData.shadow = { max: COARSE_TEXEL }; m.visible = false; root.add(m); m.updateMatrixWorld(true); return m
+ }
+ async function load(h: Hero, k: number): Promise<void> {
+   const l = h.lv[k]; if (l.state) return; l.state = 1; flying++
+@@ -178,7 +178,7 @@
+   async load(c, progress) {
+     dir = c.flags.get('herodir') ?? 'heroes'; if (c.flags.get('heroes') === '0' || !(await c.assets.exists(dir + '/manifest.json'))) return
+     ctx = c; detail = DETAIL[c.quality]; budget = BUDGET[c.quality]; root.name = 'heroes'; c.scene.add(root)
+-    const [man, m] = await Promise.all([c.assets.json<{ heroes: Record<string, Info> }>(dir + '/manifest.json'), createArchMaterials(c)]); mats = m; for (const q of [m.opaque, m.glass, m.pane, m.indoor]) dissolve(q)
++    const [man, m] = await Promise.all([c.assets.json<{ heroes: Record<string, Info> }>(dir + '/manifest.json'), createArchMaterials(c)]); mats = m; for (const q of [m.opaque, m.glass, m.pane, m.tint, m.indoor]) dissolve(q)
+     worker = new Worker(new URL('./heroes/decode.ts', import.meta.url), { type: 'module' }); worker.onmessage = e => { const { id, parts, error } = e.data, w = waiting.get(id)!; waiting.delete(id); error ? w.no(new Error(error)) : w.ok(parts) }
+     worker.onerror = e => { console.error('[heroes] worker', e.message); for (const w of waiting.values()) w.no(new Error('worker failed')); waiting.clear() }
+     // Middle levels made by art/kit/mids.mjs. An entry counts only for the very build it was made from.

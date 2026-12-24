@@ -1,0 +1,33 @@
+#!/bin/bash
+# How much of a photograph's detail does a render have?  Compares contrast at five sizes in matching crops.
+#   tools/detail render.jpg photo.jpg [--a x,y,w,h] [--b x,y,w,h]     crops of the same wall in render (a) and photo (b), in pixels
+# 1.00 means as much detail as the photograph at that size. Under 0.7 looks plain, over 1.4 looks noisy. A guide for the eye, not a replacement.
+exec python3 -I - "$@" <<'PY'
+import sys
+import numpy as np
+from PIL import Image
+a=sys.argv[1:]; f=[]; crop={}
+i=0
+while i<len(a):
+    if a[i] in('--a','--b'): crop[a[i][2:]]=[int(v) for v in a[i+1].split(',')]; i+=2
+    else: f.append(a[i]); i+=1
+def load(p,c):
+    im=Image.open(p).convert('RGB')
+    if c: im=im.crop((c[0],c[1],c[0]+c[2],c[1]+c[3]))
+    return im
+A,B=load(f[0],crop.get('a')),load(f[1],crop.get('b')); w=min(A.width,B.width,1024)
+def bands(im):
+    im=im.resize((w,max(16,round(im.height*w/im.width))),Image.LANCZOS); x=(np.asarray(im,float)/255)**2.2; y=x@[.2126,.7152,.0722]; y=np.log(y+.02); out=[]
+    col=np.stack([np.log(x[...,0]+.02)-np.log(x[...,1]+.02),np.log(x[...,2]+.02)-np.log(x[...,1]+.02)],-1)
+    def blur(z,s):
+        r=int(3*s)+1; k=np.exp(-np.arange(-r,r+1)**2/(2*s*s)); k/=k.sum(); z=np.pad(z,((r,r),(r,r)),'reflect'); z=np.apply_along_axis(lambda v:np.convolve(v,k,'valid'),0,z); return np.apply_along_axis(lambda v:np.convolve(v,k,'valid'),1,z)
+    p=y
+    for s in (1,2,4,8,16):
+        q=blur(y,s); out.append(float(np.std(p-q))); p=q
+    c=[float(np.std(col[...,k]-blur(col[...,k],8))) for k in (0,1)]
+    return out,float(np.mean(c))
+(a_,ca),(b_,cb)=bands(A),bands(B); n=['very fine','fine','medium','large','very large']
+print(f'crops {A.size} and {B.size}, compared at {w} px wide')
+for t,p,q in zip(n,a_,b_): print(f'  {t:10s} {p/q:5.2f}  '+'#'*int(20*min(p/q,2)))
+print(f'  colour     {ca/cb:5.2f}  '+'#'*int(20*min(ca/cb,2)))
+PY

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="description" content="Cornell's campus as a real place in a browser. Walk through it, at any time of day, in sun, rain, snow or fog. An unofficial work." />
+    <link rel="icon" href="data:," />
+    <title>Far Above</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d10; overflow: hidden; overscroll-behavior: none; }
+      #app { position: fixed; inset: 0; }
+      #app canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #fatal { position: fixed; inset: 0; display: none; place-items: center; color: #d8d2c4; font: 16px/1.5 Georgia, serif; text-align: center; padding: 10vw; }
+      #cover { position: fixed; inset: 0; z-index: 9; overflow: hidden; background: #8f9aa3; transition: opacity .9s linear; }
+      #cover::before { content: ''; position: absolute; inset: -40px; background: url(data:image/jpeg;base64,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) center / cover no-repeat; filter: blur(14px); }
+      #cover.gone { opacity: 0; pointer-events: none; }
+      #cover s { position: absolute; left: 50%; bottom: 9vh; width: 132px; height: 4px; margin-left: -66px; border-radius: 2px; background: rgba(12, 14, 17, .38); overflow: hidden; }
+      #cover i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s ease-out; }
+      #cover p { position: absolute; left: 0; right: 0; bottom: 12vh; margin: 0; padding: 0 10vw; color: #fff; font: 17px/1.5 'Gill Sans', 'Segoe UI', sans-serif; text-align: center; text-shadow: 0 0 12px rgba(0, 0, 0, .7); }
+      #cover a { position: absolute; right: 14px; bottom: 10px; color: #fff; font: 13px/1.4 'Gill Sans', 'Segoe UI', sans-serif; text-decoration: none; opacity: .85; text-shadow: 0 0 6px rgba(0, 0, 0, .75); }
+      #cover.failed s { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="ui"></div>
+    <div id="cover" role="status" aria-label="Loading"><p></p><s><i></i></s><a href="/credits.html" target="_blank" rel="noopener">An unofficial work. Map data © OpenStreetMap contributors. Credits</a></div>
+    <div id="fatal"></div>
+    <script>if (/[?&]ui=0(&|$)/.test(location.search)) document.getElementById('cover').remove()</script>
+    <script>
+      // The data store closes when its limit for the day or the month is reached and answers 503 "Full for today". While the cover stands, say so calmly and stop there. Later, somebody is playing: let the answer through, the game does without the file.
+      (function () {
+        var ask = window.fetch, full = false, never = function () { return new Promise(function () {}) }
+        function show() {
+          var old = document.getElementById('cover'); if (full || !old || old.classList.contains('gone')) return full
+          var c = old.cloneNode(true); full = true                                             // a copy: the game keeps hold of the old one and can neither change nor lift this
+          c.removeAttribute('aria-label'); c.classList.add('failed'); c.querySelector('p').textContent = 'The quad is full right now. Please come back another day.'; old.replaceWith(c); return true
+        }
+        window.fetch = function (what, how) {
+          var u = String(what && what.url || what); if (!/^https:\/\/[^/]+\.cloudfront\.net\//.test(u)) return ask.apply(window, arguments)
+          if (full) return never()
+          return ask.apply(window, arguments).then(function (r) {
+            if (full) return never()
+            if (r.status !== 503 || !document.getElementById('cover')) return r
+            // Any other 503 is a passing fault and goes to the game. An answer to HEAD has no words in it, so ask once more.
+            var words = how && how.method === 'HEAD' ? ask(u, { cache: 'no-store' }).then(function (q) { return q.status === 503 ? q.text() : '' }) : r.clone().text()
+            return words.catch(function () { return '' }).then(function (t) { return /^\s*full for today/i.test(t) && show() ? never() : r })
+          })
+        }
+      })()
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

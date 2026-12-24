@@ -1,0 +1,2234 @@
+{
+ "2476": {
+  "file": "data/refs/_quad/cams/2476.jpg",
+  "pos": [
+   30.425,
+   131.1,
+   244.953
+  ],
+  "look": [
+   1.372,
+   124.424,
+   248.316
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.166,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:09",
+  "sun": [
+   126.2,
+   25.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, east front, whole",
+  "photo": "2476_IMG_3927.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1527
+ },
+ "4488": {
+  "file": "data/refs/_quad/cams/4488.jpg",
+  "pos": [
+   43.713,
+   113.009,
+   245.282
+  ],
+  "look": [
+   13.855,
+   112.897,
+   248.189
+  ],
+  "fov": 44.536,
+  "season": "spring",
+  "hour": 18.739,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 18:44",
+  "sun": [
+   263.5,
+   4.3
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "Morrill Hall, east front over the lawn, no snow",
+  "photo": "4488_IMG_6176.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 974
+ },
+ "2463": {
+  "file": "data/refs/_quad/cams/2463.jpg",
+  "pos": [
+   28.819,
+   114.587,
+   244.823
+  ],
+  "look": [
+   -1.075,
+   117.048,
+   245.349
+  ],
+  "fov": 15.859,
+  "season": "winter",
+  "hour": 9.151,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:09",
+  "sun": [
+   126.0,
+   25.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, east front, middle bays and door",
+  "photo": "2463_IMG_3914.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1141
+ },
+ "1880": {
+  "file": "data/refs/_quad/cams/1880.jpg",
+  "pos": [
+   -4.278,
+   120.705,
+   243.913
+  ],
+  "look": [
+   -33.381,
+   124.541,
+   250.103
+  ],
+  "fov": 43.36,
+  "season": "winter",
+  "hour": 14.724,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:43",
+  "sun": [
+   223.9,
+   31.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, main door and two bays, close",
+  "photo": "1880_IMG_3017.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1323
+ },
+ "2532": {
+  "file": "data/refs/_quad/cams/2532.jpg",
+  "pos": [
+   -8.903,
+   167.353,
+   244.351
+  ],
+  "look": [
+   -12.772,
+   137.871,
+   248.327
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.219,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:13",
+  "sun": [
+   126.9,
+   26.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, north-east corner, with the tower beyond",
+  "photo": "2532_IMG_3983.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1681
+ },
+ "2442": {
+  "file": "data/refs/_quad/cams/2442.jpg",
+  "pos": [
+   -2.929,
+   65.647,
+   245.054
+  ],
+  "look": [
+   -15.616,
+   92.193,
+   250.916
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.12,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:07",
+  "sun": [
+   125.6,
+   25.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, south end and east front along the path",
+  "photo": "2442_IMG_3893.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2294
+ },
+ "3963": {
+  "file": "data/refs/_quad/cams/3963.jpg",
+  "pos": [
+   -21.806,
+   77.649,
+   243.964
+  ],
+  "look": [
+   -19.38,
+   107.12,
+   249.021
+  ],
+  "fov": 42.94,
+  "season": "winter",
+  "hour": 17.518,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:31",
+  "sun": [
+   258.2,
+   4.7
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, south end, evening sun",
+  "photo": "3963_IMG_5414.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2058
+ },
+ "1533": {
+  "file": "data/refs/_quad/cams/1533.jpg",
+  "pos": [
+   -59.139,
+   158.266,
+   242.615
+  ],
+  "look": [
+   -37.001,
+   138.683,
+   247.757
+  ],
+  "fov": 35.01,
+  "season": "winter",
+  "hour": 14.388,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:23",
+  "sun": [
+   218.7,
+   33.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Morrill Hall, west front",
+  "photo": "1533_IMG_2670.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1132
+ },
+ "2723": {
+  "file": "data/refs/_quad/cams/2723.jpg",
+  "pos": [
+   73.578,
+   228.768,
+   247.34
+  ],
+  "look": [
+   43.628,
+   227.399,
+   248.39
+  ],
+  "fov": 38.056,
+  "season": "winter",
+  "hour": 9.458,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:27",
+  "sun": [
+   130.2,
+   28.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, east front along the path",
+  "photo": "2723_IMG_4174.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1652
+ },
+ "2570": {
+  "file": "data/refs/_quad/cams/2570.jpg",
+  "pos": [
+   22.45,
+   212.605,
+   244.948
+  ],
+  "look": [
+   -6.526,
+   209.864,
+   252.222
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.276,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:16",
+  "sun": [
+   127.7,
+   26.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, east front, nearer",
+  "photo": "2570_IMG_4021.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1798
+ },
+ "2559": {
+  "file": "data/refs/_quad/cams/2559.jpg",
+  "pos": [
+   10.59,
+   196.036,
+   244.459
+  ],
+  "look": [
+   -15.765,
+   209.108,
+   250.338
+  ],
+  "fov": 14.325,
+  "season": "winter",
+  "hour": 9.264,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:15",
+  "sun": [
+   127.5,
+   26.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, middle door and two bays, close",
+  "photo": "2559_IMG_4010.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 295
+ },
+ "2530": {
+  "file": "data/refs/_quad/cams/2530.jpg",
+  "pos": [
+   -7.444,
+   163.143,
+   244.303
+  ],
+  "look": [
+   -24.562,
+   186.626,
+   251.755
+  ],
+  "fov": 43.567,
+  "season": "winter",
+  "hour": 9.216,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:12",
+  "sun": [
+   126.9,
+   26.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, south-east corner",
+  "photo": "2530_IMG_3981.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2314
+ },
+ "4985": {
+  "file": "data/refs/_quad/cams/4985.jpg",
+  "pos": [
+   -84.555,
+   180.245,
+   237.209
+  ],
+  "look": [
+   -59.869,
+   192.687,
+   248.862
+  ],
+  "fov": 35.807,
+  "season": "spring",
+  "hour": 19.049,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 19:02",
+  "sun": [
+   266.6,
+   0.9
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "McGraw Hall, west front with its tower",
+  "photo": "4985_IMG_6673.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 508
+ },
+ "3893": {
+  "file": "data/refs/_quad/cams/3893.jpg",
+  "pos": [
+   -64.088,
+   185.013,
+   243.193
+  ],
+  "look": [
+   -41.629,
+   199.414,
+   256.912
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 17.457,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:27",
+  "sun": [
+   257.6,
+   5.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, its tower from the west, evening sun",
+  "photo": "3893_IMG_5344.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1785
+ },
+ "2678": {
+  "file": "data/refs/_quad/cams/2678.jpg",
+  "pos": [
+   -32.579,
+   265.762,
+   243.92
+  ],
+  "look": [
+   -32.117,
+   236.267,
+   249.381
+  ],
+  "fov": 42.474,
+  "season": "winter",
+  "hour": 9.393,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:23",
+  "sun": [
+   129.3,
+   27.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Hall, north end",
+  "photo": "2678_IMG_4129.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1801
+ },
+ "2617": {
+  "file": "data/refs/_quad/cams/2617.jpg",
+  "pos": [
+   28.401,
+   287.098,
+   245.277
+  ],
+  "look": [
+   -1.226,
+   291.001,
+   247.932
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.324,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:19",
+  "sun": [
+   128.3,
+   27.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "White Hall, east front, whole",
+  "photo": "2617_IMG_4068.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1557
+ },
+ "5378": {
+  "file": "data/refs/_quad/cams/5378.jpg",
+  "pos": [
+   0.734,
+   323.317,
+   244.287
+  ],
+  "look": [
+   -22.825,
+   304.746,
+   244.565
+  ],
+  "fov": 44.361,
+  "season": "summer",
+  "hour": 12.194,
+  "date": "2010-08-19",
+  "taken": "2010-08-19 12:11",
+  "sun": [
+   152.9,
+   57.7
+  ],
+  "snow": false,
+  "trees": "full leaf",
+  "shows": "White Hall, east front, summer",
+  "photo": "5378_IMG_2801.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1900
+ },
+ "2661": {
+  "file": "data/refs/_quad/cams/2661.jpg",
+  "pos": [
+   -12.727,
+   313.012,
+   244.077
+  ],
+  "look": [
+   -42.098,
+   317.69,
+   248.004
+  ],
+  "fov": 44.042,
+  "season": "winter",
+  "hour": 9.365,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:21",
+  "sun": [
+   128.9,
+   27.7
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "White Hall, east door and two bays, close",
+  "photo": "2661_IMG_4112.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1462
+ },
+ "1384": {
+  "file": "data/refs/_quad/cams/1384.jpg",
+  "pos": [
+   -72.036,
+   266.477,
+   243.085
+  ],
+  "look": [
+   -46.529,
+   281.472,
+   248.041
+  ],
+  "fov": 34.0,
+  "season": "winter",
+  "hour": 14.244,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:14",
+  "sun": [
+   216.4,
+   34.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "White Hall, west front",
+  "photo": "1384_IMG_2521.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1618
+ },
+ "5412": {
+  "file": "data/refs/_quad/cams/5412.jpg",
+  "pos": [
+   -46.229,
+   299.706,
+   243.441
+  ],
+  "look": [
+   -16.642,
+   295.565,
+   246.178
+  ],
+  "fov": 42.94,
+  "season": "summer",
+  "hour": 12.288,
+  "date": "2010-08-19",
+  "taken": "2010-08-19 12:17",
+  "sun": [
+   155.3,
+   58.1
+  ],
+  "snow": false,
+  "trees": "full leaf",
+  "shows": "White Hall, west door, close, summer",
+  "photo": "5412_IMG_2838.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 374
+ },
+ "1451": {
+  "file": "data/refs/_quad/cams/1451.jpg",
+  "pos": [
+   -25.948,
+   241.046,
+   245.081
+  ],
+  "look": [
+   -24.171,
+   270.617,
+   249.809
+  ],
+  "fov": 38.308,
+  "season": "winter",
+  "hour": 14.3,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:18",
+  "sun": [
+   217.3,
+   34.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "White Hall, south end",
+  "photo": "1451_IMG_2588.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1641
+ },
+ "4867": {
+  "file": "data/refs/_quad/cams/4867.jpg",
+  "pos": [
+   -43.653,
+   329.3,
+   244.569
+  ],
+  "look": [
+   -22.653,
+   308.53,
+   249.826
+  ],
+  "fov": 43.111,
+  "season": "spring",
+  "hour": 18.93,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 18:55",
+  "sun": [
+   265.4,
+   2.2
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "White Hall, north-east corner",
+  "photo": "4867_IMG_6555.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 913
+ },
+ "3780": {
+  "file": "data/refs/_quad/cams/3780.jpg",
+  "pos": [
+   -31.441,
+   332.174,
+   244.824
+  ],
+  "look": [
+   -29.917,
+   360.338,
+   255.042
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 17.367,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:22",
+  "sun": [
+   256.6,
+   6.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Tjaden Hall, south front, middle",
+  "photo": "3780_IMG_5231.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 3067
+ },
+ "2651": {
+  "file": "data/refs/_quad/cams/2651.jpg",
+  "pos": [
+   -5.561,
+   317.125,
+   244.246
+  ],
+  "look": [
+   -20.095,
+   342.608,
+   250.522
+  ],
+  "fov": 29.607,
+  "season": "winter",
+  "hour": 9.357,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:21",
+  "sun": [
+   128.8,
+   27.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Tjaden Hall, south front, whole",
+  "photo": "2651_IMG_4102.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 763
+ },
+ "1306": {
+  "file": "data/refs/_quad/cams/1306.jpg",
+  "pos": [
+   -23.445,
+   341.855,
+   246.024
+  ],
+  "look": [
+   -10.258,
+   367.727,
+   253.558
+  ],
+  "fov": 21.965,
+  "season": "winter",
+  "hour": 14.165,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:09",
+  "sun": [
+   215.1,
+   35.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Tjaden Hall, balcony and two bays, close",
+  "photo": "1306_IMG_2443.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1035
+ },
+ "1220": {
+  "file": "data/refs/_quad/cams/1220.jpg",
+  "pos": [
+   50.747,
+   326.169,
+   246.55
+  ],
+  "look": [
+   25.25,
+   341.495,
+   250.426
+  ],
+  "fov": 28.245,
+  "season": "winter",
+  "hour": 14.074,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:04",
+  "sun": [
+   213.6,
+   35.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Tjaden Hall, from the south-east",
+  "photo": "1220_IMG_2357.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1348
+ },
+ "1282": {
+  "file": "data/refs/_quad/cams/1282.jpg",
+  "pos": [
+   13.594,
+   352.585,
+   247.58
+  ],
+  "look": [
+   -15.554,
+   355.904,
+   253.856
+  ],
+  "fov": 28.648,
+  "season": "winter",
+  "hour": 14.14,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:08",
+  "sun": [
+   214.7,
+   35.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Tjaden Hall, east end and south front",
+  "photo": "1282_IMG_2419.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 391
+ },
+ "2595": {
+  "file": "data/refs/_quad/cams/2595.jpg",
+  "pos": [
+   31.141,
+   250.844,
+   244.924
+  ],
+  "look": [
+   41.417,
+   278.855,
+   248.049
+  ],
+  "fov": 33.906,
+  "season": "winter",
+  "hour": 9.303,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:18",
+  "sun": [
+   128.0,
+   27.1
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, south front and dome across the quad",
+  "photo": "2595_IMG_4046.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1484
+ },
+ "4684": {
+  "file": "data/refs/_quad/cams/4684.jpg",
+  "pos": [
+   47.65,
+   254.07,
+   245.771
+  ],
+  "look": [
+   52.987,
+   283.49,
+   248.222
+  ],
+  "fov": 44.216,
+  "season": "spring",
+  "hour": 18.835,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 18:50",
+  "sun": [
+   264.4,
+   3.3
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "Sibley Hall, south front along the path, no snow",
+  "photo": "4684_IMG_6372.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 775
+ },
+ "3627": {
+  "file": "data/refs/_quad/cams/3627.jpg",
+  "pos": [
+   87.842,
+   316.348,
+   247.665
+  ],
+  "look": [
+   81.922,
+   345.213,
+   253.301
+  ],
+  "fov": 36.453,
+  "season": "winter",
+  "hour": 17.245,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:14",
+  "sun": [
+   255.4,
+   7.7
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, dome and middle, evening sun",
+  "photo": "3627_IMG_5078.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2292
+ },
+ "1104": {
+  "file": "data/refs/_quad/cams/1104.jpg",
+  "pos": [
+   98.701,
+   328.697,
+   248.534
+  ],
+  "look": [
+   84.146,
+   354.377,
+   253.886
+  ],
+  "fov": 43.675,
+  "season": "winter",
+  "hour": 13.928,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 13:55",
+  "sun": [
+   211.1,
+   36.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, dome and middle from the south-west",
+  "photo": "1104_IMG_2241.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1957
+ },
+ "3674": {
+  "file": "data/refs/_quad/cams/3674.jpg",
+  "pos": [
+   125.497,
+   350.836,
+   248.343
+  ],
+  "look": [
+   123.904,
+   380.634,
+   251.428
+  ],
+  "fov": 22.366,
+  "season": "winter",
+  "hour": 17.278,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:16",
+  "sun": [
+   255.7,
+   7.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, west wing door, close",
+  "photo": "3674_IMG_5125.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 594
+ },
+ "1275": {
+  "file": "data/refs/_quad/cams/1275.jpg",
+  "pos": [
+   25.295,
+   352.563,
+   247.736
+  ],
+  "look": [
+   18.065,
+   381.216,
+   252.906
+  ],
+  "fov": 44.311,
+  "season": "winter",
+  "hour": 14.133,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:07",
+  "sun": [
+   214.6,
+   35.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, west wing, three windows, close",
+  "photo": "1275_IMG_2412.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 828
+ },
+ "1289": {
+  "file": "data/refs/_quad/cams/1289.jpg",
+  "pos": [
+   -0.269,
+   351.624,
+   247.338
+  ],
+  "look": [
+   23.693,
+   368.65,
+   253.332
+  ],
+  "fov": 36.753,
+  "season": "winter",
+  "hour": 14.148,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:08",
+  "sun": [
+   214.8,
+   35.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Sibley Hall, west end",
+  "photo": "1289_IMG_2426.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 904
+ },
+ "4763": {
+  "file": "data/refs/_quad/cams/4763.jpg",
+  "pos": [
+   40.033,
+   306.002,
+   245.476
+  ],
+  "look": [
+   67.961,
+   296.028,
+   250.012
+  ],
+  "fov": 43.582,
+  "season": "spring",
+  "hour": 18.871,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 18:52",
+  "sun": [
+   264.8,
+   2.9
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "Lincoln Hall, west front, whole, no snow",
+  "photo": "4763_IMG_6451.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 878
+ },
+ "3595": {
+  "file": "data/refs/_quad/cams/3595.jpg",
+  "pos": [
+   85.37,
+   284.697,
+   247.637
+  ],
+  "look": [
+   113.776,
+   286.804,
+   257.054
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 17.222,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:13",
+  "sun": [
+   255.1,
+   7.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, west front, middle bays, evening sun",
+  "photo": "3595_IMG_5046.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1105
+ },
+ "1073": {
+  "file": "data/refs/_quad/cams/1073.jpg",
+  "pos": [
+   85.206,
+   299.515,
+   247.579
+  ],
+  "look": [
+   111.831,
+   287.962,
+   255.171
+  ],
+  "fov": 39.455,
+  "season": "winter",
+  "hour": 13.887,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 13:53",
+  "sun": [
+   210.4,
+   37.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, west front, middle bays, afternoon",
+  "photo": "1073_IMG_2210.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1900
+ },
+ "1076": {
+  "file": "data/refs/_quad/cams/1076.jpg",
+  "pos": [
+   85.436,
+   299.499,
+   247.664
+  ],
+  "look": [
+   114.329,
+   306.586,
+   251.53
+  ],
+  "fov": 15.562,
+  "season": "winter",
+  "hour": 13.889,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 13:53",
+  "sun": [
+   210.4,
+   37.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, west door, close",
+  "photo": "1076_IMG_2213.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 210
+ },
+ "1801": {
+  "file": "data/refs/_quad/cams/1801.jpg",
+  "pos": [
+   88.055,
+   211.796,
+   247.904
+  ],
+  "look": [
+   103.869,
+   236.874,
+   252.484
+  ],
+  "fov": 36.753,
+  "season": "winter",
+  "hour": 14.631,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:37",
+  "sun": [
+   222.5,
+   32.1
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, south end",
+  "photo": "1801_IMG_2938.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 746
+ },
+ "3010": {
+  "file": "data/refs/_quad/cams/3010.jpg",
+  "pos": [
+   170.857,
+   245.444,
+   254.882
+  ],
+  "look": [
+   144.155,
+   259.092,
+   255.737
+  ],
+  "fov": 36.182,
+  "season": "winter",
+  "hour": 9.712,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:42",
+  "sun": [
+   133.8,
+   30.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, south-east corner",
+  "photo": "3010_IMG_4461.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1380
+ },
+ "4241": {
+  "file": "data/refs/_quad/cams/4241.jpg",
+  "pos": [
+   99.76,
+   327.143,
+   248.55
+  ],
+  "look": [
+   110.812,
+   299.639,
+   253.173
+  ],
+  "fov": 37.605,
+  "season": "winter",
+  "hour": 17.166,
+  "date": "2010-03-07",
+  "taken": "2010-03-07 17:09",
+  "sun": [
+   254.8,
+   8.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Lincoln Hall, north end",
+  "photo": "4241_IMG_5741_MH.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1005
+ },
+ "3377": {
+  "file": "data/refs/_quad/cams/3377.jpg",
+  "pos": [
+   32.05,
+   88.3,
+   245.582
+  ],
+  "look": [
+   57.422,
+   104.107,
+   248.111
+  ],
+  "fov": 40.368,
+  "season": "winter",
+  "hour": 17.029,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:01",
+  "sun": [
+   253.1,
+   10.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, west front along the path, evening sun",
+  "photo": "3377_IMG_4828.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1688
+ },
+ "4538": {
+  "file": "data/refs/_quad/cams/4538.jpg",
+  "pos": [
+   49.677,
+   161.554,
+   245.57
+  ],
+  "look": [
+   79.407,
+   164.07,
+   248.691
+  ],
+  "fov": 33.96,
+  "season": "spring",
+  "hour": 18.768,
+  "date": "2010-03-15",
+  "taken": "2010-03-15 18:46",
+  "sun": [
+   263.8,
+   4.0
+  ],
+  "snow": false,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, portico across the lawn, no snow",
+  "photo": "4538_IMG_6226.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1221
+ },
+ "3421": {
+  "file": "data/refs/_quad/cams/3421.jpg",
+  "pos": [
+   77.043,
+   158.42,
+   246.841
+  ],
+  "look": [
+   105.192,
+   165.474,
+   254.448
+  ],
+  "fov": 38.481,
+  "season": "winter",
+  "hour": 17.068,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:04",
+  "sun": [
+   253.5,
+   9.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, portico with the statue, evening sun",
+  "photo": "3421_IMG_4872.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1245
+ },
+ "1735": {
+  "file": "data/refs/_quad/cams/1735.jpg",
+  "pos": [
+   79.166,
+   155.866,
+   246.965
+  ],
+  "look": [
+   107.97,
+   163.613,
+   250.179
+  ],
+  "fov": 20.431,
+  "season": "winter",
+  "hour": 14.567,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:34",
+  "sun": [
+   221.5,
+   32.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, three doors of the portico, close",
+  "photo": "1735_IMG_2872.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1163
+ },
+ "1777": {
+  "file": "data/refs/_quad/cams/1777.jpg",
+  "pos": [
+   99.372,
+   166.998,
+   248.426
+  ],
+  "look": [
+   123.849,
+   167.988,
+   265.743
+  ],
+  "fov": 43.833,
+  "season": "winter",
+  "hour": 14.603,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:36",
+  "sun": [
+   222.1,
+   32.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, portico from below",
+  "photo": "1777_IMG_2914.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1170
+ },
+ "1774": {
+  "file": "data/refs/_quad/cams/1774.jpg",
+  "pos": [
+   99.075,
+   156.531,
+   248.283
+  ],
+  "look": [
+   127.989,
+   155.089,
+   256.15
+  ],
+  "fov": 43.675,
+  "season": "winter",
+  "hour": 14.599,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:35",
+  "sun": [
+   222.0,
+   32.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, south bays beside the portico, close",
+  "photo": "1774_IMG_2911.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 634
+ },
+ "1012": {
+  "file": "data/refs/_quad/cams/1012.jpg",
+  "pos": [
+   122.102,
+   240.614,
+   250.014
+  ],
+  "look": [
+   130.903,
+   212.195,
+   253.877
+  ],
+  "fov": 32.479,
+  "season": "winter",
+  "hour": 13.792,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 13:47",
+  "sun": [
+   208.7,
+   37.5
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, north door, close",
+  "photo": "1012_IMG_2149.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1780
+ },
+ "1929": {
+  "file": "data/refs/_quad/cams/1929.jpg",
+  "pos": [
+   90.141,
+   67.611,
+   248.08
+  ],
+  "look": [
+   110.894,
+   88.95,
+   251.818
+  ],
+  "fov": 29.425,
+  "season": "winter",
+  "hour": 14.782,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:46",
+  "sun": [
+   224.8,
+   31.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, south end",
+  "photo": "1929_IMG_3066.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 924
+ },
+ "3581": {
+  "file": "data/refs/_quad/cams/3581.jpg",
+  "pos": [
+   93.903,
+   253.407,
+   248.9
+  ],
+  "look": [
+   117.391,
+   235.278,
+   253.336
+  ],
+  "fov": 34.162,
+  "season": "winter",
+  "hour": 17.206,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:12",
+  "sun": [
+   254.9,
+   8.1
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Goldwin Smith Hall, north end, evening sun",
+  "photo": "3581_IMG_5032.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1582
+ },
+ "2883": {
+  "file": "data/refs/_quad/cams/2883.jpg",
+  "pos": [
+   136.102,
+   67.7,
+   252.266
+  ],
+  "look": [
+   138.994,
+   38.418,
+   258.112
+  ],
+  "fov": 34.033,
+  "season": "winter",
+  "hour": 9.604,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:36",
+  "sun": [
+   132.3,
+   29.7
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Stimson Hall, north front, door and middle bays",
+  "photo": "2883_IMG_4334.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2374
+ },
+ "2907": {
+  "file": "data/refs/_quad/cams/2907.jpg",
+  "pos": [
+   167.499,
+   69.75,
+   254.847
+  ],
+  "look": [
+   152.838,
+   43.707,
+   257.456
+  ],
+  "fov": 36.453,
+  "season": "winter",
+  "hour": 9.623,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:37",
+  "sun": [
+   132.5,
+   29.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Stimson Hall, north front, whole",
+  "photo": "2907_IMG_4358.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1325
+ },
+ "4054": {
+  "file": "data/refs/_quad/cams/4054.jpg",
+  "pos": [
+   155.143,
+   72.083,
+   253.908
+  ],
+  "look": [
+   137.684,
+   47.955,
+   257.517
+  ],
+  "fov": 40.22,
+  "season": "winter",
+  "hour": 17.605,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:36",
+  "sun": [
+   259.1,
+   3.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Stimson Hall, north front with Olin Library",
+  "photo": "4054_IMG_5505.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2892
+ },
+ "3399": {
+  "file": "data/refs/_quad/cams/3399.jpg",
+  "pos": [
+   70.814,
+   127.657,
+   246.545
+  ],
+  "look": [
+   69.909,
+   97.879,
+   250.074
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 17.05,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:02",
+  "sun": [
+   253.3,
+   9.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Olin Library, north front with the tower",
+  "photo": "3399_IMG_4850.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1442
+ },
+ "5204": {
+  "file": "data/refs/_quad/cams/5204.jpg",
+  "pos": [
+   55.983,
+   102.202,
+   245.674
+  ],
+  "look": [
+   65.024,
+   73.982,
+   250.351
+  ],
+  "fov": 41.86,
+  "season": "summer",
+  "hour": 11.699,
+  "date": "2010-08-19",
+  "taken": "2010-08-19 11:41",
+  "sun": [
+   141.0,
+   54.7
+  ],
+  "snow": false,
+  "trees": "full leaf",
+  "shows": "Olin Library, north front, summer",
+  "photo": "5204_IMG_2615.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1461
+ },
+ "3989": {
+  "file": "data/refs/_quad/cams/3989.jpg",
+  "pos": [
+   61.652,
+   72.573,
+   246.795
+  ],
+  "look": [
+   62.532,
+   43.224,
+   252.949
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 17.549,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 17:32",
+  "sun": [
+   258.5,
+   4.4
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Olin Library, north side, three bays, close",
+  "photo": "3989_IMG_5440.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1528
+ },
+ "1905": {
+  "file": "data/refs/_quad/cams/1905.jpg",
+  "pos": [
+   48.887,
+   66.292,
+   246.263
+  ],
+  "look": [
+   50.324,
+   37.123,
+   253.123
+  ],
+  "fov": 43.833,
+  "season": "winter",
+  "hour": 14.76,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:45",
+  "sun": [
+   224.4,
+   31.1
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Olin Library, north side, one bay, close",
+  "photo": "1905_IMG_3042.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 864
+ },
+ "3326": {
+  "file": "data/refs/_quad/cams/3326.jpg",
+  "pos": [
+   1.892,
+   64.152,
+   245.04
+  ],
+  "look": [
+   21.047,
+   41.467,
+   249.338
+  ],
+  "fov": 34.162,
+  "season": "winter",
+  "hour": 16.94,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 16:56",
+  "sun": [
+   252.1,
+   10.9
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Olin Library, north-west corner",
+  "photo": "3326_IMG_4777.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1638
+ },
+ "3340": {
+  "file": "data/refs/_quad/cams/3340.jpg",
+  "pos": [
+   12.232,
+   48.696,
+   245.879
+  ],
+  "look": [
+   38.563,
+   36.368,
+   253.276
+  ],
+  "fov": 36.318,
+  "season": "winter",
+  "hour": 16.952,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 16:57",
+  "sun": [
+   252.2,
+   10.8
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Olin Library, west entrance and stair",
+  "photo": "3340_IMG_4791.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1059
+ },
+ "2420": {
+  "file": "data/refs/_quad/cams/2420.jpg",
+  "pos": [
+   14.958,
+   56.52,
+   245.674
+  ],
+  "look": [
+   -1.845,
+   32.491,
+   252.018
+  ],
+  "fov": 43.409,
+  "season": "winter",
+  "hour": 9.1,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:06",
+  "sun": [
+   125.3,
+   25.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Uris Library, east side with the tower, morning",
+  "photo": "2420_IMG_3871.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1147
+ },
+ "6326": {
+  "file": "data/refs/_quad/cams/6326.jpg",
+  "pos": [
+   4.055,
+   33.6,
+   246.021
+  ],
+  "look": [
+   -24.626,
+   27.865,
+   252.694
+  ],
+  "fov": 60.78,
+  "season": "spring",
+  "hour": 18.408,
+  "date": "2010-04-20",
+  "taken": "2010-04-20 18:24",
+  "sun": [
+   272.0,
+   15.3
+  ],
+  "snow": false,
+  "trees": "blossom",
+  "shows": "Uris Library, main door, spring",
+  "photo": "6326_103986.jpg",
+  "size": [
+   1066,
+   1600
+  ],
+  "points": 2661
+ },
+ "1554": {
+  "file": "data/refs/_quad/cams/1554.jpg",
+  "pos": [
+   -52.982,
+   112.49,
+   242.763
+  ],
+  "look": [
+   -44.343,
+   84.099,
+   247.156
+  ],
+  "fov": 26.059,
+  "season": "winter",
+  "hour": 14.415,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:24",
+  "sun": [
+   219.1,
+   33.7
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Uris Library, north side",
+  "photo": "1554_IMG_2691.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1055
+ },
+ "5709": {
+  "file": "data/refs/_quad/cams/5709.jpg",
+  "pos": [
+   -76.416,
+   -1.796,
+   234.782
+  ],
+  "look": [
+   -54.114,
+   11.861,
+   249.484
+  ],
+  "fov": 30.286,
+  "season": "spring",
+  "hour": 17.881,
+  "date": "2010-04-20",
+  "taken": "2010-04-20 17:52",
+  "sun": [
+   266.7,
+   21.1
+  ],
+  "snow": false,
+  "trees": "blossom",
+  "shows": "Uris Library, west gable, spring",
+  "photo": "5709_102488.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 2429
+ },
+ "3258": {
+  "file": "data/refs/_quad/cams/3258.jpg",
+  "pos": [
+   -60.471,
+   4.28,
+   242.853
+  ],
+  "look": [
+   -32.221,
+   13.097,
+   247.766
+  ],
+  "fov": 34.033,
+  "season": "winter",
+  "hour": 16.879,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 16:52",
+  "sun": [
+   251.4,
+   11.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Uris Library, foot of the stack from the west, close",
+  "photo": "3258_IMG_4709.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2514
+ },
+ "2352": {
+  "file": "data/refs/_quad/cams/2352.jpg",
+  "pos": [
+   5.358,
+   -56.281,
+   242.358
+  ],
+  "look": [
+   -7.82,
+   -29.962,
+   248.163
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.019,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:01",
+  "sun": [
+   124.3,
+   24.6
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "Uris Library and the tower from the south",
+  "photo": "2352_IMG_3803.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1001
+ },
+ "2379": {
+  "file": "data/refs/_quad/cams/2379.jpg",
+  "pos": [
+   18.577,
+   -4.983,
+   245.476
+  ],
+  "look": [
+   -10.685,
+   -0.756,
+   250.56
+  ],
+  "fov": 44.361,
+  "season": "winter",
+  "hour": 9.062,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:03",
+  "sun": [
+   124.8,
+   25.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Tower, foot of the east side, close",
+  "photo": "2379_IMG_3830.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2291
+ },
+ "2381": {
+  "file": "data/refs/_quad/cams/2381.jpg",
+  "pos": [
+   17.319,
+   1.142,
+   245.635
+  ],
+  "look": [
+   -9.805,
+   12.004,
+   252.441
+  ],
+  "fov": 43.252,
+  "season": "winter",
+  "hour": 9.064,
+  "date": "2010-03-06",
+  "taken": "2010-03-06 09:03",
+  "sun": [
+   124.9,
+   25.0
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "McGraw Tower and Uris Library, the arch between them, close",
+  "photo": "2381_IMG_3832.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 2347
+ },
+ "5612": {
+  "file": "data/refs/_quad/cams/5612.jpg",
+  "pos": [
+   12.835,
+   -57.592,
+   243.044
+  ],
+  "look": [
+   2.356,
+   -31.201,
+   252.724
+  ],
+  "fov": 62.593,
+  "season": "spring",
+  "hour": 17.806,
+  "date": "2010-04-20",
+  "taken": "2010-04-20 17:48",
+  "sun": [
+   265.9,
+   21.9
+  ],
+  "snow": false,
+  "trees": "blossom",
+  "shows": "McGraw Tower, whole, from the south, spring",
+  "photo": "5612_102152.jpg",
+  "size": [
+   1066,
+   1600
+  ],
+  "points": 1013
+ },
+ "5729": {
+  "file": "data/refs/_quad/cams/5729.jpg",
+  "pos": [
+   -54.51,
+   -35.862,
+   235.804
+  ],
+  "look": [
+   -32.215,
+   -20.817,
+   249.093
+  ],
+  "fov": 34.292,
+  "season": "spring",
+  "hour": 17.851,
+  "date": "2010-04-20",
+  "taken": "2010-04-20 17:51",
+  "sun": [
+   266.4,
+   21.4
+  ],
+  "snow": false,
+  "trees": "blossom",
+  "shows": "McGraw Tower, whole, from the west, spring",
+  "photo": "5729_102551.jpg",
+  "size": [
+   1066,
+   1600
+  ],
+  "points": 2603
+ },
+ "6309": {
+  "file": "data/refs/_quad/cams/6309.jpg",
+  "pos": [
+   2.838,
+   -17.723,
+   244.877
+  ],
+  "look": [
+   -1.456,
+   11.192,
+   251.623
+  ],
+  "fov": 61.783,
+  "season": "spring",
+  "hour": 18.539,
+  "date": "2010-04-20",
+  "taken": "2010-04-20 18:32",
+  "sun": [
+   273.4,
+   13.8
+  ],
+  "snow": false,
+  "trees": "blossom",
+  "shows": "McGraw Tower, foot of the south side, close, spring",
+  "photo": "6309_103883.jpg",
+  "size": [
+   1066,
+   1600
+  ],
+  "points": 2619
+ },
+ "1782": {
+  "file": "data/refs/_quad/cams/1782.jpg",
+  "pos": [
+   92.97,
+   172.571,
+   247.877
+  ],
+  "look": [
+   94.195,
+   142.694,
+   250.291
+  ],
+  "fov": 43.833,
+  "season": "winter",
+  "hour": 14.608,
+  "date": "2010-03-05",
+  "taken": "2010-03-05 14:36",
+  "sun": [
+   222.2,
+   32.3
+  ],
+  "snow": true,
+  "trees": "bare",
+  "shows": "The A. D. White statue with Olin Library and the tower",
+  "photo": "1782_IMG_2919.jpg",
+  "size": [
+   1600,
+   1066
+  ],
+  "points": 1007
+ },
+ "5501": {
+  "file": "data/refs/_quad/cams/5501.jpg",
+  "pos": [
+   7.863,
+   156.065,
+   243.642
+  ],
+  "look": [
+   -19.877,
+   166.445,
+   248.41
+  ],
+  "fov": 44.361,
+  "season": "summer",
+  "hour": 12.567,
+  "date": "2010-08-19",
+  "taken": "2010-08-19 12:34",
+  "sun": [
+   162.9,
+   59.2
+  ],
+  "snow": false,
+  "trees": "full leaf",
+  "shows": "The Ezra Cornell statue between Morrill and McGraw, summer",
+  "photo": "5501_IMG_2936.jpg",
+  "size": [
+   1600,
+   1068
+  ],
+  "points": 1019
+ }
+}

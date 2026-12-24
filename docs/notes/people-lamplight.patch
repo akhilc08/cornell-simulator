@@ -1,0 +1,157 @@
+--- a/web/src/core/lamps.ts	2026-12-23 06:13:26
++++ b/web/src/core/lamps.ts	2026-12-23 06:13:26
+@@ -37,6 +37,16 @@
+ export const lamps = {
+   add(l: Lamp): void { all.push(l) },
+   count: () => all.length,
++  /** The two lamps in view that give most light at a place (into `out`, by strength e), and the sum of all light there, that of the sky with it (`open`: green of what falls on level ground). 0 by day. For the shadows of people. */
++  strongest(x: number, y: number, z: number, out: { x: number; y: number; z: number; e: number }[], open = 0): number {
++    if (!on.w) return 0; let sum = Math.max(0.004, open / Math.max(on.y, 1e-9)); for (const o of out) o.e = 0
++    for (let i = 0; i < on.w; i++) {
++      const A = at[i], B = end[i], H = how[i]; let dx = A.x - x, dy = A.y - y, dz = A.z - z; const t = Math.min(1, Math.max(0, -(dx * B.x + dy * B.y + dz * B.z) * B.w)); dx += B.x * t; dy += B.y * t; dz += B.z * t
++      const r2 = dx * dx + dy * dy + dz * dz, w = Math.max(1 - r2 * H.x, 0), e = A.w * w * w / (r2 + H.y) * Math.max(dy, 0) / Math.sqrt(r2 + 1e-3); sum += e; let o = out[0]
++      if (e > o.e) { if (out[1]) Object.assign(out[1], o) } else { o = out[1]; if (!o || e <= o.e) continue } o.x = x + dx; o.y = y + dy; o.z = z + dz; o.e = e
++    }
++    return sum
++  },
+   update(camera: THREE.PerspectiveCamera, night: number, nits: number): void {
+     const v = lampLevel(night, nits), eye = camera.position; if (!v || !all.length || (globalThis as any).__lampsOff /* for measuring: with and without in one page */) { on.w = 0; LAMP_GROUND.set(0, 0, 0); return }
+     if (known !== all.length) { known = all.length; order.length = 0; for (const l of all) order.push({ l, d: 0, k: 0 }); eye0.x = 1e9 }
+--- a/web/src/core/light-volume.ts	2026-12-23 06:13:26
++++ b/web/src/core/light-volume.ts	2026-12-23 06:13:26
+@@ -105,15 +105,18 @@
+ }
+ float faSkyVis(vec3 P, vec3 N) { vec4 H; float U; faLvSkyAt(P, N, faLvAbove(P), H, U); return faLvShare(H * H, U * U, N); }
+ float faGroundVis(vec3 P) { vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; vec2 g = texture(faLvGnd, u).rg; float v = mix(g.y, g.x, faLvMix.x), a = faLvIn(u, vec2(1.), .02) * faLvMix.z; return mix(1., v * v, a); }
++vec3 faLampPart = vec3(0.);      // what of it came from lamps
+ vec3 faAmbient(vec3 P, vec3 N) {
+   float h = faLvAbove(P); vec4 H; float U; faLvSkyAt(P, N, h, H, U);
+-  return faSkyOpen(N) * faLvShare(H * H, U * U, N) + faLvBounce(P, N, h, false) + faLamps(P, N);
++  return faSkyOpen(N) * faLvShare(H * H, U * U, N) + faLvBounce(P, N, h, false) + (faLampPart = faLamps(P, N));
+ }
+ vec3 faAmbientGround(vec3 P, vec3 N) {
+   float h = faLvAbove(P); vec4 H; float U; faLvSkyAt(P, N, h, H, U); H *= H; U *= U;
+   vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; vec3 g = texture(faLvGnd, u).rgb; float v = mix(g.y, g.x, faLvMix.x), a = faLvIn(u, vec2(1.), .02) * faLvMix.z * (1. - smoothstep(1.5, 3., abs(h)));
+   return faSkyOpen(N) * faLvShare(H, mix(U, v * v, a), N) + faLvBounce(P, N, h, false) + faLvLamp * (g.b * g.b * a * max(N.y, 0.));
+ }
++/** Right beside a lantern the light on leaves is held: they let it through, but keep their colour instead of bleaching to white. */
++vec3 faLeafHold(vec3 c) { float l = dot(c, vec3(.2126, .7152, .0722)) / .8; return c * inversesqrt(1. + l * l); }
+ vec3 faLeafLamp = vec3(0.);
+ vec3 faAmbientLeaf(vec3 P) {
+   float h = faLvAbove(P); vec4 H; float U; faLvSkyAt(P, vec3(0.), h, H, U); H *= H;
+--- a/web/src/core/shade.ts	2026-12-23 06:13:26
++++ b/web/src/core/shade.ts	2026-12-23 06:13:26
+@@ -113,7 +113,11 @@
+ #endif
+ #if defined( RE_IndirectDiffuse )
+   irradiance = mix(faSkyOpen(faWN), faAmbient(vFaPos, faWN), uShadeOpt.z);
+-  irradiance = mix(irradiance, faAmbientLeaf(vFaPos), uShadeOpt.w);
++  #ifdef FA_LEAF
++    irradiance += faLeafHold(faLampPart) - faLampPart;
++  #endif
++  { vec3 e = faAmbientLeaf(vFaPos); if (uShadeOpt.w < .99) e += faLeafHold(faLeafLamp) - faLeafLamp;      // not the grass: it lies on lit ground and has to match it
++    irradiance = mix(irradiance, e, uShadeOpt.w); }
+ #endif`
+ 
+ /** ?shadows=levels paints which level a shadow is read from, ?shadows=pick which one the soft filter went to, ?shadows=soft how wide its edge is. */
+--- a/web/src/core/still/variant.ts	2026-12-23 06:13:26
++++ b/web/src/core/still/variant.ts	2026-12-23 06:13:26
+@@ -22,13 +22,16 @@
+ #ifdef ST_LIVE_AMBIENT
+ vec3 faAmbient(vec3 P, vec3 N) { return faAmbientLive(P, N); }
+ #else
+-vec3 faAmbient(vec3 P, vec3 N) { return stBounce(P, N) + faLamps(P, N); }
++vec3 faLampPart = vec3(0.);
++vec3 faAmbient(vec3 P, vec3 N) { return stBounce(P, N) + (faLampPart = faLamps(P, N)); }
+ #endif
+ vec3 faAmbientGround(vec3 P, vec3 N) {
+   float h = faLvAbove(P); vec3 o = faLvBounce(P, N, h, false) * stBounceGain;
+   if (dot(faLvLamp, vec3(1.)) > 0.) { vec2 u = (P.xz - faLvGndBox.xy) * faLvGndBox.zw; float b = texture(faLvGnd, u).b; o += faLvLamp * (b * b * faLvIn(u, vec2(1.), .02) * faLvMix.z * (1. - smoothstep(1.5, 3., abs(h))) * max(N.y, 0.)); }
+   return o;
+ }
++/** Right beside a lantern the light on leaves is held: they let it through, but keep their colour instead of bleaching to white. */
++vec3 faLeafHold(vec3 c) { float l = dot(c, vec3(.2126, .7152, .0722)) / .8; return c * inversesqrt(1. + l * l); }
+ vec3 faLeafLamp = vec3(0.);
+ vec3 faAmbientLeaf(vec3 P) { return faLvBounce(P, vec3(0.), faLvAbove(P), true) * stBounceGain + (faLeafLamp = faLampsLeaf(P)); }
+ #endif
+--- a/web/src/world/life/crowd.ts	2026-12-23 06:13:26
++++ b/web/src/world/life/crowd.ts	2026-12-23 06:13:26
+@@ -6,6 +6,7 @@
+ import { hands, sample, solve, Pose, type ClipSet, type Sex } from './clips'
+ import { LOOSE, Slot, type Figures } from './figures'
+ import { hero } from '../../core/controls/hero'
++import { LampShadow } from './lamp-shadow'
+ import type { Network } from './network'
+ import { NO_GRASS, Still, type Spots } from './still'
+ import { dress, equip, pick, rng, type Rand } from './wardrobe'
+@@ -32,6 +33,7 @@
+     for (const s of ['m', 'f'] as Sex[]) { for (const n of ['walk_a', 'walk_b', 'walk_fast', 'run_slow']) this.store(s, n, PH); for (const n of ['idle_a', 'talk_a', 'photo', 'sit_a', 'grass_cross', 'grass_lean', 'grass_knees', 'grass_easy', 'grass_front']) this.store(s, n, 1) }
+     const P = new Pose(C, C.rig.m); P.root.set(C.rig.m.rest.subarray(0, 3)); solve(P); this.identity = F.store(P)
+   }
++  private lampShadow: LampShadow | null = null
+   private store(s: Sex, n: string, k: number): void { const P = this.body.poses[s], c = this.C.get(n, s); for (let i = 0; i < k; i++) { sample(P, c, (i / k + (k === 1 ? .4 : 0)) * c.frames); hands(P, c); solve(P); const r = this.F.store(P); if (!i) this.rows.set(s + n, r) } }
+   bank(n: string): number { return this.rows.get(n) ?? 0 }
+   limit(): number { return LIMIT[this.ctx.quality] }
+@@ -177,6 +179,10 @@
+       if (q > 11) this.gear(a, lod, row, q); a.fresh = false
+     }
+     for (const p of this.still.props) if (p.owner.seen && p.ids) { const q = px * .4 / Math.max(1, Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z)); if (q > 5) F.item(p.ids, p.slot, q > 90 ? 0 : q > 30 ? 1 : 2, p.x, p.y, p.z, p.yaw, 1, this.identity, p.owner.id, p.owner.fade) }
++    if (this.ctx.globals.uNight.value > .05 || this.lampShadow) {
++      const L = this.lampShadow ??= new LampShadow(this.ctx, this.ctx.scene); L.begin(); if (hero.on) L.add(hero.x, hero.y, hero.z, 1.78, hero.fade)
++      for (const { a, q } of show) { if (q < 70) break; L.add(a.x, a.y, a.z, (a.mode === 'walk' ? 1.75 : 1.1) * a.scale, a.fade) } L.end()
++    }
+     F.end(); this.avoid(dt); this.count = { total: this.agents.length + this.still.people.length, near, far: show.length - near, ms: this.count.ms * .95 + (performance.now() - t0) * .05 }
+   }
+   private gear(a: Agent, lod: number, row: number, q: number): void {
+--- a/web/src/world/life/figures.ts	2026-12-23 06:13:26
++++ b/web/src/world/life/figures.ts	2026-12-23 06:13:26
+@@ -174,7 +174,7 @@
+         #endif`))
+         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pRough;')
+         .replace('#include <normal_fragment_begin>', hair ? 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;' : '#include <normal_fragment_begin>\n#ifdef PHOTO\nif (vPKind.x < ' + (PLAIN - 1) + '.) normal = normalize(pFrame(-vViewPosition, normal, vPUv) * pN);\n#endif')
+-        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= vPTint.a; reflectedLight.indirectSpecular *= vPTint.a;\npDissolve();     // last: after a discard, derivatives and mip levels of the pixels next to it are undefined')
++        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n// A lit walk throws the light of its lamp back at whoever stands on it: most on what looks down, a good part on every side.\nif (faLampOn.w > .5) reflectedLight.indirectDiffuse += faLampsLeaf(vFaPos) * (1. - .6 * inverseTransformDirection(normal, viewMatrix).y) * BRDF_Lambert(material.diffuseColor);\nreflectedLight.indirectDiffuse *= vPTint.a; reflectedLight.indirectSpecular *= vPTint.a;\npDissolve();     // last: after a discard, derivatives and mip levels of the pixels next to it are undefined')
+     }
+     m.customProgramCacheKey = () => 'people' + +hair + (m.defines as any).PHOTO
+     return this.ctx.shade(m, { snow: 0, wet: 0.25, moves: -1 })
+--- a/web/src/world/life/lamp-shadow.ts	1969-12-31 19:00:00
++++ b/web/src/world/life/lamp-shadow.ts	2026-12-23 06:13:26
+@@ -0,0 +1,38 @@
++// People throw a soft shadow by lamplight: a flat dark shape per person and lamp, away from the lamp, multiplied over the ground. By day it is not there.
++import * as THREE from 'three'
++import type { Ctx } from '../../core/types'
++import { lamps } from '../../core/lamps'
++
++const MAX = 24
++export class LampShadow {
++  private mesh: THREE.Mesh; private at: THREE.InstancedBufferAttribute; private way: THREE.InstancedBufferAttribute; private how: THREE.InstancedBufferAttribute; private n = 0; private open = 0; private hit = [{ x: 0, y: 0, z: 0, e: 0 }, { x: 0, y: 0, z: 0, e: 0 }]
++  constructor(private ctx: Ctx, to: THREE.Object3D) {
++    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3])
++    const a = () => { const b = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); b.setUsage(THREE.DynamicDrawUsage); return b }
++    g.setAttribute('sAt', this.at = a()); g.setAttribute('sWay', this.way = a()); g.setAttribute('sHow', this.how = a()); g.instanceCount = 0
++    // sAt: foot, strength. sWay: way to the end of the shadow (x, y, z), distance to the lamp. sHow: height of the lamp and of the person.
++    const m = new THREE.ShaderMaterial({ name: 'lamp-shadow', transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
++      vertexShader: `attribute vec4 sAt, sWay, sHow; varying vec2 vS; varying vec4 vH; varying float vLen;
++        void main(){ vLen = length(sWay.xz); vec2 d = sWay.xz / max(vLen, 1e-3), n = vec2(-d.y, d.x); float w = .75 * sHow.x / max(sHow.x - sHow.y, .5), s = mix(-.35, vLen + .3, position.y);
++          vec3 p = sAt.xyz + vec3(d.x * s + n.x * position.x * w, sWay.y * clamp(s / max(vLen, .1), 0., 1.) + .02, d.y * s + n.y * position.x * w); vS = vec2(position.x * w, s); vH = vec4(sAt.w, sWay.w, sHow.xy);
++          vec4 v = viewMatrix * vec4(p, 1.); v.xyz *= .994; gl_Position = projectionMatrix * v; }`,
++      fragmentShader: `varying vec2 vS; varying vec4 vH; varying float vLen;
++        void main(){ float s = vS.y, D = max(vH.y, .15), y = vH.z * max(s, 0.) / (D + max(s, 0.)), t = y / vH.w, grow = (D + max(s, 0.)) / D;      // which height of the body stands before the lamp here, and how much larger it is thrown
++          float half_ = (t < .5 ? mix(.15, .19, t * 2.) : t < .8 ? .25 : mix(.25, .1, smoothstep(.8, .87, t))) * grow, soft = .05 + .1 * y * grow * .6 + .02 * s;
++          float a = (1. - smoothstep(half_ - soft, half_ + soft, abs(vS.x))) * (1. - smoothstep(.93, 1.04, t)) * smoothstep(-.3, .05, s) * (1. - smoothstep(vLen * .55, vLen + .25, s));
++          gl_FragColor = vec4(1. - vH.x * a * vec3(1., .92, .75), 1.); }` })
++    const o = this.mesh = new THREE.Mesh(g, m); o.name = 'lamp-shadow'; o.frustumCulled = false; o.renderOrder = 1; o.visible = false; o.raycast = () => {}; to.add(o)
++  }
++  begin(): void { this.n = 0; const g = this.ctx.globals; this.open = g.uSkyE.value.g + ((g as any).uMoonE?.value.g ?? 0) * Math.max(0, g.uMoonDir.value.y) + g.uSunE.value.g * Math.max(0, g.uSunDir.value.y) }
++  /** x, y, z: where they stand. h: how tall they are as they stand or sit. */
++  add(x: number, y: number, z: number, h: number, fade: number): void {
++    const rest = lamps.strongest(x, y, z, this.hit, this.open); if (!rest) return
++    for (const l of this.hit) {
++      const H = l.y - y; if (l.e <= 0 || H < h + .35 || this.n >= MAX) continue
++      const k = l.e / rest * fade; if (k < .05) continue
++      const dx = x - l.x, dz = z - l.z, D = Math.hypot(dx, dz), len = Math.min(4.5, D * h / (H - h)), q = 1 / Math.max(D, .05), ex = dx * q * len, ez = dz * q * len, dy = this.ctx.heightAt(x + ex, z + ez, y + 1) - y; if (Math.abs(dy) > .6) continue      // steps, a wall: no level ground to fall on
++      const i = this.n++; this.at.setXYZW(i, x, y, z, Math.min(.85, k)); this.way.setXYZW(i, ex, dy, ez, D); this.how.setXYZW(i, H, h, 0, 0)
++    }
++  }
++  end(): void { const g = this.mesh.geometry as THREE.InstancedBufferGeometry; g.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) this.at.needsUpdate = this.way.needsUpdate = this.how.needsUpdate = true }
++}

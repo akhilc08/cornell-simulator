@@ -1,0 +1,1 @@
+In the running app: JSON.stringify(__lampList.map(l => ({ a: l.a.toArray(), b: l.b?.toArray(), power: l.power, reach: l.reach, soft: l.soft, post: l.post })))   Save it as bake/lamps.json. tools/shot --print does it too.

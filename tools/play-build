@@ -1,0 +1,16 @@
+#!/bin/bash
+# The version the client plays: a production build with its own copy of all data, that does not change when somebody edits code or writes into gen/.
+#   tools/play-build            TEST build of the shared source, at port 5179 on the build machine; the client's build is not touched
+#   tools/play-build from 1223-043328 src/world/life/crowd.ts ...    TEST build out of an earlier one, with only these files new. SRC=<a web folder on the build machine> takes them from there instead of the shared source
+#   tools/play-build release    give the current test build to the client (only after tools/playtest passed on it and the lead saw its pictures)
+#   tools/play-build open       http://localhost:5174 on this Mac, until Ctrl-C      (add ?fps=1 for the numbers)
+#   tools/play-build back       return to the build before
+set -euo pipefail; H="$(cd "$(dirname "$0")/.." && pwd)"
+case "${1:-build}" in
+  open) exec ssh -N -L 5174:127.0.0.1:5174 -i ~/.ssh/far-above -o UserKnownHostsFile="$HOME/.cache/far-above/known_hosts" ubuntu@"$(cat "$HOME/.cache/far-above/ip")";;
+  back) "$H/tools/forge" run 'cd ~/play && P=$(readlink before) && N=$(readlink now) && ln -sfn $P now && ln -sfn $N before && systemctl --user restart fa-play && readlink now';;
+  release) "$H/tools/forge" run 'cd ~/play && T=$(readlink test) && [ -f "$T/dist/index.html" ] && { [ -e "$T/../data/done" ] || { echo "this build has no data of its own: bash tools/play-freeze.sh $(dirname $T)"; false; }; } && ln -sfn "$(readlink now)" before && ln -sfn "$T" now && systemctl --user stop fa-play-test && systemctl --user reset-failed fa-play; systemctl --user restart fa-play && sleep 2 && curl -s -o /dev/null -w "play %{http_code}\n" http://127.0.0.1:5174/ && readlink now';;
+  from) "$H/tools/forge" push tools/play-build.sh tools/play-freeze.sh; "$H/tools/forge" run "SRC='${SRC:-}' FROM='$2' ONLY='${*:3}' bash tools/play-build.sh";;
+  build) "$H/tools/forge" push tools/play-build.sh tools/play-freeze.sh; "$H/tools/forge" run 'bash tools/play-build.sh';;
+  *) sed -n 2,7p "$0"; exit 1;;
+esac

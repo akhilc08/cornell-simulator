@@ -1,0 +1,12 @@
+# Brief: light
+
+YOUR TRACK: baked light. You make shade and bounce look path-traced at every hour and season. You own bake/*, web/src/core/light-volume.ts, gen/light/*.
+
+The idea: a voxel world built directly from the lidar, so it needs nobody else's geometry to start. Solid cells for terrain and buildings (OSM footprints tell you what is a building), and partly transparent cells for tree crowns, with one density for leaf and another for bare branches. Trace it on the GPU (Dr.Jit, Mitsuba, Warp, Taichi, or your own OptiX or CUDA code; install what you need in your own environment under ~/opt) and store:
+1. Sky visibility and its mean direction in a 3D volume over CORE: fine cells near the ground (about 2 m, perhaps 1 m across the central campus), coarser higher up, two versions (leaf and bare) blended by uLeaf. Consider spherical harmonics or an ambient cube so walls, ground and leaves facing different ways all receive the right share of the sky, with no light leaking through walls.
+2. A high resolution ground visibility map (0.25 to 0.5 m) for soft contact darkening at walls, under trees, and in stairwells and courtyards.
+3. Bounced sunlight for sun positions along the day and the year: warm light thrown from a sunlit sandstone wall into its shadow side, green lifted from lawns, snow lighting everything from below. Use real colours from the aerial per season and wall colours by building. Coarser cells are fine. Interpolate smoothly by sun direction at run time.
+4. Night: soft pools from path lamps and window spill, once the props track publishes lamp positions (gen/props/placements.json). Leave the hook.
+Pack it small (target under 40 MB in total, streamed after first picture) and cheap to sample (one or two texture reads).
+web/src/core/light-volume.ts exports the loader, the uniforms and GLSL functions, for example: vec3 faAmbient(vec3 worldPos, vec3 normal) returning irradiance from visible sky plus bounce, and float faSkyVis(vec3 worldPos, vec3 normal). The engine track calls them inside ctx.shade(). Publish the interface EARLY with a neutral stub that compiles, so they can wire it in, then make it real.
+Prove it: render a reference with full path tracing of the same voxel scene, or of simple meshes, at several places and hours, put it beside the real-time result, and report the difference. Look hardest at: the shadow side of the Stone Row, under the Arts Quad trees, the Goldwin Smith portico, Klarman and the narrow gaps between buildings, the gorges, and the ground where walls meet lawn.

@@ -1,0 +1,33 @@
+#!/bin/bash
+# The app from the exact camera of a real photograph, side by side with it.   tools/samecam <id>... [-o DIR] [any tools/shot option]   |   tools/samecam --list
+# docs/quadcams.json: { "<id>": { "file": "data/refs/_quad/cams/<id>.jpg", "pos": [E,N,Z], "look": [E,N,Z], "fov": vertical degrees, "season": "winter", "hour": 14.4, "taken": "...", "shows": "..." } }
+exec python3 -I - "$(cd "$(dirname "$0")/.." && pwd)" "$@" <<'PY'
+import sys,json,os,subprocess
+from PIL import Image,ImageDraw,ImageFont
+H,a=sys.argv[1],sys.argv[2:]; F=os.environ.get('FA_CAMS') or H+'/docs/quadcams.json'
+if not os.path.exists(F): sys.exit('docs/quadcams.json is not there yet: the darkroom job is making it')
+C=json.load(open(F)); out='/private/tmp/claude-501/s/615895575180/scratchpad/samecam'; ids=[]; opt=[]
+if not a or a[0]=='--list':
+    for k,c in C.items(): print(f"{k:14s} {c.get('taken','')[:16]}  {c.get('shows','')}")
+    sys.exit()
+i=0
+while i<len(a):
+    if a[i]=='-o': out=a[i+1]; i+=2
+    elif a[i].startswith('--'):
+        opt.append(a[i]); i+=1
+        if i<len(a) and a[i] not in C and not a[i].startswith('--'): opt.append(a[i]); i+=1
+    else: ids.append(a[i]); i+=1
+os.makedirs(out,exist_ok=True); P=[]
+for k in ids:
+    if k not in C: print('no such camera:',k); continue
+    c=C[k]; w,h=Image.open(f"{H}/{c['file']}").size; W=1600 if w>=h else 1000; s=f'{W}x{round(W*h/w/2)*2}'; f=lambda v:','.join(str(round(x,3)) for x in v)
+    P.append((k,c,subprocess.Popen([H+'/tools/shot','--pos',f(c['pos']),'--look',f(c['look']),'--fov',str(c['fov']),'--name','cam-'+k,'--size',s,'--season',c.get('season','winter'),'--hour',str(c.get('hour',14)),'-o',out,*opt],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)))
+ft=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',24)
+for k,c,p in P:
+    log=p.communicate()[0]; g=sorted((f for f in os.listdir(out) if f.startswith('cam-'+k) and f.endswith('.jpg')),key=lambda f:os.path.getmtime(f'{out}/{f}'))
+    if not g: print(k,'FAILED\n',log[-700:]); continue
+    A=Image.open(f'{out}/{g[-1]}').convert('RGB'); B=Image.open(f"{H}/{c['file']}").convert('RGB').resize(A.size,Image.LANCZOS); B.save(f'{out}/photo-{k}.jpg',quality=92)
+    v=A.width>A.height; S=Image.new('RGB',(A.width,A.height*2+6) if v else (A.width*2+6,A.height)); S.paste(B,(0,0)); S.paste(A,(0,A.height+6) if v else (A.width+6,0)); d=ImageDraw.Draw(S)
+    for (x,y),t in (((0,0),'REAL PHOTO'),((0,A.height+6) if v else (A.width+6,0),'OUR MODEL')): tw=d.textlength(t,font=ft); d.rectangle((x+12,y+12,x+34+tw,y+48),fill=(20,20,20)); d.text((x+23,y+17),t,font=ft,fill=(255,255,255))
+    S.save(f'{out}/compare-{k}.jpg',quality=90); print(f'== {k}  {out}/compare-{k}.jpg'); print(subprocess.run([H+'/tools/detail',f'{out}/{g[-1]}',f'{out}/photo-{k}.jpg'],capture_output=True,text=True).stdout.rstrip())
+PY

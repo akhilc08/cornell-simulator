@@ -1,0 +1,270 @@
+--- a/web/src/core/antialias.ts	2026-12-23 01:41:15
++++ b/web/src/core/antialias.ts	2026-12-23 02:17:48
+@@ -15,7 +15,7 @@
+ const TUNE = [3.5, 0.6, 1.2, 0.85, 7, 0.35, 0.8, 2.2]
+ 
+ export type AAMode = 'temporal' | 'msaa' | 'none'
+-export interface ResolveInput { color: THREE.WebGLRenderTarget; depth: THREE.Texture; camera: THREE.PerspectiveCamera; exposure?: number }
++export interface ResolveInput { color: THREE.WebGLRenderTarget; depth: THREE.Texture; camera: THREE.PerspectiveCamera; exposure?: number; /** How bright a lit thing comes out: light times exposure. */ level?: number }
+ 
+ const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b) } return r }
+ 
+@@ -152,7 +152,7 @@
+   get gathered(): THREE.WebGLRenderTarget { return this.hist[this.side] }
+   w = 4; h = 4
+   jitter = new THREE.Vector2()
+-  private W = 4; private H = 4; private n = 0; private fresh = true; private exposure = 1
++  private W = 4; private H = 4; private n = 0; private fresh = true; private exposure = 1; private level = 1
+   private hist: THREE.WebGLRenderTarget[] = []; private out = rt(4, 4); private side = 0
+   private gather: Pass; private sharpen: Pass
+   private p = new THREE.Vector4(); private prevVP = new THREE.Matrix4(); private prevPos = new THREE.Vector3(); private rot = new THREE.Quaternion(); private prevRot = new THREE.Quaternion(); private saved = new THREE.Vector4()
+@@ -216,14 +216,18 @@
+     const w = i.color.width, h = i.color.height
+     u.uIn.value.set(w, h, 1 / w, 1 / h); u.uOut.value.set(this.W, this.H, 1 / this.W, 1 / this.H); u.uProj.value.set(e[0], e[5], e[8], e[9])
+     if (this.reversed) u.uDepthK.value.set(e[10], e[14], 1, c.far); else u.uDepthK.value.set((e[10] - 1) * 0.5, e[14] * 0.5, 0, c.far)
+-    u.uRot.value.setFromMatrix4(m); u.uShift.value.copy(pos).sub(this.prevPos); u.uPrev.value.copy(this.prevVP); u.uKeep.value = this.fresh ? 0 : this.keep; u.uGain.value = this.fresh ? 1 : ex / this.exposure
++    u.uRot.value.setFromMatrix4(m); u.uShift.value.copy(pos).sub(this.prevPos); u.uPrev.value.copy(this.prevVP); 
++    // The exposure follows the light: when it doubles, the light has halved, and the picture stays as it was. So the memory is not multiplied by the change of exposure (it turned dusk white), only by what the picture really gains.
++    // While the light is on the move old frames are worth less: a tenth of a stop a frame leaves an eighth of the memory.
++    const lv = i.level ?? 1, turn = Math.abs(Math.log2(ex / this.exposure))
++    u.uKeep.value = this.fresh ? 0 : Math.max(3, this.keep / (1 + 70 * turn)); u.uGain.value = this.fresh ? 1 : lv / this.level
+     const t = this.tune; u.uTa.value.set(t[0], t[1], t[2], t[3]); u.uTb.value.set(t[4], t[7], 0, 0)
+     this.gather.render(r, cur)
+     this.sharpen.u.tHist.value = cur.textures[0]; this.sharpen.u.tDist.value = cur.textures[1]; { const k = Math.min(1, (1 - this.scale) * 2.2); this.reach.value = Math.max(1, Math.min(2, (this.tune[8] ?? .85) / this.scale)); this.crisp.value.set(this.tune[5] + 0.4 * k, this.tune[6]) }     // the smaller the scene, the more softness there is to undo. Only at rest: while moving it made leaves sizzle
+     if (finish) this.sharpen.render(r, this.out)
+     // Last frame's view without its position: distances are taken from the eye, which keeps them exact 2 km from the origin.
+     const v = c.matrixWorldInverse.clone(); v.elements[12] = v.elements[13] = v.elements[14] = 0; this.prevVP.multiplyMatrices(c.projectionMatrix, v)
+-    this.prevPos.copy(pos); this.prevRot.copy(this.rot); this.exposure = ex; this.fresh = false
++    this.prevPos.copy(pos); this.prevRot.copy(this.rot); this.exposure = ex; this.level = i.level ?? 1; this.fresh = false
+     return this.out
+   }
+ 
+--- a/web/src/core/api-clock.ts	2026-12-23 01:41:15
++++ b/web/src/core/api-clock.ts	2026-12-23 02:17:48
+@@ -34,6 +34,8 @@
+ 
+   constructor(private g: Globals) {}
+ 
++  /** The hour it is on its way to, or stands at. */
++  get goal(): number { return this.h ? ((this.h.to[0] % 24) + 24) % 24 : this.hour }
+   /** True while something is still on its way. */
+   get busy(): boolean { return !!(this.h || this.s || this.w || this.n) }
+ 
+--- a/web/src/core/engine.ts	2026-12-23 01:41:15
++++ b/web/src/core/engine.ts	2026-12-23 02:17:48
+@@ -258,7 +258,7 @@
+     if (!dt) dt = real * 1e-4                                                              // 0 means a still of its own to the sky and the light meter
+     lookAhead(this.camera.position, dt)
+     for (const [name, m] of this.modules) if (m.state === 'ready' && m.mod?.update) { try { m.mod.update(this.ctx, dt) } catch (e: any) { m.state = 'error'; m.error = String(e?.stack ?? e); console.error(`[world/${name}] update`, e) } }
+-    this.sky.update(this.camera, this.target, this.light, dt, this.weather.mix, this.state)
++    this.sky.gliding = this.clock.busy; this.sky.toDay = this.clock.busy && this.clock.sunAt(this.clock.goal).alt > 3; this.sky.update(this.camera, this.target, this.light, dt, this.weather.mix, this.state)
+     this.light.update(this.renderer); lamps.update(this.camera, this.globals.uNight.value, this.globals.uNits.value)
+     this.scene.updateMatrixWorld(); takeShared(this.uploads); this.uploads.check()
+     if (still?.draw()) return this.drew(real)
+--- a/web/src/core/exposure.ts	2026-12-23 01:41:15
++++ b/web/src/core/exposure.ts	2026-12-23 02:17:48
+@@ -25,15 +25,15 @@
+ 
+   /** `small`: a tiny copy of the picture, exposed by sky.pre alone. `now`: wait for it (after a jump, and in stills).
+    *  `snow`: how much lies on the ground; `white`: gains of the white balance; `sky`: light of the sky on open ground. */
+-  update(small: THREE.WebGLRenderTarget, dt: number, now: boolean, snow = 0, white?: THREE.Vector3, sky?: THREE.Color): void {
++  update(small: THREE.WebGLRenderTarget, dt: number, now: boolean, snow = 0, white?: THREE.Vector3, sky?: THREE.Color, hurry = false): void {
+     this.snow = snow; if (white) this.white.copy(white); if (sky) this.shade.copy(sky).multiplyScalar(0.8 / Math.PI)
+     this.since = now ? Infinity : this.since + dt
+     if (now) { const b = this.alloc(small); this.r.setRenderTarget(null); this.r.readRenderTargetPixels(small, 0, 0, small.width, small.height, b); this.solve(b, small.width, small.height); this.value = this.want; return }
+     if (!this.busy && --this.wait < 0) {
+-      this.wait = 6; this.busy = true; const b = this.alloc(small), w = small.width, h = small.height; this.r.setRenderTarget(null)
++      this.wait = hurry ? 1 : 6; this.busy = true; const b = this.alloc(small), w = small.width, h = small.height; this.r.setRenderTarget(null)
+       this.r.readRenderTargetPixelsAsync(small, 0, 0, w, h, b).then(() => { this.busy = false; if (b.length === w * h * 4) this.solve(b, w, h) }, () => { this.busy = false })
+     }
+-    const k = Math.log2(this.want / this.value); this.value *= 2 ** (k * (1 - Math.exp(-dt / (k < 0 ? 0.7 : 1.6))))
++    const k = Math.log2(this.want / this.value); this.value *= 2 ** (k * (1 - Math.exp(-dt / (k < 0 ? 0.7 : 1.6) * (hurry ? 4 : 1))))
+   }
+   private alloc(t: THREE.WebGLRenderTarget): Uint16Array { const n = t.width * t.height * 4; if (this.buf?.length !== n) this.buf = new Uint16Array(n); return this.buf }
+ 
+--- a/web/src/core/pipeline.ts	2026-12-23 01:41:15
++++ b/web/src/core/pipeline.ts	2026-12-23 02:17:48
+@@ -8,6 +8,7 @@
+ import { FILM_GLSL } from './post/film'
+ import { MIST_GLSL, Mist } from './post/mist'
+ import { Bloom } from './post/bloom'
++import { Steady } from './post/steady'
+ import { FOG_GLOW_GLSL, FOG_GLOW_UNIFORMS, updateFogGlow } from './fog-glow'
+ import { AO_GLSL, ContactShade } from './post/ao'
+ import { LensBlur } from './post/lens'
+@@ -39,6 +40,7 @@
+   contact: ContactShade
+   private blur: LensBlur
+   meter: Meter
++  steady: Steady
+   /** Uniforms of the sun's shadow map, when there is one: light shafts in the mist. */
+   shadow: Record<string, THREE.IUniform> | null = null
+   terrain: LiteTerrain | null = null
+@@ -52,16 +54,16 @@
+   constructor(private renderer: THREE.WebGLRenderer, private globals: Globals) {
+     this.cam = new CamUniforms(renderer.capabilities.reversedDepthBuffer); this.aa = new Antialias(renderer.capabilities.reversedDepthBuffer)
+     this.target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: this.aa.samples, depthTexture: this.depthTex, depthBuffer: true })
+-    this.bloom = new Bloom(renderer); this.meter = new Meter(renderer)
++    this.bloom = new Bloom(renderer); this.meter = new Meter(renderer); this.steady = new Steady(renderer)
+     this.contact = new ContactShade(renderer, this.cam, this.depthTex)
+     this.blur = new LensBlur(renderer, this.cam, this.depthTex)
+     this.mist = new Mist(renderer, this.cam, this.depthTex)
+-    this.film = new Pass('film', `#include <common>\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tColor, tBloom; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
+-      void main(){ vec3 c = mix(texture2D(tColor, vUv).rgb, texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * localGain(vUv), vUv, uSize, uTime), 1.); }`,
+-      { tColor: { value: this.airRT.texture }, tBloom: { value: null }, tLocal: { value: null }, uLift: { value: 0.3 }, uBloom: { value: 0.035 }, uExposure: { value: 1 }, uSize: { value: new THREE.Vector2() }, uTime: globals.uTime, uWhite: { value: new THREE.Vector3(1, 1, 1) } })
++    this.film = new Pass('film', `#include <common>\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tColor, tBloom; uniform sampler2D tSteady; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
++      void main(){ vec3 c = mix(texture2D(tColor, vUv).rgb, texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv), vUv, uSize, uTime), 1.); }`,
++      { tColor: { value: this.airRT.texture }, tBloom: { value: null }, tLocal: { value: null }, tSteady: { value: null }, uLift: { value: 0.3 }, uBloom: { value: 0.035 }, uExposure: { value: 1 }, uSize: { value: new THREE.Vector2() }, uTime: globals.uTime, uWhite: { value: new THREE.Vector3(1, 1, 1) } })
+     // The same with the gathered frames sharpened right here: one full-size picture less to write and to read back.
+-    this.filmed = new Pass('film-sharp', `#include <common>\n${SHARPEN}\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tBloom; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
+-      void main(){ vec3 c = mix(sharpened(), texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * localGain(vUv), vUv, uSize, uTime), 1.); }`, { ...this.film.u, tHist: { value: null }, tDist: { value: null }, uCrisp: this.aa.crisp, uReach: this.aa.reach })
++    this.filmed = new Pass('film-sharp', `#include <common>\n${SHARPEN}\n${FILM_GLSL}\nvarying vec2 vUv; uniform sampler2D tBloom; uniform sampler2D tSteady; uniform float uExposure, uTime, uBloom; uniform vec2 uSize;
++      void main(){ vec3 c = mix(sharpened(), texture2D(tBloom, vUv).rgb, uBloom); gl_FragColor = vec4(film(c * uExposure * exp2(texelFetch(tSteady, ivec2(0), 0).g) * localGain(vUv), vUv, uSize, uTime), 1.); }`, { ...this.film.u, tHist: { value: null }, tDist: { value: null }, uCrisp: this.aa.crisp, uReach: this.aa.reach })
+   }
+ 
+   /** The scene's depth after the last frame: float, one sample. */
+@@ -98,12 +100,12 @@
+     this.air.render(r, this.airRT)
+     this.aa.end(camera); if (sky.jumped) this.aa.reset()
+     const short = this.aa.mode === 'temporal' && !this.lens && (!this.after || !this.afterOn())      // nobody needs the finished picture but the screen
+-    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre }, !short)
++    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre, level: sky.level }, !short)
+     const seen = this.lens ? this.blur.render(full, this.lens) : full, lit = short ? this.aa.gathered : this.after ? this.after(seen) : seen
+     this.bloom.render(lit, 1, short); this.film.u.tColor.value = lit.texture; this.film.u.tBloom.value = this.bloom.texture; this.film.u.tLocal.value = this.bloom.around; this.film.u.uLift.value = 0.3 - 0.2 * this.globals.uNight.value
+     // A jump is metered at once, and so is every frame of a still (dt 0).
+-    this.fresh = sky.jumped ? 3 : this.fresh - 1; this.meter.update(this.bloom.small, dt, this.fresh > 0 || dt === 0, this.globals.uSnow.value * (1 - this.globals.uNight.value), sky.white, g.uSkyE.value); this.exposure = this.meter.value
+-    this.film.u.uExposure.value = this.exposure * 2 ** this.bias; this.film.u.uBloom.value = 0.03 + 0.03 * this.globals.uNight.value; this.film.u.uWhite.value.copy(sky.white)
++    this.fresh = sky.jumped ? 3 : this.fresh - 1; this.meter.update(this.bloom.small, dt, this.fresh > 0 || dt === 0, this.globals.uSnow.value * (1 - this.globals.uNight.value), sky.white, g.uSkyE.value, sky.hurry > 0); this.exposure = this.meter.value
++    this.film.u.uExposure.value = this.exposure * 2 ** this.bias; this.steady.update(this.bloom.small.texture, this.bloom.around, this.film.u.uLift.value, sky.white, this.film.u.uExposure.value, sky.gliding, sky.hold, dt, sky.jumped || dt === 0); this.film.u.tSteady.value = this.steady.texture; this.film.u.uBloom.value = 0.03 + 0.03 * this.globals.uNight.value; this.film.u.uWhite.value.copy(sky.white)
+     if (short) { this.filmed.u.tHist.value = lit.textures[0]; this.filmed.u.tDist.value = lit.textures[1]; this.filmed.render(r, null) } else this.film.render(r, null)
+   }
+ }
+--- a/web/src/core/post/steady.ts	1969-12-31 19:00:00
++++ b/web/src/core/post/steady.ts	2026-12-23 02:17:48
+@@ -0,0 +1,25 @@
++// Keeps the picture calm while the hour glides through twilight. In three seconds from evening to night the light falls by twelve stops; on the way the sky is bright over dark ground, then all is black before the
++// light meter has caught up. So the card measures every frame and, as long as the sun is in twilight, the film keeps the brightness the picture had before. Then it eases over to what the new hour looks like.
++// One pixel holds the state: r the brightness that is kept (mean of the finished picture), g the correction in stops. No reading back, so it is never late. Outside such a glide it does nothing.
++import * as THREE from 'three'
++import { Pass, rt } from './fullscreen'
++
++export class Steady {
++  private a = rt(1, 1, { type: THREE.FloatType }); private b = rt(1, 1, { type: THREE.FloatType }); private pass: Pass; private idle = 9; private on = false; private clean = false
++  constructor(private r: THREE.WebGLRenderer) {
++    this.pass = new Pass('steady', `uniform sampler2D tSmall, tOld, tLocal; uniform float uLift; uniform vec3 uWhite; uniform float uExp, uHold, uEase;
++      // Mean of the finished picture for a correction of c stops: the film's curve on 96 places.
++      float mean(float c) { float m = 0.; for (int j = 0; j < 8; j++) for (int i = 0; i < 12; i++) { vec2 p = (vec2(i, j) + .5) / vec2(12., 8.); float x = dot(textureLod(tSmall, p, 0.).rgb * uWhite, vec3(.2126, .7152, .0722)) * uExp * exp2(clamp((-2.45 - textureLod(tLocal, p, 0.).r) * uLift, 0., .9)), t = (log2(max(x, 1e-7) / .18) + c) * .192, u = max(t, 0.), d = max(-t, 0.); m += .4587 + u / pow(1. + pow(u / .5413, 2.5), .4) - d / pow(1. + pow(d / .4587, 1.65), .60606); } return m / 96.; }
++      void main(){ vec4 o = texelFetch(tOld, ivec2(0), 0); float c = o.g * uEase; if (uHold > .5) { float lo = -7., hi = 7.; for (int k = 0; k < 11; k++) { c = (lo + hi) * .5; if (mean(c) < o.r) lo = c; else hi = c; } } gl_FragColor = vec4(uHold > .5 ? o.r : mean(c), c, 0., 1.); }`,
++      { tSmall: { value: null }, tOld: { value: null }, tLocal: { value: null }, uLift: { value: 0 }, uWhite: { value: new THREE.Vector3(1, 1, 1) }, uExp: { value: 1 }, uHold: { value: 0 }, uEase: { value: 0 } })
++  }
++  get texture(): THREE.Texture { return this.a.texture }
++  /** local, lift: the film's own help for broad shade. exposure: what the film will use. now: a jump or a still, nothing to keep. */
++  update(small: THREE.Texture, local: THREE.Texture, lift: number, white: THREE.Vector3, exposure: number, glide: boolean, hold: boolean, dt: number, now: boolean): void {
++    // Outside a glide, and three seconds after it, nothing is drawn: the state stands at 0.
++    if (!glide && this.idle > 3) { this.on = false; if (this.clean) return; this.clean = true } else this.clean = false
++    const first = glide && !this.on; if (glide) this.on = true                      // its first frame measures what is to be kept
++    const u = this.pass.u; u.tSmall.value = small; u.tLocal.value = local; u.uLift.value = lift; u.uWhite.value.copy(white); u.tOld.value = this.a.texture; u.uExp.value = exposure; u.uHold.value = hold && !now && !first ? 1 : 0; u.uEase.value = now || first || this.clean ? 0 : Math.exp(-dt / 0.42); this.idle = glide ? 0 : now ? 9 : this.idle + dt
++    this.pass.render(this.r, this.b); [this.a, this.b] = [this.b, this.a]
++  }
++}
+--- a/web/src/core/sky.ts	2026-12-23 01:41:15
++++ b/web/src/core/sky.ts	2026-12-23 02:17:48
+@@ -51,6 +51,8 @@
+   /** Stand-in shadow light until the cascades of the shadows job are in. */
+   sun = new THREE.DirectionalLight(0xffffff, 1)
+   pre = 1
++  /** How bright lit things come out: the light on the ground times pre. Nearly the same at all hours. */
++  level = 1
+   /** Scene pixels per pixel of the finished picture (antialias.ts). */
+   scale = 1
+   /** Light on open level ground, before pre-exposure, 1 = 30,000 lux. What a light meter would read. */
+@@ -64,16 +66,30 @@
+   uniforms: Record<string, THREE.IUniform>
+   private raw = { sun: new THREE.Color(), moon: new THREE.Color(), sky: new THREE.Color(), est: new THREE.Color() }
+   private rawSH = new THREE.SphericalHarmonics3()
++  private probed = new THREE.Color()
+   private sh = new THREE.SphericalHarmonics3()
+   private last = { sun: new THREE.Vector3(9, 9, 9), eye: new THREE.Vector3(), look: '' }
+-  private drawn = { sun: new THREE.Vector3(9, 9, 9), look: '', pre: 1, fresh: -1 }
++  private drawn = { sun: new THREE.Vector3(9, 9, 9), look: '', pre: 1, light: 1, fresh: -1 }
+   private haveProbe = false
+   private table = rt(256, 256)
+   private tablePass: Pass
+   private queue = 0
+   /** Multiply the probe's cube map by this: it was drawn with an earlier pre-exposure. */
+-  get probeGain(): number { return this.pre / this.drawn.pre }
++  get probeGain(): number { return this.pre / this.drawn.pre * this.fade }
++  /** Light of the sky now, by the tables, against the moment the probe counts from. The probe is a few frames old: while night falls in three seconds the light halves in that time and the exposure doubles, and an old probe would flood the picture. */
++  private get fade(): number { return this.now / this.drawn.light }
++  private now = 1
++  private turn = 0
++  /** The hour or the weather is gliding to another. Set by the engine. */
++  gliding = false
++  /** ... and ends by day: then the brightness is kept from the start, for on the way the moon may set. */
++  toDay = false
++  /** The sun is in twilight and the hour on its way through. */
++  hold = false
++  /** Seconds for which the light meter should hurry. */
++  hurry = 0
+ 
++
+   constructor(private r: THREE.WebGLRenderer, private scene: THREE.Scene, private g: Globals) {
+     const any = g as any; any.uMoonE ??= { value: new THREE.Color(0, 0, 0) }
+     this.clouds = new Clouds(r)
+@@ -138,13 +154,16 @@
+     const grey = Math.min(1, q.cover * q.stratus), all = tmp.copy(raw.sun).multiplyScalar(Math.max(s.y, 0)).add(raw.est).multiplyScalar(0.36); raw.est.lerp(all, grey)
+     raw.sun.multiplyScalar(q.sun); raw.moon.multiplyScalar(q.sun)
+     const lit = grey * g.uNight.value * (1 - THREE.MathUtils.smoothstep(s.y, -0.2, -0.05)); raw.est.add(tmp.copy(CLOUD_TOWN).multiplyScalar(Math.PI * lit))
++    this.now = Math.max(lum(raw.est), 1e-12); if (this.haveProbe) raw.sky.copy(this.probed).multiplyScalar(this.fade)
+     // Light that a meter on the ground would see, and the pre-exposure that follows from it. A town at night never gets darker than its lamps.
+     const k = Math.max(s.y, 0), km = Math.max(m.y, 0); this.incident.copy(raw.est); this.incident.r += raw.sun.r * k + raw.moon.r * km; this.incident.g += raw.sun.g * k + raw.moon.g * km; this.incident.b += raw.sun.b * k + raw.moon.b * km
+     // Exposed for a wall in the sun, as a photographer would: a grey card there comes out a little above 0.18.
+     const meter = (lum(raw.est) + lum(raw.sun) * 0.6 + lum(raw.moon) * 0.6) * 0.55
+     // Eyes and cameras do not make up for all of the dark: a stop is given away between sunset and the end of dusk.
+     const light_ = Math.max(meter, NIGHT_LIGHT), stops = -1.15 * THREE.MathUtils.smoothstep(-Math.log2(light_ / 0.35), 0, 6.5) - 0.4 * grey
+-    const pre = this.pre = Math.PI / light_ * 2 ** stops
++    const pre = this.pre = Math.PI / light_ * 2 ** stops; this.level = 2 ** stops * meter / light_
++    // Through twilight in a glide the film keeps its brightness (post/steady.ts), and the light meter hurries.
++    this.hold = this.gliding && s.y < 0.1 && (this.toDay || s.y > -0.15); this.hurry = this.gliding ? 1.5 : Math.max(0, this.hurry - dt)
+     a.uniforms.uAtmScale.value = REL_TO_SCENE * pre; a.uniforms.uAtmSun.value.copy(s); a.uniforms.uAtmMoon.value.copy(m); a.uniforms.uAtmE.value.set(dusk, night)
+     g.uNits.value = pre / 30000
+     g.uSunE.value.copy(raw.sun).multiplyScalar(pre); (g as any).uMoonE.value.copy(raw.moon).multiplyScalar(pre)
+@@ -179,7 +198,7 @@
+ 
+     this.updateProbe(jump, look); let town = 0
+     if (this.haveProbe) {
+-      for (let i = 0; i < 9; i++) this.sh.coefficients[i].copy(this.rawSH.coefficients[i]).multiplyScalar(pre)
++      for (let i = 0; i < 9; i++) this.sh.coefficients[i].copy(this.rawSH.coefficients[i]).multiplyScalar(pre * this.fade)
+       const air = (1 - grey) * g.uNight.value * (1 - THREE.MathUtils.smoothstep(s.y, -0.2, -0.05)) * pre, c = this.sh.coefficients[0]; c.x += CLEAR_TOWN.r * air * 3.545; c.y += CLEAR_TOWN.g * air * 3.545; c.z += CLEAR_TOWN.b * air * 3.545; town = air
+       light?.setSky(this.sh); this.scene.environmentIntensity = this.probeGain
+     }
+@@ -208,15 +227,16 @@
+   /** The sky as light. At once after a jump, otherwise in small steps whenever the sun, the weather or the clouds have moved on. */
+   private updateProbe(jump: boolean, look: string): void {
+     if (!this.atm.ready) return
+-    const D = this.drawn, old = this.r.getRenderTarget(), P = this.probe, gain = D.pre / this.pre
++    const D = this.drawn, old = this.r.getRenderTarget(), P = this.probe, gain = D.pre / this.pre / this.fade
+     const stale = D.sun.distanceTo(this.g.uSunDir.value) > 0.004 || D.look !== look || this.clouds.fresh > D.fresh + 3
+-    const take = (sh: THREE.SphericalHarmonics3, pre: number) => {
++    const take = (sh: THREE.SphericalHarmonics3, pre: number, turn = this.turn) => {
++      if (turn !== this.turn) return                                             // asked before the probe was drawn anew: it counts from another light
+       for (let i = 0; i < 9; i++) this.rawSH.coefficients[i].copy(sh.coefficients[i]).multiplyScalar(1 / pre)
+-      const e = this.rawSH.getIrradianceAt(UP, new THREE.Vector3()); this.raw.sky.setRGB(Math.max(e.x, 0), Math.max(e.y, 0), Math.max(e.z, 0))
++      const e = this.rawSH.getIrradianceAt(UP, new THREE.Vector3()); this.probed.setRGB(Math.max(e.x, 0), Math.max(e.y, 0), Math.max(e.z, 0)); this.raw.sky.copy(this.probed).multiplyScalar(this.fade)
+     }
+     const stamp = () => { D.sun.copy(this.g.uSunDir.value); D.look = look; D.fresh = this.clouds.fresh }
+     if (jump || !this.haveProbe || gain > 2.5 || gain < 0.4) {
+-      stamp(); D.pre = this.pre; for (let i = 0; i < 6; i++) P.face(i)
++      stamp(); this.turn++; D.pre = this.pre; D.light = this.now; for (let i = 0; i < 6; i++) P.face(i)
+       P.project(true, sh => take(sh, D.pre)); this.scene.environment = P.reflections(); this.haveProbe = true; this.queue = 0
+     } else if (this.queue === 0) { if (stale) { stamp(); this.queue = 1 } }
+     else {
+@@ -224,7 +244,7 @@
+       const q = this.queue++, U = this.uniforms, list = [U.uSkyGain, U.uHazeSun, U.uHazeAmb, U.uGround, U.uCloudSun, U.uCloudSky, U.uCloudTown, U.uCirrusSun]
+       const mul = (f: number) => { for (const x of list) if (typeof x.value === 'number') x.value *= f; else x.value.multiplyScalar(f) }
+       if (q <= 6) { mul(gain); P.face(q - 1); mul(1 / gain) }
+-      else if (q === 7) { const p = D.pre; P.project(false, sh => take(sh, p)) }
++      else if (q === 7) { const p = D.pre, n = this.turn; P.project(false, sh => take(sh, p, n)) }
+       else { P.refine(q - 8); if (q === 13) this.queue = 0 }
+     }
+     this.r.setRenderTarget(old)

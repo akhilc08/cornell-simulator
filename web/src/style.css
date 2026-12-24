@@ -1,0 +1,154 @@
+/* FAR ABOVE: the interface. Type set straight on the picture; paper only for things one reads: the map, a label, a list. */
+@font-face { font-family: 'Sorts Mill Goudy'; src: url(/fonts/SortsMillGoudy-Regular.woff2) format('woff2'); font-display: block }
+@font-face { font-family: 'Sorts Mill Goudy'; font-style: italic; src: url(/fonts/SortsMillGoudy-Italic.woff2) format('woff2'); font-display: block }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; src: url(/fonts/AlegreyaSans-Regular.woff2) format('woff2'); font-display: block }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; src: url(/fonts/AlegreyaSans-Medium.woff2) format('woff2'); font-display: block }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; src: url(/fonts/AlegreyaSans-Bold.woff2) format('woff2'); font-display: block }
+@font-face { font-family: 'Alegreya Sans'; font-style: italic; font-weight: 400; src: url(/fonts/AlegreyaSans-Italic.woff2) format('woff2'); font-display: block }
+
+#ui {
+  --serif: 'Sorts Mill Goudy', 'Goudy Old Style', Georgia, serif; --sans: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
+  --m: clamp(18px, 2.4vw, 38px); --out: cubic-bezier(.2, 0, 0, 1);
+  --paper: #f3efe5; --ink: #1d1b17; --soft: #686256; --rule: rgba(29, 27, 23, .2); --mark: #b1281c;
+  --light: #fcf8ee; --dark: #14130f;
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; color: var(--light);
+  font: 500 15.5px/1.35 var(--sans); font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+#ui[data-paper=night] { --paper: #1a1d22; --ink: #e9e2d2; --soft: #a39c8c; --rule: rgba(233, 226, 210, .2); --mark: #ee7a62 }
+#ui *, #ui *::before, #ui *::after { box-sizing: border-box }
+#ui h1, #ui h2, #ui p, #ui ul, #ui dl, #ui dt, #ui dd { margin: 0; padding: 0; font-weight: inherit; list-style: none }
+#ui button, #ui input, #ui a { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; padding: 0; text-decoration: none; text-shadow: inherit; letter-spacing: inherit; font-variant: inherit; pointer-events: auto; text-align: inherit }
+#ui button, #ui a { cursor: pointer }
+#ui [hidden] { display: none !important }
+#ui i { font-style: normal }
+#ui b { font-weight: inherit }
+#ui :focus { outline: none }
+#ui :focus-visible { outline: 1.5px solid currentColor; outline-offset: 5px }
+/* Going away: fade, then leave the page. Coming back: there at once, so that it can take the focus, then fade in. */
+#ui .off { opacity: 0 !important; visibility: hidden !important }
+#ui .off:not(.ghost):not(.loading) { transition: opacity var(--t, .45s) ease, visibility 0s linear var(--t, .45s) !important }
+#ui .off, #ui .off * { pointer-events: none !important }
+#ui .fade { transition: opacity var(--t, .45s) ease }
+
+/* ---- type on the picture: light over night and trees, dark over snow and haze. */
+#ui .ink, #ui .ink [data-tone=light] { --line: rgba(252, 248, 238, .86); --faint: rgba(252, 248, 238, .46); --glow: 8, 9, 13; color: var(--light); text-shadow: 0 0 1.5px rgba(var(--glow), .55), 0 0 9px rgba(var(--glow), .42), 0 0 26px rgba(var(--glow), .4) }
+#ui .ink[data-tone=dark], #ui .ink [data-tone=dark] { --line: rgba(20, 19, 15, .84); --faint: rgba(20, 19, 15, .44); --glow: 255, 253, 247; color: var(--dark); text-shadow: 0 0 1.5px rgba(var(--glow), .7), 0 0 9px rgba(var(--glow), .6), 0 0 26px rgba(var(--glow), .5) }
+#ui .ink { transition: color .5s, opacity .45s }
+#ui .ink [data-part] { transition: color .5s }
+#ui .word { position: relative; display: inline-block; padding: 6px 0; line-height: 1.2; white-space: nowrap }
+#ui .word::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--out) }
+#ui .word:hover::after, #ui .word[aria-expanded=true]::after, #ui .word[aria-checked=true]::after { transform: scaleX(1) }
+
+/* ---- the corner: two toggles, readable over snow and over night without a look at the picture behind */
+#ui .corner { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 8px }
+#ui .toggle { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; width: 142px; padding: 7px 10px 8px 14px; border-radius: 9px; background: rgba(18, 19, 21, .66); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .17); color: #fff; font-variant-numeric: lining-nums; transition: background-color .15s }
+#ui .toggle:hover { background: rgba(18, 19, 21, .84) }
+#ui .toggle:active { background: rgba(18, 19, 21, .95) }
+#ui .toggle span { grid-column: 1; font-size: 12.5px; line-height: 1.15; color: rgba(255, 255, 255, .74) }
+#ui .toggle b { grid-column: 1; font-size: 18px; line-height: 1.15; font-weight: 500 }
+#ui .toggle kbd { grid-column: 2; grid-row: 1 / 3; min-width: 22px; margin: 0; border: 1px solid rgba(255, 255, 255, .34); border-radius: 4px; color: rgba(255, 255, 255, .8); font-weight: 500 }
+#ui .mute { width: 46px; display: grid; place-items: center; border-radius: 9px; background: rgba(18, 19, 21, .66); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .17); transition: background-color .15s }
+#ui .mute:hover { background: rgba(18, 19, 21, .84) }
+#ui .mute svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+#ui .mute .horn { fill: #fff }
+#ui .mute .cross, #ui .mute.off-air .waves { display: none }
+#ui .mute.off-air .cross { display: inline }
+
+#ui .credits { align-self: end; margin-right: 4px; font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .8); text-shadow: 0 0 5px rgba(0, 0, 0, .8), 0 0 1px rgba(0, 0, 0, .8) }
+#ui .credits:hover { color: #fff }
+#ui .here { align-self: end; margin-right: 8px; font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .8); text-shadow: 0 0 5px rgba(0, 0, 0, .8), 0 0 1px rgba(0, 0, 0, .8); font-variant-numeric: lining-nums; white-space: nowrap; pointer-events: none; transition: opacity .5s }
+#ui .acts { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 10px; justify-items: end }
+#ui .acts button { min-width: 72px; height: 54px; padding: 0 14px; border-radius: 9px; background: rgba(18, 19, 21, .5); color: #fff; text-align: center; font-size: 16px; touch-action: none }
+#ui .acts button:active { background: rgba(18, 19, 21, .85) }
+
+/* ---- paper */
+#ui .paper { position: absolute; background: var(--paper); color: var(--ink); text-shadow: none; box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 12px 40px rgba(0, 0, 0, .18); pointer-events: auto; --t: .3s; transition: opacity .3s ease, background-color .8s, color .8s }
+#ui .x { position: absolute !important; right: 4px; top: 4px; width: 38px; height: 38px; display: grid !important; place-items: center; z-index: 2 }
+#ui .card .x { background: var(--paper); right: 0; top: 0 }
+#ui .x svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round }
+#ui .choices { padding: 13px 22px 14px; min-width: 176px }
+#ui .choices button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 26px; font: 400 20px/1.68 var(--serif); white-space: nowrap }
+#ui .choices button i { font: 500 14px/1 var(--sans); color: var(--soft) }
+#ui .choices button span { background: linear-gradient(currentColor, currentColor) 0 88% / 0 1px no-repeat; transition: background-size .3s var(--out) }
+#ui .choices button:hover span, #ui .choices button:focus-visible span { background-size: 100% 1px }
+#ui .choices button:focus-visible { outline: none }
+#ui .choices button[aria-checked=true] { color: var(--mark) }
+
+#ui .card { width: 348px; right: var(--m); top: 92px }
+#ui .card .roll { padding: 0 26px 20px; max-height: calc(100vh - 128px) }
+#ui .roll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent }
+#ui .card .plan { display: block; width: calc(100% + 52px); height: 150px; margin: 0 -26px 19px; border-bottom: 1px solid var(--rule) }
+#ui .card h2 { font: 400 30px/1.08 var(--serif); letter-spacing: -.006em; padding-right: 8px; text-wrap: balance }
+#ui .card .facts { margin-top: 7px; color: var(--soft); font-size: 16px }
+#ui .card .text { margin-top: 13px; font: 400 18px/1.45 var(--serif); text-wrap: pretty; user-select: text; -webkit-user-select: text }
+#ui .card .acts { display: flex; gap: 22px; margin-top: 12px }
+#ui .tie { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--light); stroke-width: 1.1; filter: drop-shadow(0 0 2px rgba(8, 9, 13, .7)) }
+#ui .tie circle { fill: var(--light); stroke: none }
+
+#ui .slip { right: var(--m); top: 78px; width: 392px }
+#ui .slip .roll { max-height: calc(100vh - 118px); padding: 22px 26px 24px }
+#ui .slip .note { color: var(--soft); font-size: 15px }
+#ui .slip.search .roll { padding: 20px 0 14px }
+#ui .field { padding: 0 26px }
+#ui .field input { width: 100%; font: 400 27px/1.3 var(--serif); border-bottom: 1px solid var(--ink); padding: 0 0 7px; caret-color: var(--mark); user-select: text; -webkit-user-select: text }
+#ui .field input:focus-visible { outline: none }
+#ui .field input::placeholder { color: var(--soft); opacity: .75; font-style: italic }
+#ui .slip.search .note { padding: 13px 26px 0 }
+#ui .slip.search ul { margin-top: 8px }
+#ui .slip.search li { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; padding: 6px 26px 6px 24px; cursor: pointer; border-left: 2px solid transparent }
+#ui .slip.search li[aria-selected=true] { border-color: var(--mark); background: color-mix(in srgb, var(--ink) 5%, transparent) }
+#ui .slip.search li b { font: 400 20px/1.2 var(--serif) }
+#ui .slip.search li i { color: var(--soft); white-space: nowrap }
+#ui .glyph { width: 28px; height: 28px; display: block }
+#ui .glyph .plan { fill: var(--ink) }
+#ui .glyph .pen { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round }
+#ui .glyph .gone { stroke-dasharray: 2 2.4 }
+#ui .slip .film { margin-top: 4px }
+#ui kbd { display: inline-block; min-width: 23px; padding: 1px 6px 2px; margin-right: 4px; border: 1px solid var(--rule); border-bottom-width: 2px; font: 700 13px/1.35 var(--sans); text-align: center; font-variant-numeric: lining-nums }
+#ui .slip.about h2 { font: 400 34px/1.1 var(--serif) }
+#ui .slip.about .text { font: 400 18px/1.45 var(--serif); margin-top: 11px; text-wrap: pretty }
+#ui .slip.about .note { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.42 }
+#ui .slip.menu { width: 246px; top: 54px; right: 14px }
+#ui .slip.menu .roll { padding: 10px 0 }
+#ui .slip.menu li button { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 6px 18px 7px 20px; font-size: 17px }
+#ui .slip.menu li button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent) }
+
+#ui .sheet { inset: 28px; z-index: 4; overflow: hidden }
+#ui .sheet.pocket { inset: auto var(--m) 92px auto; width: 372px; height: 284px }
+#ui .tab { position: absolute; right: 0; top: 0; display: flex; align-items: center; padding-left: 14px; background: var(--paper); border: solid var(--rule); border-width: 0 0 1px 1px; transition: background-color .8s } #ui .tab .x { position: static !important }
+#ui .legend { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 22px; padding: 13px 22px 14px 18px; background: var(--paper); border: solid var(--rule); border-width: 1px 1px 0 0; pointer-events: none; max-width: 640px; color: var(--soft); font-size: 14.5px; line-height: 1.3; transition: background-color .8s }
+#ui .legend svg { width: 150px; height: 25px; flex: none; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.2 } #ui .legend text { fill: var(--ink); stroke: none; font: 500 14px var(--sans) }
+#ui .pocket .legend p { display: none } #ui .pocket .legend { padding: 7px 14px 9px 11px } #ui .pocket .legend svg { width: 118px }
+#ui .sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
+
+/* ---- stills: a frame, three rings, a shutter */
+#ui .stills { position: absolute; inset: 0; color: #f4eee0; --mark: #f0806a }
+#ui .frame { position: absolute; box-shadow: 0 0 0 200vmax rgba(9, 10, 12, .66); outline: 1px solid rgba(244, 238, 224, .5) }
+#ui .frame i { position: absolute; width: 18px; height: 18px; border: 0 solid #f4eee0 }
+#ui .frame i:nth-child(1) { left: -1px; top: -1px; border-width: 2px 0 0 2px } #ui .frame i:nth-child(2) { right: -1px; top: -1px; border-width: 2px 2px 0 0 } #ui .frame i:nth-child(3) { left: -1px; bottom: -1px; border-width: 0 0 2px 2px } #ui .frame i:nth-child(4) { right: -1px; bottom: -1px; border-width: 0 2px 2px 0 }
+#ui .stills.shut .frame { background: #090a0c }
+#ui .spot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; opacity: 0; background: linear-gradient(#f4eee0, #f4eee0) 0 0 / 12px 1.5px, linear-gradient(#f4eee0, #f4eee0) 0 0 / 1.5px 12px, linear-gradient(#f4eee0, #f4eee0) 100% 0 / 12px 1.5px, linear-gradient(#f4eee0, #f4eee0) 100% 0 / 1.5px 12px, linear-gradient(#f4eee0, #f4eee0) 0 100% / 12px 1.5px, linear-gradient(#f4eee0, #f4eee0) 0 100% / 1.5px 12px, linear-gradient(#f4eee0, #f4eee0) 100% 100% / 12px 1.5px, linear-gradient(#f4eee0, #f4eee0) 100% 100% / 1.5px 12px; background-repeat: no-repeat }
+#ui .spot.on { animation: spot 1.5s linear both } @keyframes spot { 0% { opacity: 0 } 8% { opacity: 1 } 20% { opacity: .35 } 30% { opacity: 1 } 80% { opacity: 1 } 100% { opacity: 0 } }
+#ui .edge { position: absolute; font-size: 14.5px; color: rgba(244, 238, 224, .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#ui .stills .bar { position: absolute; left: var(--m); right: var(--m); bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 34px }
+#ui .rings { display: flex; gap: 26px; flex: 1; max-width: 960px }
+#ui .rings label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0 } #ui .rings label > span { color: rgba(244, 238, 224, .62); font-size: 15px; padding-top: 15px }
+#ui .ring { position: relative; flex: 1; height: 44px; overflow: hidden; cursor: ew-resize; touch-action: none; pointer-events: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent) }
+#ui .ring svg { width: 100%; height: 100%; overflow: visible; stroke: rgba(244, 238, 224, .7); stroke-width: 1 } #ui .ring text { fill: #f4eee0; stroke: none; font: 500 16.5px var(--sans); font-variant-numeric: lining-nums }
+#ui .ring .index { position: absolute; left: 50%; top: 0; width: 1.5px; margin-left: -.75px; height: 13px; background: var(--mark) }
+#ui .stills .right { display: grid; justify-items: end; gap: 0 } #ui .shapes, #ui .go { display: flex; gap: 18px } #ui .shapes { font-variant-numeric: lining-nums; font-size: 14.5px } #ui .go { gap: 24px } #ui .save { font: 400 22px/1.2 var(--serif) }
+
+/* ---- words that come and go */
+#ui .hint { position: absolute; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); padding: 7px 14px 8px; border-radius: 9px; background: rgba(18, 19, 21, .5); color: #fff; font-size: 16px; white-space: nowrap; pointer-events: none; transition: opacity .5s }
+#ui .stick { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(252, 248, 238, .8); stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(8, 9, 13, .5)); transition: opacity .2s }
+#ui .stick .thumb { fill: rgba(252, 248, 238, .5) }
+#ui .ghost { position: absolute; inset: 0; width: 100%; height: 100% }
+
+@media (max-width: 1080px) { #ui .hint { bottom: calc(82px + env(safe-area-inset-bottom)) } }
+@media (max-width: 719px) {
+  #ui .card, #ui .slip { left: 0; right: 0; top: auto; bottom: 0; width: auto } #ui .card .roll, #ui .slip .roll { max-height: 64vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)) } #ui .card .plan { height: 96px }
+  #ui .slip.search { top: 0; bottom: auto } #ui .slip.search .roll { padding-top: calc(16px + env(safe-area-inset-top)) }
+  #ui .stills .bar { flex-direction: column; gap: 2px; align-items: stretch } #ui .rings { flex-direction: column; gap: 0 } #ui .rings label > span { width: 22px } #ui .stills .right { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 4px } #ui .shapes { gap: 18px; font-size: 15.5px; justify-self: start } #ui .go { display: contents } #ui .go .save { grid-column: 1 / -1; grid-row: 2; justify-self: center; font-size: 27px; padding: 6px 0 4px } #ui .go .word:not(.save) { justify-self: end }
+  #ui .sheet, #ui .sheet.pocket { inset: 0; width: auto; height: auto } #ui .fold { display: none !important } #ui .tab { padding: 0 } #ui .legend p { display: none } #ui .corner { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)) } #ui .corner { gap: 6px } #ui .credits { position: absolute; left: 0; bottom: calc(100% + 6px) } #ui .toggle { flex: 1 1 0; min-width: 0; width: auto; padding: 7px 6px 8px 10px; column-gap: 4px } #ui .toggle b { font-size: 16.5px } #ui .toggle kbd { display: none } #ui .mute { flex: 0 0 42px; width: 42px } #ui .hint { bottom: calc(154px + env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: reduce) { #ui *, #ui *::after { transition-duration: .01s !important; animation-duration: .01s !important } #ui .fade, #ui .ghost { transition-duration: .4s !important } }

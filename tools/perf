@@ -1,0 +1,110 @@
+#!/bin/bash
+# Where the time, the triangles and the megabytes go, measured in the real app. About a minute for three views.
+#   tools/perf [view...] [options]              default views: arts-quad-south goldwin-smith today-west   (add tools/on2 in front for the second machine)
+#   tools/perf --compare before.json after.json two earlier runs side by side
+# Options
+#   --stroll          also walks round the quad in real time and lists every hitch          --visit   also goes to eight more places: bytes and memory of a visit
+#   --size 1512x982 --dpr 1.5 --quality high  (the client's screen)    --only a,b --skip a,b --season S --hour H --weather W --flags 'a=1&b=2' --eval 'js'
+#   --n 24            frames per measurement   --no-modules  --no-move  faster   --app URL  another copy of the app on that machine   --tag NAME  -o DIR   --full  every pass
+# GPU times are those of the machine's own card with everybody else's work taken out (see tools/perf-page.js); 'noise' says how well that went. M5 figures: docs/notes/speed.md.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; exec python3 -I - "$HERE" "$@" <<'PY'
+import sys, json, os, subprocess, shlex, time, random
+here, args = sys.argv[1], sys.argv[2:]; O = '/private/tmp/claude-501/s/615895575180/scratchpad/speed'
+QUAD = [[8, 92], [48, 120], [60, 205], [52, 300], [80, 340], [92, 250], [70, 170], [40, 110]]
+VISIT = ['signature', 'stone-row', 'tower-ho-plaza', 'libe-slope-up', 'to-the-lake', 'beebe-lake', 'suspension-bridge', 'drone-high']
+def fam(k):
+    p = k.split('|')[0]
+    for f, t in (('main', 'main view'), ('resolve', 'msaa resolve'), ('shadow-b', 'shadow blockers'), ('shadow ', p), ('shadow', 'shadow other'), ('cloud', 'sky and clouds'), ('sky', 'sky and clouds'), ('light', 'baked light mix'), ('ao', 'contact shading'), ('mist', 'mist'), ('air', 'air'), ('aa', 'antialiasing'), ('bloom', 'bloom'), ('around', 'bloom'), ('film', 'film'), ('lens', 'lens'), ('ground', 'ground photo'), ('still', 'still')):
+        if p.startswith(f): return t
+    return p
+big = lambda n: f'{n/1e6:.2f}M' if n >= 1e6 else f'{n/1e3:.0f}k' if n >= 1e3 else f'{n:.0f}'
+def group(P):
+    g = {}
+    for k, v in P.items(): g[fam(k)] = g.get(fam(k), 0) + v['ms'] * v['per']
+    return g
+def counts(C, pre):
+    n = t = 0
+    for k, v in C.items():
+        if k.split('|')[0].startswith(pre): n += v[0]; t += v[1]
+    return n, t
+def show(o, full=False):
+    print(f"{o.get('machine','')}  {o.get('renderer','')[:60]}  {o['app']}  {o['when'][:16]}  took {o['tookMs']/1000:.0f} s")
+    if o.get('error'): print('FAILED:', o['error'])
+    if o.get('notes'): print('console:', *o['notes'][:4], sep='\n  ')
+    bad = [f'{k} {v[:90]}' for k, v in o.get('modules', {}).items() if v.startswith('ERROR')]
+    if bad: print('modules in error:', *bad, sep='\n  ')
+    if 'load' in o:
+        L = o['load']; f, s = L['first'], L['settled']; print(f"\nLOAD   first picture {f['total']/1e6:.0f} MB in {L['firstMs']/1000:.1f} s   view complete {s['total']/1e6:.0f} MB in {L['settledMs']/1000:.1f} s   {s['files']} files   shaders {L['shaders']['programs']} programs, page blocked {L['shaders']['ms']/1000:.1f} s")
+        ks = sorted(s['by'], key=lambda k: -s['by'][k]); print('       ' + '  '.join(f"{k} {f['by'].get(k,0)/1e6:.1f}/{s['by'][k]/1e6:.1f}" for k in ks if s['by'][k] > 2e5))
+        print('       biggest: ' + ', '.join(f'{n} {b/1e6:.1f}' for b, n in s['big'][:12]))
+    if 'visit' in o: s = o['visit']; print(f"VISIT  {s['total']/1e6:.0f} MB in {s['files']} files  " + '  '.join(f"{k} {v/1e6:.1f}" for k, v in sorted(s['by'].items(), key=lambda q: -q[1]) if v > 5e5) + f"\n       memory after it: {json.dumps(o['visitMem']['mb'])}")
+    for v, r in o['views'].items():
+        a = r['rest']; G = a['gpu']; C = a['counts']; g = group(G['passes']); m = r.get('move'); gm = group(m['gpu']['passes']) if m else {}
+        n, t = counts(C, ''); mn, mt = counts(C, 'main'); sn, st = counts(C, 'shadow')
+        print(f"\n== {v}   GPU {G['sum']:.1f} ms standing" + (f", {m['gpu']['sum']:.1f} walking" if m else '') + f"   whole frame {G['whole']['low']:.1f} (best {G['whole']['min']:.1f}, usual {G['whole']['mid']:.1f}: card shared {G['load']:.1f}x)   CPU {a['cpu']['all']['low']:.1f} ms" + (f", {m['cpu']['all']['low']:.1f} walking, worst {m['cpu']['all']['max']:.0f}" if m else ''))
+        print(f"   {big(t)} triangles in {n:.0f} calls: main view {big(mt)} in {mn:.0f}, shadows {big(st)} in {sn:.0f}   {r['stats']['textures']} textures  {r['stats']['programs']} programs   upload {a['upload']['mid']:.2f} MB a frame   memory {json.dumps(r['mem']['mb'])}")
+        for k in sorted(g, key=lambda k: -g[k]):
+            if g[k] < .03 and not full: continue
+            pre = k if k.startswith('shadow ') and k[-1].isdigit() else None; extra = ''
+            if pre:
+                c = counts(C, pre); per = [x['per'] for q, x in G['passes'].items() if q.startswith(pre + '|')]; extra = f"drawn {per[0] if per else 0:.2f} times a frame   {big(c[1])} in {c[0]:.0f}   " + ', '.join(f"{q.split('|')[1]} {big(w[1])}" for q, w in sorted(C.items(), key=lambda q: -q[1][1]) if q.startswith(pre + '|') and w[1] > 2e4)
+            print(f"   {k:18s}{g[k]:7.2f} ms" + (f"{gm.get(k,0):7.2f} walking" if m else '') + f"   {extra}")
+        M = {k.split('|')[1]: w for k, w in G['modules'].items() if k.startswith('main|')}
+        if M:
+            tot = sum(w['ms'] * w['per'] for w in M.values()); print(f'   main view by module, {tot:.1f} ms when timed one by one:')
+            for k, w in sorted(M.items(), key=lambda q: -q[1]['ms'] * q[1]['per']):
+                c = C.get('main|' + k, [0, 0]); 
+                if w['ms'] * w['per'] > .02: print(f"      {k or '(clear)':16s}{w['ms']*w['per']:7.2f} ms   {big(c[1]):>6s} in {c[0]:.0f}")
+            S = {}
+            for k, w in G['modules'].items():
+                if k.startswith('shadow ') and '|' in k: S[k.split('|')[1]] = S.get(k.split('|')[1], 0) + w['ms'] * w['per']
+            print('   shadows by module: ' + ', '.join(f'{k or "(clear)"} {w:.2f}' for k, w in sorted(S.items(), key=lambda q: -q[1]) if w > .02))
+        print('   CPU parts (ms): ' + ', '.join(f"{k} {w['low']:.1f}" for k, w in sorted(a['cpu']['parts'].items(), key=lambda q: -q[1]['low']) if w['low'] > .08) + ('   walking: ' + ', '.join(f"{k} {w['mid']:.1f}/{w['max']:.0f}" for k, w in sorted(m['cpu']['parts'].items(), key=lambda q: -q[1]['mid']) if w['mid'] > .2) if m else ''))
+        if full: print('   memory:', *r['mem']['top'], sep='\n      ')
+        ov = [s for s in r['stats'].get('samplers') or [] if s['n'] > 16]
+        if ov: print('   MORE THAN 16 TEXTURES, will not draw on a Mac:', ov)
+    if 'stroll' in o:
+        s = o['stroll']; print(f"\nSTROLL {s['frames']} frames   frame work {s['frame']['mid']:.1f} usual, {s['frame']['p95']:.1f} p95, {s['frame']['max']:.0f} worst   between frames {s['between']['mid']:.1f}, {s['between']['p95']:.1f}, {s['between']['max']:.0f}   over 16 ms: {s['over16']}, over 33: {s['over33']}   uploaded {s['up']:.0f} MB\n       worst: " + ' | '.join(f"#{w['i']} {w['ms']:.0f}+{w['gap']:.0f} ({w['top']}{', up %.1f MB' % w['up'] if w['up'] > .5 else ''})" for w in s['worst'][:6]))
+def compare(a, b):
+    print(f"{a['when'][:16]} {a['app']}  ->  {b['when'][:16]} {b['app']}")
+    if 'load' in a and 'load' in b:
+        for k, t in (('first', 'before the first picture'), ('settled', 'view complete')): print(f"MB {t}: {a['load'][k]['total']/1e6:.0f} -> {b['load'][k]['total']/1e6:.0f}")
+        print(f"seconds: {a['load']['firstMs']/1000:.1f} -> {b['load']['firstMs']/1000:.1f}, complete {a['load']['settledMs']/1000:.1f} -> {b['load']['settledMs']/1000:.1f}")
+    for v in a['views']:
+        if v not in b['views']: continue
+        x, y = a['views'][v], b['views'][v]; p, q = x['rest'], y['rest']; f = lambda r: (r['gpu']['sum'], *counts(r['counts'], ''), r['cpu']['all']['low'])
+        P, Q = f(p), f(q); print(f"\n== {v}  GPU {P[0]:.1f} -> {Q[0]:.1f} ms" + (f"  walking {x['move']['gpu']['sum']:.1f} -> {y['move']['gpu']['sum']:.1f}" if 'move' in x and 'move' in y else '') + f"   calls {P[1]:.0f} -> {Q[1]:.0f}   triangles {big(P[2])} -> {big(Q[2])}   CPU {P[3]:.1f} -> {Q[3]:.1f} ms   memory {x['mem']['total']:.0f} -> {y['mem']['total']:.0f} MB")
+        g, h = group(p['gpu']['passes']), group(q['gpu']['passes'])
+        for k in sorted(set(g) | set(h), key=lambda k: -abs(g.get(k, 0) - h.get(k, 0))):
+            if max(g.get(k, 0), h.get(k, 0)) > .05: print(f"   {k:18s}{g.get(k,0):7.2f} -> {h.get(k,0):7.2f}")
+        for pre in ('main|',):
+            g = {k: w['ms'] * w['per'] for k, w in p['gpu']['modules'].items() if k.startswith(pre)}; h = {k: w['ms'] * w['per'] for k, w in q['gpu']['modules'].items() if k.startswith(pre)}
+            print('   main by module: ' + ', '.join(f"{k[len(pre):] or '(clear)'} {g.get(k,0):.2f}->{h.get(k,0):.2f}" for k in sorted(set(g) | set(h), key=lambda k: -max(g.get(k, 0), h.get(k, 0)))[:12]))
+if args[:1] == ['--compare']: compare(*[json.load(open(f)) for f in args[1:3]]); sys.exit()
+if args[:1] == ['--show']: show(json.load(open(args[1])), '--full' in args); sys.exit()
+job = dict(views=[], size=[1512, 982], dpr=1.5, n=24); full = False; tag = ''; it = iter(args)
+for a in it:
+    if a in ('--only', '--skip', '--season', '--weather', '--quality', '--flags', '--eval', '--app'): job[a[2:]] = next(it)
+    elif a == '--hour': job['hour'] = float(next(it))
+    elif a == '--size': job['size'] = [int(v) for v in next(it).split('x')]
+    elif a == '--dpr': job['dpr'] = float(next(it))
+    elif a == '--n': job['n'] = int(next(it))
+    elif a == '--stroll': job['stroll'] = QUAD
+    elif a == '--visit': job['visit'] = VISIT
+    elif a == '--seconds': job['seconds'] = float(next(it))
+    elif a == '--no-modules': job['modules'] = False
+    elif a == '--no-move': job['move'] = False
+    elif a == '--full': full = True
+    elif a == '--tag': tag = next(it)
+    elif a == '-o': O = next(it)
+    elif a in ('-h', '--help'): print('see the top of tools/perf'); sys.exit()
+    elif a.startswith('-'): sys.exit('unknown option ' + a)
+    else: job['views'].append(a)
+job['views'] = job['views'] or ['arts-quad-south', 'goldwin-smith', 'today-west']
+rid = '%s%s-%04x' % (tag + '-' if tag else '', time.strftime('%H%M%S'), random.randrange(65536)); job['out'] = f'/home/ubuntu/scratch/speed/out/{rid}.json'; F = here + '/tools/forge'; os.makedirs(O, exist_ok=True)
+subprocess.run([F, 'push', 'tools/perf.mjs', 'tools/perf-page.js'], check=True)
+r = subprocess.run([F, 'run', 'node tools/perf.mjs ' + shlex.quote(json.dumps(job)) + '; r=$?; find ~/scratch/speed/out -mmin +600 -delete 2>/dev/null; exit $r'])
+if subprocess.run([F, 'pull', f'scratch/speed/out/{rid}.json', O + '/']).returncode: sys.exit(1)
+show(json.load(open(f'{O}/{rid}.json')), full); print(f'\n-> {O}/{rid}.json')
+PY

@@ -1,0 +1,4 @@
+{
+  "_": "What the simulation cannot know, per building. age 0 (new) .. 1 (never cleaned) replaces the guess from the year; size: million texels of the finest map.",
+  "bailey-hall": { "age": 0.45, "why": "restored 2006: brick and columns clean, cornice black where the water runs over it" }
+}

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Measure buildings from OSM, lidar and the aerials.   tools/dossier <slug>... | --group <name> | --all
+# Work happens on the forge (geo/refs/dossier.py); results come back to data/refs/<slug>/.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; cd "$HERE"; [ $# -gt 0 ] || { sed -n 2,3p "$0"; exit 1; }
+if [ "$(uname)" = Linux ]; then exec "${GEO:-python3}" geo/refs/dossier.py "$@"; fi
+tools/forge push geo/refs geo/frame.py
+tools/forge run "\$GEO geo/refs/dossier.py $*"
+SL=$(python3 -c "
+import sys; sys.path.insert(0,'geo/refs')
+from buildings import BUILDINGS as B
+a=sys.argv[1:]; print(' '.join(b['slug'] for b in B if '--all' in a or b['slug'] in a or ('--group' in a and b['group'] in a)))" "$@")
+mkdir -p data/refs
+if [ "$1" = --all ]; then tools/forge pull far-above/data/refs/ data/refs/; else for s in $SL; do tools/forge pull "far-above/data/refs/$s/" "data/refs/$s/"; done; fi

@@ -1,0 +1,99 @@
+--- a/web/src/core/uploads.ts
++++ b/web/src/core/uploads.ts
+@@ -56,7 +56,8 @@
+ /** Bytes handed over since the last breath: small arrays share a frame. */
+ let sent = 0
+ /** Puts the arrays of a big mesh on the card one a frame, before it is shown. three.js would send all of them in the frame that draws it first: 100 to 170 ms for a landmark close by. */
+-export async function sendGeometry(r: THREE.WebGLRenderer, g: THREE.BufferGeometry): Promise<void> {
++/** shown: it stands in the scene already and may be drawn in between, so every array goes in one piece. Otherwise big ones are cut: 8 MB in one go took 20 to 60 ms. */
++export async function sendGeometry(r: THREE.WebGLRenderer, g: THREE.BufferGeometry, shown = false): Promise<void> {
+   feed ??= { scene: new THREE.Scene(), cam: new THREE.Camera(), to: new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false }), dot: new THREE.BufferAttribute(new Float32Array(9), 3), mat: new THREE.MeshBasicMaterial({ colorWrite: false, depthTest: false, depthWrite: false }) }
+   const F = feed, send = (key: string | null, a: THREE.BufferAttribute) => {
+     // A stand-in with this one array and nothing to draw. Freed at once, but without its arrays: with them it would take them off the card again, and left alone it would hold them there after the thing itself is gone.
+@@ -64,9 +65,37 @@
+     const old = r.getRenderTarget(), auto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.setRenderTarget(F.to); try { r.render(F.scene, F.cam) } finally { r.setRenderTarget(old); r.shadowMap.autoUpdate = auto; F.scene.remove(m); for (const n of Object.keys(q.attributes)) q.deleteAttribute(n); q.setIndex(null); q.dispose() }
+   }
+   const list: [string | null, THREE.BufferAttribute][] = [...Object.entries(g.attributes) as [string, THREE.BufferAttribute][], ...(g.index ? [[null, g.index] as [null, THREE.BufferAttribute]] : [])]
+-  for (const [k, a] of list) { if ((a as any).isInterleavedBufferAttribute || !a.array?.length) continue; if (pace.walking && (sent += a.array.byteLength) > 6e5) { sent = a.array.byteLength; await new Promise(z => requestAnimationFrame(z)) } send(k, a) }
++  for (const [k, a] of list) { if ((a as any).isInterleavedBufferAttribute || !a.array?.length) continue; if (pace.walking && (sent += a.array.byteLength) > 6e5) { sent = a.array.byteLength; await new Promise(z => requestAnimationFrame(z)) }
++    if (shown || !pace.walking || a.array.byteLength < 2e6) { send(k, a); continue }
++    // three.js makes the buffer and would fill it at once: it gets the room only, and the bytes follow a portion a frame.
++    const gl = r.getContext() as WebGL2RenderingContext, data = a.array as Uint8Array, own = Object.getOwnPropertyDescriptor(gl, 'bufferData'), fill = gl.bufferData; let b: WebGLBuffer | null = null
++    gl.bufferData = function (this: WebGL2RenderingContext, to: number, what: any, use: number) { if (what !== data) return (fill as any).call(gl, to, what, use); (fill as any).call(gl, to, data.byteLength, use); b = gl.getParameter(to === gl.ELEMENT_ARRAY_BUFFER ? gl.ELEMENT_ARRAY_BUFFER_BINDING : gl.ARRAY_BUFFER_BINDING) } as any
++    try { send(k, a) } finally { if (own) Object.defineProperty(gl, 'bufferData', own); else delete (gl as any).bufferData }
++    if (!b) continue; const e = data.BYTES_PER_ELEMENT, step = Math.floor(1.5e6 / e)
++    for (let o = 0; o < data.length; o += step) { if (o) await new Promise(z => requestAnimationFrame(z)); const n = Math.min(step, data.length - o); gl.bindBuffer(gl.COPY_WRITE_BUFFER, b); gl.bufferSubData(gl.COPY_WRITE_BUFFER, o * e, data, o, n); gl.bindBuffer(gl.COPY_WRITE_BUFFER, null); sent = n * e } }
+ }
+ 
++/** Sends ahead what stands in the scene but has never been in view. three.js hands a shape to the card in the frame that first draws it: past Lincoln Hall the town came into view with 23 MB at once, 80 to 100 ms on every fast ride. */
++export class Scout {
++  private seen = new WeakSet<THREE.BufferGeometry>(); private line: THREE.Mesh[] = []; private busy = false; private beat = 0; private at = new THREE.Vector3()
++  /** hidden: roots whose hidden parts count too, because they are shown as soon as they are wanted. */
++  constructor(private r: THREE.WebGLRenderer, private scene: THREE.Scene, private hidden: string[]) {}
++  tick(camera: THREE.Camera): void {
++    if (!pace.walking || this.busy) return
++    if (!this.line.length) { if (this.beat++ % 30) return; this.look(camera) }
++    const m = this.line.pop(); if (!m) return
++    let o: THREE.Object3D | null = m; while (o && o !== this.scene) o = o.parent; if (!o || this.there(m.geometry)) return      // gone, or drawn in the meantime
++    this.seen.add(m.geometry); this.busy = true; void sendGeometry(this.r, m.geometry, true).catch(e => console.warn('[uploads] ahead', e)).finally(() => { this.busy = false })
++  }
++  /** three.js listens for the end of every shape it has on the card. */
++  private there(g: THREE.BufferGeometry): boolean { return this.seen.has(g) || !!(g as any)._listeners?.dispose?.length }
++  private look(camera: THREE.Camera): void {
++    const L: [number, THREE.Mesh][] = [], c = camera.position, take = (o: THREE.Object3D) => { const m = o as THREE.Mesh, g = m.geometry; if (!m.isMesh || !g?.attributes?.position || this.there(g)) return; if (!g.boundingSphere) { this.seen.add(g); return } this.at.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld); L.push([this.at.distanceTo(c) - g.boundingSphere.radius, m]) }
++    this.scene.traverseVisible(take); for (const n of this.hidden) this.scene.children.find(o => o.name === n)?.traverse(take)
++    L.sort((a, b) => b[0] - a[0]); this.line = L.map(l => l[1])
++  }
++}
++
+ /** The name WebGL has for the format of a compressed texture. */
+ export function glFormat(gl: WebGL2RenderingContext, t: THREE.Texture): number {
+   const srgb = t.colorSpace === THREE.SRGBColorSpace, x = (n: string) => gl.getExtension(n) as any
+--- a/web/src/core/engine.ts
++++ b/web/src/core/engine.ts
+@@ -12,7 +12,7 @@
+ import { Sky } from './sky'
+ import { Pipeline } from './pipeline'
+ import { QualityControl } from './quality'
+-import { Uploads, sendGeometry, takeShared, pace } from './uploads'
++import { Uploads, Scout, sendGeometry, takeShared, pace } from './uploads'
+ import { Hidden } from './hidden'
+ import { hero } from './controls/hero'
+ import { VIEWS, resolvePoint, type View } from './views'
+@@ -231,6 +231,7 @@
+ 
+   // ---- movement and picking, in scene units. core/api.ts turns this into campus terms for the interface.
+   setMode(m: 'walk' | 'fly', seconds?: number): void { this.controls.setMode(m, seconds) }
++  private scout: Scout | null = null
+   /** When somebody last wanted to know. Only then, and for the lens, the picture is read back all the time: a walk needs none of it. */
+   private asked = -1e9
+   /** Surface under a point of the picture (CSS pixels in the canvas), null for sky. Uses the sample that came with the last frames if the pointer is there. */
+@@ -289,7 +290,7 @@
+     if (still?.draw()) return this.drew(real)
+     this.shadows.update(this.scene, this.camera, this.camera.position.y - this.ground.sample(this.camera.position.x, this.camera.position.z).y, dt)
+     { const g = QualityControl.LADDER[this.quality.rung]; if (this.quality.apply2) for (const f of Object.values((this.modules.get('grass')?.mod as any)?.fields ?? {}) as { reach: number; share: number }[]) { f.reach = g.grass; f.share = g.blades } }
+-    this.adapt.shift()?.(); pace.walking = this.worldDone && this.controls.input.enabled; this.uploads.check(); this.hidden.update(); this.globals.uMe.value.set(hero.x, hero.z, hero.on ? 1 : 0);
++    this.adapt.shift()?.(); pace.walking = this.worldDone && this.controls.input.enabled; this.uploads.check(); this.hidden.update(); (this.scout ??= new Scout(this.renderer, this.scene, ['buildings', 'town'])).tick(this.camera); this.globals.uMe.value.set(hero.x, hero.z, hero.on ? 1 : 0);
+     this.pipeline.terrain = this.ground.lite; this.pipeline.shadow = this.shadows.uniforms; this.pipeline.render(this.scene, this.camera, this.sky, dt)
+     if (this.lens) { const d = this.lens.focus ?? this.probe.centre?.distance ?? 50; this.focus = this.focus && dt ? this.focus * (d / this.focus) ** (1 - Math.exp(-dt / 0.18)) : this.focus || d; this.pipeline.lens = { focalLength: this.lens.focalLength, aperture: this.lens.aperture, focus: this.focus } }
+     this.drew(real)
+--- a/web/src/world/monuments/bronze.ts
++++ b/web/src/world/monuments/bronze.ts
+@@ -1,5 +1,6 @@
+ // Outdoor bronze: patina, streaks and recesses are baked from the shape itself (rain exposure, run-off, shelter), see art/monuments/bronze.py.
+ import * as THREE from 'three'
++import { sendPicture } from '../../core/uploads'
+ import type { Ctx } from '../../core/types'
+ 
+ export interface BronzeSpec { on: string; pos: [number, number, number]; lods: string[]; color: string; normal: string; orm: string; v: number; small?: Record<'color' | 'normal' | 'orm', string[]> }
+@@ -9,8 +10,8 @@
+ export function bronzeMaterial(ctx: Ctx, s: BronzeSpec, level = 0): { material: THREE.Material; fetch: () => Promise<unknown>; free: () => void } {
+   const files = (['color', 'normal', 'orm'] as const).map(k => `${(level && s.small?.[k][level - 1]) || s[k]}?${s.v}`)
+   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 1, envMapIntensity: 1 }); m.name = `bronze-${s.on}-${level}`; let got: THREE.Texture[] = [], asked: Promise<unknown> | null = null
+-  const fetch = () => asked ??= Promise.all(files.map(f => ctx.assets.ktx2(f))).then(([c, n, o]) => {
+-    got = [c, n, o]; c.colorSpace = THREE.SRGBColorSpace; for (const t of got) { t.anisotropy = 8; t.needsUpdate = true }
++  const fetch = () => asked ??= Promise.all(files.map(f => ctx.assets.ktx2(f))).then(async ([c, n, o]) => {
++    got = [c, n, o]; c.colorSpace = THREE.SRGBColorSpace; for (const t of got) { t.anisotropy = 8; t.needsUpdate = true; await sendPicture(ctx.renderer, t) }      // in strips: 16 MB in the frame that first shows the statue were felt
+     m.map = c; m.normalMap = n; m.aoMap = m.roughnessMap = m.metalnessMap = o; m.needsUpdate = true
+   })
+   /** Off the card again; fetch() brings them back. Only while nothing shows this level. */

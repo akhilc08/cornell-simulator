@@ -1,0 +1,34 @@
+#!/bin/bash
+# Without a word after it (or: full [address] [parts] [-o DIR]): plays the whole visit in the TEST build (tools/play-build, port 5179) with real keys and mouse, at the client's settings, and FAILS if anything is wrong.
+#   Nobody hears of a play build before this has passed and somebody has looked at every picture at full size. Parts: start,moves,doors,people,views
+# With a word: moves through the real world without drawing it, thousands of times faster than playing, and reports what goes wrong.
+#   tools/playtest walk [--steps] [--area E0,N0,E1,N1] [--only-ways id,id]   walks along every mapped footpath and stair (OpenStreetMap) and lists where a visitor gets stuck, falls or jolts
+#   tools/playtest roam [--n 300] [--secs 60]                                people who wander at random, run into walls, turn, slide along
+#   tools/playtest fly  [--n 60]                                             random drags, scrolls, turns and keys in the air: never under ground, never in a building, no jolts
+#   tools/playtest stairs                                                    every measured staircase (gen/ground/built.json), up and down, walking and running
+#   tools/playtest route --to 'e:n;e:n;...' [--run 1]                        along points you give
+#   tools/playtest gestures                                                  every gesture alone and what it does to the camera
+#   tools/playtest flights [--n 200]                                         "take me there", landing and lift-off, some interrupted: clear of roofs, no jerk at the handover
+# Options: --skip a,b --only a,b (world modules)  --season S  -o DIR  --tag NAME
+# Gives a map (png) and a json with every trouble spot: [east, north, kind, note].
+set -euo pipefail
+H="$(cd "$(dirname "$0")/.." && pwd)"
+if [ $# -eq 0 ] || [ "$1" = full ] || [ "$1" = -o ]; then
+  [ "${1:-}" = full ] && shift; O=/private/tmp/claude-501/s/615895575180/scratchpad/playtest-full; A=(); while [ $# -gt 0 ]; do case "$1" in -o) O=$2; shift 2;; *) A+=("$1"); shift;; esac; done; R=full-$$; mkdir -p "$O"; c=0
+  "$H/tools/forge" push tools/playtest-full.mjs tools/walkmap-walk.js tools/walls-layer.mjs; "$H/tools/forge" run "mkdir -p ~/scratch/$R; echo build \$(basename \$(dirname \$(readlink -f ~/play/test)))/\$(basename \$(readlink -f ~/play/test)) > ~/scratch/$R/build.txt; cat ~/scratch/$R/build.txt; FA_LIVE='${FA_LIVE:-}' FA_STEP=${FA_STEP:-4} nohup node tools/playtest-full.mjs ~/scratch/$R ${A[*]:-} > ~/scratch/$R/log.txt 2>&1; echo \$? > ~/scratch/$R/code" || true
+  "$H/tools/forge" run "cd ~/scratch/$R; while [ ! -f code ]; do sleep 2; done; cat log.txt; montage -define jpeg:size=920x920 -label '%t' \$(printf '%s[460x] ' [0-9]*[!k].jpg) -tile 8x -geometry +4+4 -quality 86 sheet.jpg || echo 'no sheet: see the line above'; true"; "$H/tools/forge" pull "scratch/$R/" "$O/"; echo "-> $O (sheet.jpg, strip-*.jpg)"; exit "$(cat "$O/code")"
+fi
+[ $# -gt 0 ] || { sed -n 2,12p "$0"; exit 1; }
+O=/private/tmp/claude-501/s/615895575180/scratchpad/playtest; J=$(python3 -I - "$@" <<'PY'
+import sys,json
+a=sys.argv[1:]; j=dict(what=a[0],tag=''); i=1
+while i<len(a):
+    k=a[i].lstrip('-')
+    if k in ('steps',): j[k]=1; i+=1; continue
+    v=a[i+1]; i+=2; j[k]=[float(x) for x in v.split(',')] if k=='area' else int(v) if k in('n','secs','seed') else v
+print(json.dumps(j))
+PY
+); O=$(python3 -I -c "import json,sys; print(json.loads(sys.argv[1]).get('o',sys.argv[2]))" "$J" "$O"); mkdir -p "$O"; R=pt-$$-$RANDOM
+"$H/tools/forge" push tools/playtest-gestures.mjs tools/playtest.mjs tools/playtest.py tools/play.js
+"$H/tools/forge" run "d=~/scratch/playtest/$R; mkdir -p \$d && node tools/playtest.mjs $(printf %q "$J") \$d && \$GEO tools/playtest.py \$d $(printf %q "$J")" || true
+"$H/tools/forge" pull "scratch/playtest/$R/" "$O/"; echo "-> $O"

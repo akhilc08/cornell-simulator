@@ -1,0 +1,599 @@
+{
+  "_": "Camera viewpoints. pos and look are [east, north, elevation] in campus metres. If elevation is a string like '+1.7' it is height above ground. hour is local clock time.",
+  "signature": {
+    "pos": [
+      -330,
+      -60,
+      262
+    ],
+    "look": [
+      20,
+      30,
+      262
+    ],
+    "fov": 38,
+    "hour": 16.9,
+    "season": "autumn",
+    "note": "Tower and stone row over Libe Slope from the west, low sun"
+  },
+  "to-the-lake": {
+    "pos": [
+      330,
+      -120,
+      330
+    ],
+    "look": [
+      -700,
+      420,
+      215
+    ],
+    "fov": 50,
+    "hour": 17.4,
+    "season": "autumn",
+    "note": "Over the tower to Cayuga Lake at sunset"
+  },
+  "arts-quad-south": {
+    "pos": [
+      38,
+      72,
+      "+1.7"
+    ],
+    "look": [
+      70,
+      330,
+      252
+    ],
+    "fov": 62,
+    "hour": 10.5,
+    "season": "autumn",
+    "note": "Eye level from Olin's corner, looking north to Sibley"
+  },
+  "stone-row": {
+    "pos": [
+      70,
+      200,
+      "+1.7"
+    ],
+    "look": [
+      -30,
+      205,
+      254
+    ],
+    "fov": 65,
+    "hour": 10.0,
+    "season": "autumn",
+    "note": "McGraw Hall with Morrill and White, from the quad"
+  },
+  "goldwin-smith": {
+    "pos": [
+      40,
+      172,
+      "+1.7"
+    ],
+    "look": [
+      130,
+      170,
+      252
+    ],
+    "fov": 62,
+    "hour": 15.5,
+    "season": "autumn",
+    "note": "West front and A. D. White statue"
+  },
+  "tower-ho-plaza": {
+    "pos": [
+      8,
+      -80,
+      "+1.7"
+    ],
+    "look": [
+      0,
+      0,
+      272
+    ],
+    "fov": 60,
+    "hour": 14.0,
+    "season": "autumn",
+    "note": "The clock tower from Ho Plaza"
+  },
+  "uris-terrace": {
+    "pos": [
+      -55,
+      -35,
+      "+1.7"
+    ],
+    "look": [
+      -600,
+      150,
+      190
+    ],
+    "fov": 65,
+    "hour": 17.5,
+    "season": "autumn",
+    "note": "Down the slope and over the valley"
+  },
+  "libe-slope-up": {
+    "pos": [
+      -205,
+      10,
+      "+1.7"
+    ],
+    "look": [
+      -10,
+      10,
+      262
+    ],
+    "fov": 60,
+    "hour": 16.8,
+    "season": "autumn",
+    "note": "From West Campus up the slope"
+  },
+  "sage-chapel": {
+    "pos": [
+      92,
+      -78,
+      "+1.7"
+    ],
+    "look": [
+      48,
+      -42,
+      252
+    ],
+    "fov": 62,
+    "hour": 15.0,
+    "season": "autumn",
+    "note": "Chapel from the south-east"
+  },
+  "ho-plaza": {
+    "pos": [
+      6,
+      -150,
+      "+1.7"
+    ],
+    "look": [
+      2,
+      0,
+      256
+    ],
+    "fov": 66,
+    "hour": 12.5,
+    "season": "autumn",
+    "note": "North along Ho Plaza, Straight on the left"
+  },
+  "eng-quad": {
+    "pos": [
+      120,
+      -330,
+      "+1.7"
+    ],
+    "look": [
+      260,
+      -400,
+      256
+    ],
+    "fov": 66,
+    "hour": 15.0,
+    "season": "summer",
+    "note": "Engineering Quad towards Duffield and Upson"
+  },
+  "bailey": {
+    "pos": [
+      405,
+      118,
+      "+1.7"
+    ],
+    "look": [
+      407,
+      185,
+      256
+    ],
+    "fov": 62,
+    "hour": 13.0,
+    "season": "spring",
+    "note": "Bailey Hall and plaza from the south"
+  },
+  "ag-quad": {
+    "pos": [
+      520,
+      130,
+      "+1.7"
+    ],
+    "look": [
+      725,
+      128,
+      262
+    ],
+    "fov": 62,
+    "hour": 14.0,
+    "season": "summer",
+    "note": "Ag Quad east to Mann Library"
+  },
+  "west-campus": {
+    "pos": [
+      -190,
+      60,
+      "+1.7"
+    ],
+    "look": [
+      -260,
+      95,
+      220
+    ],
+    "fov": 66,
+    "hour": 9.5,
+    "season": "autumn",
+    "note": "Gothic halls and the War Memorial"
+  },
+  "beebe-lake": {
+    "pos": [
+      470,
+      560,
+      262
+    ],
+    "look": [
+      820,
+      560,
+      244
+    ],
+    "fov": 55,
+    "hour": 17.0,
+    "season": "autumn",
+    "note": "Beebe Lake eastwards"
+  },
+  "triphammer-falls": {
+    "pos": [
+      330,
+      545,
+      252
+    ],
+    "look": [
+      430,
+      505,
+      236
+    ],
+    "fov": 60,
+    "hour": 13.0,
+    "season": "summer",
+    "note": "Falls below Beebe dam"
+  },
+  "suspension-bridge": {
+    "pos": [
+      -36,
+      470,
+      233
+    ],
+    "look": [
+      -84,
+      500,
+      224
+    ],
+    "fov": 62,
+    "hour": 15.0,
+    "season": "autumn",
+    "note": "Bridge over Fall Creek gorge"
+  },
+  "north-campus": {
+    "pos": [
+      250,
+      720,
+      290
+    ],
+    "look": [
+      520,
+      960,
+      262
+    ],
+    "fov": 55,
+    "hour": 16.0,
+    "season": "autumn",
+    "note": "Risley, Balch and the residence halls"
+  },
+  "schoellkopf": {
+    "pos": [
+      380,
+      -560,
+      330
+    ],
+    "look": [
+      560,
+      -380,
+      258
+    ],
+    "fov": 55,
+    "hour": 14.0,
+    "season": "autumn",
+    "note": "Stadium and crescent"
+  },
+  "johnson-museum": {
+    "pos": [
+      -190,
+      330,
+      "+1.7"
+    ],
+    "look": [
+      -96,
+      371,
+      262
+    ],
+    "fov": 62,
+    "hour": 17.0,
+    "season": "autumn",
+    "note": "Museum from the slope"
+  },
+  "collegetown": {
+    "pos": [
+      0,
+      -640,
+      "+1.7"
+    ],
+    "look": [
+      -30,
+      -540,
+      250
+    ],
+    "fov": 66,
+    "hour": 18.6,
+    "season": "autumn",
+    "note": "College Avenue at dusk towards the gorge"
+  },
+  "drone-high": {
+    "pos": [
+      -900,
+      -700,
+      620
+    ],
+    "look": [
+      200,
+      100,
+      240
+    ],
+    "fov": 45,
+    "hour": 16.5,
+    "season": "autumn",
+    "note": "Whole campus from the south-west"
+  },
+  "straight-down": {
+    "pos": [
+      60,
+      160,
+      900
+    ],
+    "look": [
+      60,
+      161,
+      240
+    ],
+    "fov": 45,
+    "hour": 12.0,
+    "season": "summer",
+    "note": "Plan view, compare with the aerial"
+  },
+  "winter-quad": {
+    "pos": [
+      30,
+      90,
+      "+1.7"
+    ],
+    "look": [
+      -20,
+      230,
+      256
+    ],
+    "fov": 62,
+    "hour": 15.8,
+    "season": "winter",
+    "note": "Snow on the quad"
+  },
+  "night-tower": {
+    "pos": [
+      8,
+      -80,
+      "+1.7"
+    ],
+    "look": [
+      0,
+      0,
+      270
+    ],
+    "fov": 60,
+    "hour": 20.5,
+    "season": "winter",
+    "note": "Lit clock face and windows"
+  },
+  "dawn-mist": {
+    "pos": [
+      -420,
+      180,
+      285
+    ],
+    "look": [
+      100,
+      60,
+      248
+    ],
+    "fov": 42,
+    "hour": 7.9,
+    "season": "autumn",
+    "note": "First light, mist in the valley"
+  },
+  "close-tower-base": {
+    "pos": [
+      1.5,
+      -12,
+      "+1.7"
+    ],
+    "look": [
+      0.2,
+      -3.8,
+      247.5
+    ],
+    "fov": 55,
+    "hour": 13,
+    "season": "autumn",
+    "note": "8 m from the south foot of McGraw Tower"
+  },
+  "close-mcgraw-hall-door": {
+    "pos": [
+      -4,
+      205,
+      "+1.7"
+    ],
+    "look": [
+      -14,
+      208,
+      246.5
+    ],
+    "fov": 58,
+    "hour": 10,
+    "season": "autumn",
+    "note": "9 m from the east entrance of McGraw Hall"
+  },
+  "close-goldwin-portico": {
+    "pos": [
+      97,
+      163,
+      "+1.7"
+    ],
+    "look": [
+      110,
+      170,
+      251.5
+    ],
+    "fov": 62,
+    "hour": 15.5,
+    "season": "autumn",
+    "note": "13 m from the portico of Goldwin Smith"
+  },
+  "close-bailey": {
+    "pos": [
+      402,
+      146,
+      "+1.7"
+    ],
+    "look": [
+      405.5,
+      158,
+      270
+    ],
+    "fov": 62,
+    "hour": 14,
+    "season": "autumn",
+    "note": "12 m from the front of Bailey Hall"
+  },
+  "close-lawn": {
+    "pos": [
+      60,
+      180,
+      "+1.6"
+    ],
+    "look": [
+      60.8,
+      181.6,
+      245
+    ],
+    "fov": 60,
+    "hour": 15,
+    "season": "autumn",
+    "note": "Looking down at the lawn of the Arts Quad"
+  },
+  "close-tree": {
+    "pos": [
+      11,
+      131.3,
+      "+1.6"
+    ],
+    "look": [
+      6.5,
+      133.5,
+      244.4
+    ],
+    "fov": 58,
+    "hour": 15,
+    "season": "autumn",
+    "note": "5 m from the 119 cm red oak on the Arts Quad"
+  },
+  "today-west": {
+    "pos": [
+      52.75,
+      204.75,
+      "+1.7"
+    ],
+    "look": [
+      2.78,
+      203.0,
+      247.61
+    ],
+    "fov": 80,
+    "hour": 16.4,
+    "season": "winter",
+    "snow": 0,
+    "note": "The client's reference, March 2019: Stone Row. Bare trees, no snow, brown grass, low western sun"
+  },
+  "today-north": {
+    "pos": [
+      52.75,
+      204.75,
+      "+1.7"
+    ],
+    "look": [
+      51.0,
+      254.72,
+      247.61
+    ],
+    "fov": 80,
+    "hour": 16.4,
+    "season": "winter",
+    "snow": 0,
+    "note": "The client's reference, March 2019: Sibley and Lincoln. Bare trees, no snow, brown grass, low western sun"
+  },
+  "today-east": {
+    "pos": [
+      52.75,
+      204.75,
+      "+1.7"
+    ],
+    "look": [
+      102.72,
+      206.5,
+      247.61
+    ],
+    "fov": 80,
+    "hour": 16.4,
+    "season": "winter",
+    "snow": 0,
+    "note": "The client's reference, March 2019: Goldwin Smith and Lincoln. Bare trees, no snow, brown grass, low western sun"
+  },
+  "today-south": {
+    "pos": [
+      52.75,
+      204.75,
+      "+1.7"
+    ],
+    "look": [
+      54.5,
+      154.78,
+      247.61
+    ],
+    "fov": 80,
+    "hour": 16.4,
+    "season": "winter",
+    "snow": 0,
+    "note": "The client's reference, March 2019: Olin, tower, Uris, Morrill. Bare trees, no snow, brown grass, low western sun"
+  },
+  "today-from-south": {
+    "pos": [
+      28.0,
+      78.1,
+      "+1.7"
+    ],
+    "look": [
+      32.36,
+      127.91,
+      247.05
+    ],
+    "fov": 80,
+    "hour": 13.5,
+    "season": "summer",
+    "note": "The client's reference, August 2021: from beside Morrill to Goldwin Smith"
+  }
+}

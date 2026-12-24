@@ -1,0 +1,1109 @@
+{
+ "morrill-hall": {
+  "quad": "morrill",
+  "crops": [
+   [
+    "q013",
+    [
+     0.62,
+     0.42,
+     1,
+     0.9
+    ],
+    "east side, triple windows: four over four panes, maroon sash in a cream frame, one long sill on small blocks"
+   ],
+   [
+    "q049",
+    [
+     0,
+     0.3,
+     0.62,
+     1
+    ],
+    "east centre door: lantern on an iron bracket, stone name plate over the door, red standpipe left of the stair"
+   ],
+   [
+    "q021",
+    [
+     0.42,
+     0.1,
+     0.72,
+     0.72
+    ],
+    "east, south door: flat lamp over the door, notice on the leaf, rusty metal box on the wall above, grey steps with square posts"
+   ],
+   [
+    "q050",
+    [
+     0.55,
+     0.3,
+     1,
+     1
+    ],
+    "east side by the north door: side stair wall, pipe rail round the basement steps, ring bicycle rack, air conditioner on brackets"
+   ],
+   [
+    "q045",
+    [
+     0.5,
+     0.35,
+     1,
+     1
+    ],
+    "west foot: dark opening under the stair landing, cable and junction box up the quoins, water table with worn face"
+   ],
+   [
+    "q020",
+    [
+     0.2,
+     0.45,
+     0.72,
+     1
+    ],
+    "south-west pavilion: paler darker-jointed newer stone, flat-headed window, dark red louvres in the basement"
+   ],
+   [
+    "q011",
+    [
+     0.0,
+     0,
+     0.62,
+     0.45
+    ],
+    "cornice brackets, dormer hoods, floodlight in a dormer, air conditioners"
+   ],
+   [
+    "q039",
+    [
+     0.45,
+     0.45,
+     1,
+     1
+    ],
+    "east foot: crab-apple tree, red standpipe, teak bench, rail"
+   ]
+  ]
+ },
+ "white-hall": {
+  "quad": "white",
+  "crops": [
+   [
+    "q032",
+    [
+     0.0,
+     0,
+     1,
+     0.85
+    ],
+    "west centre door: each leaf one tall panel over one short, fanlight with three bars, keystone with the date, light tooled-stone cheeks, dark treads with pale nosings"
+   ],
+   [
+    "q006",
+    [
+     0.55,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "north end: two windows below, wide wooden studio window with four sashes on the top floor, two downpipes"
+   ],
+   [
+    "q020",
+    [
+     0,
+     0.35,
+     0.36,
+     0.85
+    ],
+    "east side, triple windows; basement windows with maroon frames"
+   ],
+   [
+    "q000",
+    [
+     0.35,
+     0.3,
+     1,
+     1
+    ],
+    "east: name in white letters, bracket lantern under a stone plate, stair rails"
+   ],
+   [
+    "q008",
+    [
+     0.0,
+     0.35,
+     0.55,
+     1
+    ],
+    "west side stairs, parking signs on posts, stone colour olive"
+   ],
+   [
+    "q021",
+    [
+     0,
+     0,
+     0.4,
+     0.9
+    ],
+    "south end: downpipe with a sideways kink, low pipe rail at the area"
+   ],
+   [
+    "01",
+    [
+     0.2,
+     0,
+     0.9,
+     0.55
+    ],
+    "cornice, small arched dormers with ears, big arched dormers"
+   ],
+   [
+    "04",
+    [
+     0.1,
+     0.1,
+     0.95,
+     0.95
+    ],
+    "west door, 2025"
+   ]
+  ]
+ },
+ "mcgraw-hall": {
+  "quad": "mcgraw-hall",
+  "crops": [
+   [
+    "q020",
+    [
+     0.35,
+     0,
+     0.85,
+     0.75
+    ],
+    "south-east corner: smooth limestone quoins standing 5 cm proud, limestone bracket cornice, cream timber gutter above, arched dormer hood"
+   ],
+   [
+    "q011",
+    [
+     0.1,
+     0.2,
+     0.7,
+     0.8
+    ],
+    "south wing, east side: tall pairs with two by four panes, name in white letters, long sills on blocks"
+   ],
+   [
+    "q011",
+    [
+     0.55,
+     0.45,
+     1,
+     1
+    ],
+    "south wing door, stair with pipe rails, ramp rail, water table"
+   ],
+   [
+    "q006",
+    [
+     0.55,
+     0.35,
+     1,
+     1
+    ],
+    "tower foot, west: wide arched double door with glass panes, granite steps, limestone belt"
+   ],
+   [
+    "q018",
+    [
+     0.05,
+     0,
+     0.55,
+     0.95
+    ],
+    "tower, west: round window in a ring of light and dark stones, arched single, arched pair"
+   ],
+   [
+    "q004",
+    [
+     0.45,
+     0.3,
+     1,
+     1
+    ],
+    "east pavilion: main door with sign, side stairs, creeper traces, window air conditioners"
+   ],
+   [
+    "q025",
+    [
+     0.0,
+     0.35,
+     0.45,
+     1
+    ],
+    "tower door and entrance lamp, west"
+   ],
+   [
+    "05",
+    [
+     0.1,
+     0,
+     0.9,
+     0.6
+    ],
+    "slate bands, dormers, iron cresting"
+   ]
+  ]
+ },
+ "sibley-hall": {
+  "quad": "sibley",
+  "crops": [
+   [
+    "q021",
+    [
+     0.42,
+     0.25,
+     1,
+     1
+    ],
+    "west end: smooth quoins, belt course level with the arch heads, sash four over four in white frames, arched basement window, meter box"
+   ],
+   [
+    "q031",
+    [
+     0.5,
+     0,
+     1,
+     1
+    ],
+    "south-west corner: window sizes, air conditioners upstairs and at the basement"
+   ],
+   [
+    "05",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "west wing door, 2025: black glazed door, five granite steps round three sides, quoins, dark stone"
+   ],
+   [
+    "q034",
+    [
+     0.0,
+     0.2,
+     1,
+     1
+    ],
+    "east wing east door: white panelled double door with fanlight, temporary stair and ramp"
+   ],
+   [
+    "q020",
+    [
+     0,
+     0.0,
+     1,
+     1
+    ],
+    "dome block: round attic windows, arched and flat windows, banded pavilion with double columns, deep porch"
+   ],
+   [
+    "q018",
+    [
+     0.4,
+     0.1,
+     1,
+     0.9
+    ],
+    "east wing: pediment dormer with two lights, round dormer beside it, glazed door"
+   ],
+   [
+    "q005",
+    [
+     0.45,
+     0.05,
+     1,
+     0.85
+    ],
+    "west wing: seven-step stair, white double door, big dormers"
+   ],
+   [
+    "03",
+    [
+     0.45,
+     0.0,
+     1,
+     0.8
+    ],
+    "east wing stone and brick end, downpipes, cornice"
+   ]
+  ]
+ },
+ "tjaden-hall": {
+  "quad": "tjaden",
+  "crops": [
+   [
+    "q001",
+    [
+     0.18,
+     0.3,
+     0.5,
+     1
+    ],
+    "main door: stepped brown arch, gilt medallion in the half round, lamp, maroon double doors"
+   ],
+   [
+    "01",
+    [
+     0.05,
+     0.05,
+     0.95,
+     0.95
+    ],
+    "main door, 2025"
+   ],
+   [
+    "q011",
+    [
+     0.45,
+     0.1,
+     0.8,
+     1
+    ],
+    "tower: slits, corbel table, timber hood over the grey-blue door"
+   ],
+   [
+    "q002",
+    [
+     0.0,
+     0.1,
+     0.45,
+     1
+    ],
+    "lean-to: steep slate roof patched with darker slates, stone coping; windows with blind half rounds"
+   ],
+   [
+    "q001",
+    [
+     0.5,
+     0.3,
+     1,
+     1
+    ],
+    "east part: stone balcony window under a sloping stone roof with two short columns, name, air conditioner"
+   ],
+   [
+    "q002",
+    [
+     0.45,
+     0.05,
+     1,
+     0.55
+    ],
+    "maroon dormers on struts, slate with red bands, corbel table"
+   ],
+   [
+    "05",
+    [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "spire: red slate bands, diamonds, hips"
+   ],
+   [
+    "06",
+    [
+     0.1,
+     0.1,
+     0.75,
+     0.8
+    ],
+    "west end: stepped chimney"
+   ]
+  ]
+ },
+ "lincoln-hall": {
+  "quad": "lincoln",
+  "crops": [
+   [
+    "q018",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "north-west dormer from below: pale scale slates, mauve-brown timber, two over two sashes, iron half-round gutter with brackets, galvanised downpipe with a swan neck"
+   ],
+   [
+    "08",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "porch: terracotta-red arch, short fat column, lean-to stone roof, oak doors, concrete steps"
+   ],
+   [
+    "q004",
+    [
+     0.2,
+     0.3,
+     0.75,
+     1
+    ],
+    "south porch and range, west"
+   ],
+   [
+    "q012",
+    [
+     0.35,
+     0.1,
+     0.95,
+     0.95
+    ],
+    "south end: red scale tiles, louvred round window, downpipe between the columns"
+   ],
+   [
+    "q009",
+    [
+     0.15,
+     0,
+     0.75,
+     1
+    ],
+    "addition, south gable: smooth new brick, limestone bands, dark metal windows"
+   ],
+   [
+    "q011",
+    [
+     0,
+     0.1,
+     0.65,
+     1
+    ],
+    "north-west corner: louvres in the basement, arched hatch, wall lamps, stone bench"
+   ],
+   [
+    "05",
+    [
+     0.25,
+     0.2,
+     0.8,
+     1
+    ],
+    "East Avenue entrance with glass vestibule"
+   ],
+   [
+    "q007",
+    [
+     0.05,
+     0.2,
+     0.6,
+     1
+    ],
+    "south-east corner: where stone stops and buff brick begins"
+   ]
+  ]
+ },
+ "goldwin-smith-hall": {
+  "quad": "goldwin-smith",
+  "crops": [
+   [
+    "q006",
+    [
+     0.35,
+     0.1,
+     0.85,
+     1
+    ],
+    "north door in the corner: cream double door, fanlight, small signs, concrete stair with galvanised rails, brackets under the eave, bent copper downpipe"
+   ],
+   [
+    "q010",
+    [
+     0.25,
+     0.2,
+     1,
+     1
+    ],
+    "west bays: round-arched windows with small panes, smooth ring stones, basement windows, dark downpipe"
+   ],
+   [
+    "q013",
+    [
+     0.25,
+     0.3,
+     1,
+     1
+    ],
+    "north pavilion: white name, five pairs of windows, planting"
+   ],
+   [
+    "04",
+    [
+     0.1,
+     0,
+     0.9,
+     0.95
+    ],
+    "portico: smooth columns, steps, doors, pediment"
+   ],
+   [
+    "q041",
+    [
+     0.4,
+     0.05,
+     1,
+     1
+    ],
+    "north side: banded base, louvres among the windows, thin rough courses"
+   ],
+   [
+    "q002",
+    [
+     0.0,
+     0.45,
+     0.6,
+     1
+    ],
+    "south door in the corner: arch, stair, copper pipes, long flat dormers above"
+   ],
+   [
+    "q048",
+    [
+     0,
+     0.1,
+     1,
+     1
+    ],
+    "foot of the wall: creeper, bins, bicycles"
+   ],
+   [
+    "q029",
+    [
+     0.2,
+     0.3,
+     0.75,
+     1
+    ],
+    "portico from the north-west: blocks at the column feet, lantern, bench"
+   ]
+  ]
+ },
+ "stimson-hall": {
+  "quad": "stimson",
+  "crops": [
+   [
+    "05",
+    [
+     0.38,
+     0.45,
+     0.62,
+     1
+    ],
+    "north door: triple moulded ring with green stain on the hood, dark green doors, fan window, round steps"
+   ],
+   [
+    "05",
+    [
+     0.0,
+     0.05,
+     0.42,
+     0.9
+    ],
+    "north-west wing: three bands, rough ground floor, tall panes, attic windows"
+   ],
+   [
+    "q000",
+    [
+     0.2,
+     0.45,
+     0.75,
+     1
+    ],
+    "middle, 2010: yews, low dark walls beside the steps"
+   ],
+   [
+    "01",
+    [
+     0.3,
+     0.2,
+     1,
+     1
+    ],
+    "glass pyramids of the underground library in the lawn, north front in shade"
+   ],
+   [
+    "02",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "east side: green copper gutter and downpipes, creeper, benches"
+   ],
+   [
+    "04",
+    [
+     0.0,
+     0.1,
+     1,
+     1
+    ],
+    "back: projecting middle with a balcony and arched dormer, wings either side, parking"
+   ],
+   [
+    "q009",
+    [
+     0.1,
+     0.1,
+     0.75,
+     0.85
+    ],
+    "north-east corner"
+   ],
+   [
+    "03",
+    [
+     0.1,
+     0.1,
+     1,
+     1
+    ],
+    "north-west view, 2025"
+   ]
+  ]
+ },
+ "olin-library": {
+  "quad": "olin-library",
+  "crops": [
+   [
+    "q001",
+    [
+     0.0,
+     0.3,
+     0.65,
+     1
+    ],
+    "north-west corner: rough stone wall, stair with thin upright rails to the terrace, planter with yews"
+   ],
+   [
+    "q006",
+    [
+     0.3,
+     0.4,
+     1,
+     1
+    ],
+    "north side: stone piers with projecting pieces, glass panes in dark frames, blue-grey metal foot, concrete roof edge"
+   ],
+   [
+    "q001",
+    [
+     0.55,
+     0,
+     1,
+     0.6
+    ],
+    "corner slot with dark metal, windows of the west side, chevron roof edge with a rail"
+   ],
+   [
+    "02",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "north door, 2026"
+   ],
+   [
+    "08",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "corner from below: panel joints, dark column, roof brim"
+   ],
+   [
+    "q030",
+    [
+     0.0,
+     0.45,
+     1,
+     1
+    ],
+    "terrace: gravel, concrete path, galvanised rails, twin-head lamp"
+   ],
+   [
+    "q002",
+    [
+     0.45,
+     0.35,
+     1,
+     1
+    ],
+    "west entrance under the concrete edge, thin letters"
+   ],
+   [
+    "q038",
+    [
+     0.0,
+     0.1,
+     0.75,
+     1
+    ],
+    "stair from the north, evening"
+   ]
+  ]
+ },
+ "uris-library": {
+  "quad": "uris-library",
+  "crops": [
+   [
+    "q076",
+    [
+     0.0,
+     0.1,
+     1,
+     1
+    ],
+    "entrance porch: mosaic half round, bronze doors, dark granite columns, pink steps in two flights, barred ground windows"
+   ],
+   [
+    "04",
+    [
+     0.1,
+     0,
+     0.9,
+     1
+    ],
+    "entrance arch and frieze"
+   ],
+   [
+    "q021",
+    [
+     0.0,
+     0.2,
+     1,
+     1
+    ],
+    "north aisle corner: groups of three windows, grilles with medallions, rounded corner, red plinth, bins"
+   ],
+   [
+    "q057",
+    [
+     0.0,
+     0.0,
+     0.85,
+     1
+    ],
+    "south gable foot: red plinth, tall transomed windows, blinds, stone paving, dedication planter"
+   ],
+   [
+    "q096",
+    [
+     0.05,
+     0.0,
+     0.95,
+     1
+    ],
+    "south gable: three blackened louvred arches, slit, kneelers, soot streaks"
+   ],
+   [
+    "q003",
+    [
+     0.0,
+     0.0,
+     1,
+     1
+    ],
+    "stack block: columns of windows 1 + 4 + 1, red base storey, pipe rail"
+   ],
+   [
+    "q112",
+    [
+     0.0,
+     0.25,
+     1,
+     1
+    ],
+    "west: brown glass stair coming down to the eight-sided glass pavilion"
+   ],
+   [
+    "10",
+    [
+     0.0,
+     0,
+     1,
+     1
+    ],
+    "small north door with carved half round"
+   ]
+  ]
+ },
+ "mcgraw-tower": {
+  "quad": "mcgraw-tower",
+  "crops": [
+   [
+    "q036",
+    [
+     0.1,
+     0.15,
+     0.75,
+     1
+    ],
+    "foot from the south-east: letters on rods, LIBRARY cut in the stone, smooth large base courses, six small openings, floodlights, ivy"
+   ],
+   [
+    "q017",
+    [
+     0.0,
+     0.0,
+     0.7,
+     1
+    ],
+    "east face: slits, base, bronze door of the library beside it"
+   ],
+   [
+    "q014",
+    [
+     0.4,
+     0.0,
+     1,
+     1
+    ],
+    "south-west: how the library roof and the tower meet, ivy, stair rail"
+   ],
+   [
+    "02",
+    [
+     0.25,
+     0.12,
+     0.6,
+     0.58
+    ],
+    "clock, belfry and spire"
+   ],
+   [
+    "07",
+    [
+     0.42,
+     0.22,
+     0.62,
+     0.78
+    ],
+    "south face, straight"
+   ],
+   [
+    "q020",
+    [
+     0.0,
+     0.0,
+     0.6,
+     0.55
+    ],
+    "clock dials with radiating stones"
+   ],
+   [
+    "q050",
+    [
+     0.05,
+     0.1,
+     0.95,
+     1
+    ],
+    "east face, evening: light patches, ivy, bed with floodlights"
+   ],
+   [
+    "05",
+    [
+     0.62,
+     0.12,
+     0.9,
+     0.65
+    ],
+    "belfry columns, grilles, dentil cornice"
+   ]
+  ]
+ },
+ "bailey-hall": {
+  "crops": [
+   [
+    "10",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "columns, grilles, cream doors with bronze handles, thin mixed brick"
+   ],
+   [
+    "06",
+    [
+     0.05,
+     0.05,
+     0.95,
+     0.85
+    ],
+    "south front straight on: frieze, banners, crown of the roof"
+   ],
+   [
+    "11",
+    [
+     0.0,
+     0.1,
+     1,
+     1
+    ],
+    "front in October 2023, paving, globe lamps, maples"
+   ],
+   [
+    "05",
+    [
+     0.45,
+     0.4,
+     1,
+     0.95
+    ],
+    "curved side porch from Garden Avenue"
+   ],
+   [
+    "02",
+    [
+     0.0,
+     0.1,
+     0.6,
+     0.9
+    ],
+    "side wall and porch, conifer, name"
+   ],
+   [
+    "12",
+    [
+     0.0,
+     0.45,
+     1,
+     1
+    ],
+    "plaza paving: slabs of mixed length and colour"
+   ]
+  ]
+ },
+ "rand-hall": {
+  "crops": [
+   [
+    "05",
+    [
+     0.12,
+     0.1,
+     0.95,
+     0.95
+    ],
+    "south front, 2023: new glass, stone ledges, door arch, roof plant"
+   ],
+   [
+    "01",
+    [
+     0.05,
+     0.1,
+     0.75,
+     1
+    ],
+    "entrance block, 2025"
+   ],
+   [
+    "04",
+    [
+     0.15,
+     0.4,
+     0.85,
+     0.8
+    ],
+    "bays before the refit: same walls, old steel sash"
+   ],
+   [
+    "02",
+    [
+     0.3,
+     0.15,
+     1,
+     0.85
+    ],
+    "with Milstein Hall and the flues, 2025"
+   ],
+   [
+    "08",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "inside: hanging steel decks behind the glass"
+   ]
+  ]
+ },
+ "milstein-hall": {
+  "crops": [
+   [
+    "03",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "south-east corner: striped marble, green trusses, join with the brick gable of Sibley"
+   ],
+   [
+    "06",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "under the box at night: pressed ceiling, dome cushions, slanting wall"
+   ],
+   [
+    "01",
+    [
+     0.05,
+     0.1,
+     0.95,
+     0.95
+    ],
+    "west side over University Avenue, mesh tower with creeper"
+   ],
+   [
+    "05",
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    "corner from below, sunrise"
+   ],
+   [
+    "02",
+    [
+     0.3,
+     0.2,
+     1,
+     0.9
+    ],
+    "south-east corner at dusk"
+   ]
+  ]
+ }
+}

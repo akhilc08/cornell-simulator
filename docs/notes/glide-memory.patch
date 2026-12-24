@@ -1,0 +1,70 @@
+--- a/web/src/core/antialias.ts	2026-12-23 05:28:51
++++ b/web/src/core/antialias.ts	2026-12-23 05:28:51
+@@ -15,7 +15,7 @@
+ const TUNE = [3.5, 0.6, 1.2, 0.85, 7, 0.35, 0.8, 2.2]
+ 
+ export type AAMode = 'temporal' | 'msaa' | 'none'
+-export interface ResolveInput { color: THREE.WebGLRenderTarget; depth: THREE.Texture; camera: THREE.PerspectiveCamera; exposure?: number; /** How bright a lit thing comes out: light times exposure. */ level?: number }
++export interface ResolveInput { color: THREE.WebGLRenderTarget; depth: THREE.Texture; camera: THREE.PerspectiveCamera; exposure?: number; /** How bright a lit thing comes out: light times exposure. */ level?: number; /** Hour or weather are gliding: what lit the picture a moment ago is out of date. */ glide?: boolean }
+ 
+ const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b) } return r }
+ 
+@@ -37,6 +37,7 @@
+ uniform vec2 uJit;             // where this frame stands inside the pixel, in scene pixels
+ uniform vec4 uProj, uDepthK;   // projection without the jitter; depth to distance
+ uniform mat3 uRot; uniform mat4 uPrev; uniform vec3 uShift;   // view to world, world directions to last frame's clip space, how far the eye moved
++uniform float uGlide;          // hour or weather are gliding
+ uniform float uKeep, uGain;    // longest memory in frames, change of exposure
+ uniform vec4 uTa, uTb;         // tuned by eye and by measure, see TUNE
+ ${COMMON}
+@@ -70,6 +71,8 @@
+     if (r < best) { best = r; zc = z; uc = (vec2(q) + .5 - uJit) * uIn.zw; }
+   }
+   vec3 now = sum / ws; soft /= wt; m1 /= 9.; m2 = sqrt(max(m2 / 9. - m1 * m1, vec3(0.)));
++  // Open sky has no edges to gather. While it changes, every pixel takes the smooth present with the same weight: otherwise neighbours show it at different ages, as a fine screen.
++  if (uGlide > .5 && dn > 9e4) { now = soft; conf = 1.; }
+   // Where was it? The nearest thing around decides, so that an edge moves with what is in front.
+   bool mine = motionIn(limb); go = min(go, 1.);      // a person says exactly where each point of the body was
+   float zw; vec2 mv = un - before(un, dn, zw), uv = vUv - mv; if (mine) { mv = un - before(un, dn, zw) - motionOf(limb); uv = vUv - mv; } float zt = dn;
+@@ -99,8 +102,10 @@
+   // The past may not stray further from the present than its own spread allows.
+   vec3 s = m2 * mix(uTa.z, 1.6, still) + .0005, a = max(m1 - s, lo - m2 * .25), b = min(m1 + s, hi + m2 * .25), v = h - m1, u = abs(v) / max(mix(m1 - a, b - m1, step(0., v)), 1e-5);
+   float over = max(u.x, max(u.y, u.z)); vec3 hc = over > 1. ? m1 + v / over : h;
+-  h = mix(h, hc, clamp(mix(mix(uTa.w, 1., go), 0., still) + change + edge, 0., 1.));
++  bool open_ = uGlide > .5 && dn > 9e4;
++  if (!open_) h = mix(h, hc, clamp(mix(mix(uTa.w, 1., go), 0., still) + change + edge, 0., 1.));
+   W *= 1. - hidden; W *= mix(1., .3, max(change, edge)); W = min(W, mix(uTb.x, uKeep, still)); if (go > .2) W = min(W, mine ? 9. : 3.5);
++  if (open_) W = 5. * (1. - hidden);
+   now = mix(soft, now, smoothstep(.5, 4., W));      // little past to lean on: one frame alone is a staircase, so take it wider
+   float al = conf / (W + conf); vec3 o = mix(h, now, clamp(al, 0., 1.));
+   oColor = vec4(max(fromY(o), vec3(0.)), W + conf);
+@@ -165,7 +170,7 @@
+     const g3 = { glslVersion: THREE.GLSL3, vertexShader: 'out vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }' } as any
+     this.gather = new Pass('aa-gather', RESOLVE, {
+       tColor: { value: null }, tDepth: { value: null }, tHist: { value: null }, tDist: { value: null }, uIn: { value: new THREE.Vector4() }, uOut: { value: new THREE.Vector4() }, uJit: { value: this.jitter }, uProj: { value: new THREE.Vector4() }, uDepthK: { value: new THREE.Vector4() },
+-      uRot: { value: new THREE.Matrix3() }, uPrev: { value: new THREE.Matrix4() }, uShift: { value: new THREE.Vector3() }, uKeep: { value: 0 }, uGain: { value: 1 }, uTa: { value: new THREE.Vector4() }, uTb: { value: new THREE.Vector4() },
++      uRot: { value: new THREE.Matrix3() }, uPrev: { value: new THREE.Matrix4() }, uShift: { value: new THREE.Vector3() }, uKeep: { value: 0 }, uGlide: { value: 0 }, uGain: { value: 1 }, uTa: { value: new THREE.Vector4() }, uTb: { value: new THREE.Vector4() },
+     }, g3)
+     this.sharpen = new Pass('aa-sharpen', 'precision highp float; in vec2 vUv; out vec4 o;\n' + SHARPEN + '\nvoid main() { o = vec4(sharpened(), 1.); }', { tHist: { value: null }, tDist: { value: null }, uCrisp: this.crisp, uReach: this.reach }, g3)
+   }
+@@ -221,7 +226,8 @@
+     // The exposure follows the light: when it doubles, the light has halved, and the picture stays as it was. So the memory is not multiplied by the change of exposure (it turned dusk white), only by what the picture really gains.
+     // While the light is on the move old frames are worth less: a tenth of a stop a frame leaves an eighth of the memory.
+     const lv = i.level ?? 1, turn = Math.abs(Math.log2(ex / this.exposure))
+-    u.uKeep.value = this.fresh ? 0 : Math.max(3, this.keep / (1 + 70 * turn)); u.uGain.value = this.fresh ? 1 : lv / this.level
++    u.uGlide.value = i.glide ? 1 : 0; u.uKeep.value = this.fresh ? 0 : Math.min(i.glide ? 6 : 1e3, Math.max(3, this.keep / (1 + 70 * turn)))      // clouds that roll in at night change the sky and not the exposure: with a long memory single pixels lagged behind as dark dots
++   ; u.uGain.value = this.fresh ? 1 : lv / this.level
+     const t = this.tune; u.uTa.value.set(t[0], t[1], t[2], t[3]); u.uTb.value.set(t[4], t[7], 0, 0)
+     this.gather.render(r, cur)
+     this.sharpen.u.tHist.value = cur.textures[0]; this.sharpen.u.tDist.value = cur.textures[1]; { const k = Math.min(1, (1 - this.scale) * 2.2); this.reach.value = Math.max(1, Math.min(2, (this.tune[8] ?? .85) / this.scale)); this.crisp.value.set(this.tune[5] + 0.4 * k, this.tune[6]) }     // the smaller the scene, the more softness there is to undo. Only at rest: while moving it made leaves sizzle
+--- a/web/src/core/pipeline.ts	2026-12-23 05:28:51
++++ b/web/src/core/pipeline.ts	2026-12-23 05:28:51
+@@ -100,7 +100,7 @@
+     this.air.render(r, this.airRT)
+     this.aa.end(camera); if (sky.jumped) this.aa.reset()
+     const short = this.aa.mode === 'temporal' && !this.lens && (!this.after || !this.afterOn())      // nobody needs the finished picture but the screen
+-    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre, level: sky.level }, !short)
++    const full = this.aa.resolve(r, { color: this.airRT, depth: this.depthTex, camera, exposure: sky.pre, level: sky.level, glide: sky.gliding }, !short)
+     const seen = this.lens ? this.blur.render(full, this.lens) : full, lit = short ? this.aa.gathered : this.after ? this.after(seen) : seen
+     this.bloom.render(lit, 1, short); this.film.u.tColor.value = lit.texture; this.film.u.tBloom.value = this.bloom.texture; this.film.u.tLocal.value = this.bloom.around; this.film.u.uLift.value = 0.3 - 0.2 * this.globals.uNight.value
+     // A jump is metered at once, and so is every frame of a still (dt 0).

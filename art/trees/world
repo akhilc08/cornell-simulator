@@ -1,0 +1,11 @@
+#!/bin/bash
+# The real app from my own capture daemon. usage: art/trees/world <name> '<json job>'   e.g. '{"views":["signature"],"only":"trees,terrain,buildings"}'
+set -euo pipefail
+H="$(cd "$(dirname "$0")/../.." && pwd)"; export FA_BOX="${FA_BOX:--trees}"; O=/private/tmp/claude-501/s/615895575180/scratchpad/treemodels; mkdir -p "$O"
+J=$(python3 -I - "$1" "$2" <<'PY'
+import sys, json
+n, j = sys.argv[1], json.loads(sys.argv[2]); v = j['views']; j.setdefault('names', [n if len(v) == 1 else f'{n}{i + 1}' for i in range(len(v))]); j.setdefault('size', [1600, 900]); print(json.dumps({**dict(timeout=170000, settle=60000, dir='/home/ubuntu/scratch/trees/shots'), **j}))
+PY
+)
+printf '%s' "$J" | "$H/tools/forge" run 'mkdir -p ~/scratch/trees/home ~/scratch/trees/shots; cat > ~/scratch/trees/job2.json; HOME=~/scratch/trees/home FA_SHOT_PORT=5189 node tools/shot.mjs shoot - < ~/scratch/trees/job2.json' | grep -v "^NOTICE\|^Read docs\|^the standard" || true
+for n in $(python3 -I -c "import json,sys; print(' '.join(json.loads(sys.argv[1])['names']))" "$J"); do "$H/tools/forge" pull "scratch/trees/shots/$n.jpg" "$O/"; done

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Build one landmark on the forge and look at it.
+#   tools/hero <slug>                      LOD0-2, triangle counts, contact sheet, lidar check, manifest
+#   tools/hero <slug> --quick              one aerial view, LOD0 only (about 15 s)
+#   tools/hero <slug> --at x,y,z,tx,ty,tz[,fov]   your own camera in local metres, repeat for more; --big for 2400 px
+#   options: --eye x,y,tx,ty,tz[,fov] (eye-height view of the sheet) --corner sw|se|ne|nw --sun az,alt --lod 1 --spp 128
+# Pictures land in $OUT/<slug>/ on this Mac.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; cd "$HERE"; slug="${1:?slug}"; shift || true
+OUT="${FA_OUT:-/private/tmp/claude-501/s/615895575180/scratchpad/hero}"; mkdir -p "$OUT/$slug"
+[ -f "art/heroes/$slug.py" ] || { echo "no art/heroes/$slug.py"; exit 1; }
+P=(art/kit art/kit_ext art/build_hero.py art/materials.json "art/heroes/$slug.py"); [ -d art/materials ] && P+=(art/materials); [ -f "data/refs/$slug/measure.json" ] && P+=("data/refs/$slug/measure.json")
+tools/forge push "${P[@]}"
+q=""; for a in "$@"; do q="$q $(printf %q "$a")"; done
+rc=0; tools/forge run "nice -n 5 \$GEO art/build_hero.py $slug $q" || rc=$?
+[ $rc = 0 ] || exit $rc
+C="$HOME/.cache/far-above${FA_BOX:-}"; IP=$(cat "$C/ip"); rsync -a --include='*.jpg' --include='check.png' --exclude='*' -e "ssh -i $HOME/.ssh/far-above -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$C/known_hosts -o ControlPath=$C/cm-%C" "ubuntu@${IP}:scratch/hero/$slug/" "$OUT/$slug/"
+ls -t "$OUT/$slug"/*.{jpg,png} 2>/dev/null | head -8
+[ -f docs/notes/NOTICE.txt ] && cat docs/notes/NOTICE.txt || true

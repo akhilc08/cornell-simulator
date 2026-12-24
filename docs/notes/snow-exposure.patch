@@ -1,0 +1,158 @@
+--- a/web/src/core/arch/pane.ts	2026-12-23 00:35:48
++++ b/web/src/core/arch/pane.ts	2026-12-23 00:35:48
+@@ -22,10 +22,6 @@
+   vArchP = (modelMatrix * p).xyz; }
+ `
+ 
+-/** The height map steps along a wall that does not run with its grid: a mirror this sharp drew the steps as stripes. Look the wall up a little behind its skin, blurred. Leaves stay as they are. */
+-const WORLD = WORLD_GLSL.replace('vec2 g = P.xz + R.xz * hit, hu = surUv(g);', `if (h.g < .3) { vec2 b = surUv(P.xz + R.xz * hit + R.xz / max(flatR, .05) * 2.2); h.r = max(h.r, textureLod(uSurH, b, 1.5).r); }
+-  vec2 g = P.xz + R.xz * hit, hu = surUv(h.g < .3 ? g + R.xz / max(flatR, .05) * 1.2 : g);`)
+-
+ /** Share of the light that gets through the glass itself (6 mm grey plate), besides what the surface mirrors. */
+ const THROUGH = 0.8
+ 
+@@ -40,7 +36,7 @@
+       .replace('#include <project_vertex>', '#include <project_vertex>\nvGm = uv; vGs = max(uv1, vec2(.05)); vGa = color.r;\n' + PLACE)
+     s.fragmentShader = s.fragmentShader
+       .replace('#include <common>', '#include <common>\n' + MATERIAL_GLSL + 'varying vec2 vGm; varying vec3 vArchP; flat varying vec2 vGs; flat varying float vGa;')
+-      .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + WORLD)
++      .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + WORLD_GLSL)
+       .replace('#include <map_fragment>', /* glsl */`
+ vec3 pN = transformDirectionByInverseViewMatrix(normalize(vNormal), viewMatrix), pV = normalize(cameraPosition - vArchP), pNw, pRefl; float pF;
+ {
+@@ -65,7 +61,7 @@
+ }
+ #include <opaque_fragment>`)
+   }
+-  m.customProgramCacheKey = () => 'arch-pane-4'
++  m.customProgramCacheKey = () => 'arch-pane-5'
+   return ctx.shade(m, { snow: 0, wet: 0 })
+ }
+ 
+--- a/web/src/core/arch/reflect.ts	2026-12-23 00:35:48
++++ b/web/src/core/arch/reflect.ts	2026-12-23 00:35:48
+@@ -25,8 +25,15 @@
+ uniform vec4 uSur;                        // west edge, north edge (scene z), 1 / width, 1 / depth in metres
+ uniform vec2 uSurOn;                      // 1 once loaded, highest top minus 240
+ vec2 surUv(vec2 p) { return (p - uSur.xy) * uSur.zw; }
+-/** Crowns are not columns: clumps of leaves push the measured top in and out. q in metres. */
+-float surLump(vec2 q, float y) { return (texture2D(uArchNoise, vec2(q.x + q.y * .7, y) * .055).r + texture2D(uArchNoise, vec2(q.y - q.x * .6, y * 1.3) * .16).b * .5 - .75) * 5.; }
++/** Patterns on far things are laid out over the height and a sideways measure. Taken from the ray (g x R is the same as P x R) that measure would not change with distance, and leaves smear into bands.
++    So there are two fixed ones, along the mirroring wall (surT) and away from it, and the ray's direction decides which counts (surK, 0..1): one of them always runs across the line of sight. */
++vec2 surT; float surK;
++/** Noise n times per metre on something at that distance. The blur is stated: inside the march, neighbouring pixels are at different places and the card would guess. */
++vec4 surNoise(vec2 g, float y, float n, float dist) {
++  float lod = max(log2(dist * n * .35), 0.); vec4 a = vec4(0.), b = a;
++  if (surK < .99) a = textureLod(uArchNoise, vec2(dot(g, surT), y) * n, lod); if (surK > .01) b = textureLod(uArchNoise, vec2(dot(g, vec2(surT.y, -surT.x)) + 17., y) * n, lod); return mix(a, b, surK); }
++/** Crowns are not columns: clumps of leaves, large to small, push the measured top in and out. q in metres. */
++float surLump(vec2 q, float y, float dist) { return (surNoise(q, y, .055, dist).r + surNoise(q + 3.1, y, .16, dist).b * .5 - .75) * 5. + (surNoise(q, y, .55, dist).r - .5) * 2.2; }
+ /** The nearest thing along the ray: rgb its radiance, a how much of the sky it hides. */
+ vec4 archTrace(vec3 P, vec3 R, float wide) {
+   P.y -= 240.; float flatR = length(R.xz), t = .5, end = R.y > .001 ? min(900., (uSurOn.y - P.y) / R.y) : 900., cov = 0., hit = -1., last = 0.; vec2 h = vec2(0.);
+@@ -35,9 +42,9 @@
+     float s = max(1.6, t * .24), lo = P.y + min(R.y * t, R.y * (t + s)); vec2 m = surUv(P.xz + R.xz * (t + s * .5));
+     if (m.x < 0. || m.y < 0. || m.x > 1. || m.y > 1.) break;
+     if (lo < textureLod(uSurH, m, log2(max(s * flatR * .5, 1.)) + .6).r + 1.) for (int j = 0; j < 4; j++) {
+-      float q = t + s * (float(j) + 1.) * .25, y = P.y + R.y * q; vec2 g = P.xz + R.xz * q; h = textureLod(uSurH, surUv(g), 0.).rg; float gap = y - h.r; if (h.g > .02 && gap < 4.) gap -= surLump(g, y) * min(h.g * 2., 1.);
++      float q = t + s * (float(j) + 1.) * .25, y = P.y + R.y * q; vec2 g = P.xz + R.xz * q; h = textureLod(uSurH, surUv(g), 0.).rg; float gap = y - h.r; if (h.g > .02 && gap < 4.) gap -= surLump(g, y, q) * min(h.g * 2., 1.);
+       if (gap < 0.) {                                                    // inside: step back to the skin
+-        float a = q - s * .25, b = q; for (int k = 0; k < 5; k++) { float c = .5 * (a + b), v = P.y + R.y * c; vec2 f = P.xz + R.xz * c, z = textureLod(uSurH, surUv(f), 0.).rg; float e = v - z.r; if (z.g > .02) e -= surLump(f, v) * min(z.g * 2., 1.); if (e < 0.) { b = c; h = z; } else a = c; }
++        float a = q - s * .25, b = q; for (int k = 0; k < 5; k++) { float c = .5 * (a + b), v = P.y + R.y * c; vec2 f = P.xz + R.xz * c, z = textureLod(uSurH, surUv(f), 0.).rg; float e = v - z.r; if (z.g > .02) e -= surLump(f, v, c) * min(z.g * 2., 1.); if (e < 0.) { b = c; h = z; } else a = c; }
+         hit = b; cov = 1.; break;
+       }
+       float w = .15 + q * wide; if (gap < w) { cov = max(cov, 1. - gap / w); last = q; }                          // a near miss softens the edge
+@@ -46,12 +53,16 @@
+   }
+   if (cov <= 0.) return vec4(0.);
+   if (hit < 0.) { hit = last; h = textureLod(uSurH, surUv(P.xz + R.xz * hit), 0.).rg; }
+-  vec2 g = P.xz + R.xz * hit, hu = surUv(g); float y = P.y + R.y * hit, below = h.r - y, leaf = h.g;
++  // The height map steps along a wall that does not run with its grid; a sharp mirror drew the steps as stripes. Walls are looked up a little behind their skin, blurred.
++  if (h.g < .3) h.r = max(h.r, textureLod(uSurH, surUv(P.xz + R.xz * hit + R.xz / max(flatR, .05) * 2.2), 1.5).r);
++  vec2 g = P.xz + R.xz * hit, hu = surUv(h.g < .3 ? g + R.xz / max(flatR, .05) * 1.2 : g); float y = P.y + R.y * hit, below = h.r - y, leaf = h.g;
+   vec3 c = texture(uSurC, vec3(hu, 0.)).rgb * (uSeason.x + uSeason.y) + texture(uSurC, vec3(hu, 1.)).rgb * uSeason.z + texture(uSurC, vec3(hu, 2.)).rgb * uSeason.w;
+   float top = 1. - smoothstep(.2, 1.2, below); vec3 n = normalize(mix(vec3(-R.x, 0., -R.z) / max(flatR, .01), vec3(0., 1., 0.), max(top, leaf * .45)));
+   float sun = max(dot(n, uSunDir), 0.); if (uSunDir.y > .01 && sun > 0.) for (float k = 7.; k < 60.; k *= 2.4) sun *= smoothstep(1.5, -1.5, textureLod(uSurH, surUv(g + n.xz * 1.5 + uSunDir.xz * k), log2(k * .12 + 1.)).r - y - uSunDir.y * k - 1.);
+   c = mix(c, vec3(.78, .8, .84), uSnow * top * (1. - leaf));
+-  if (leaf > .02) { vec2 v = vec2(g.x * R.z - g.y * R.x, y); c *= .35 + 1.3 * mix(texture2D(uArchNoise, v * .11).r, texture2D(uArchNoise, v * .43).b, .4); 
++  if (leaf > .02) { vec2 v = vec2(mix(dot(g, surT), dot(g, vec2(surT.y, -surT.x)), step(.5, surK)), y); float fray = surNoise(g, y, 1.3, hit).r; c *= .3 + 1.4 * (surNoise(g, y, .11, hit).r * .4 + surNoise(g, y, .43, hit).b * .3 + fray * .3);
++    cov *= mix(1., smoothstep(.1, .32, fray + .35 * max(below, 0.)), leaf);                    // the rim is leaves with sky between them
++   
+     if (uLeaf < .95) {                                                   // bare trees: trunks and branches against the sky
+       float fine = 1. - smoothstep(.004, .02, wide * hit * .05), a1 = texture2D(uArchNoise, vec2(v.x * .055 + y * .02, y * .016)).r, a2 = texture2D(uArchNoise, vec2(v.x * .15 - y * .06, y * .05) + .3).r, up = clamp(below / 9., 0., 1.);
+       float twig = max(1. - abs(a1 - .5) * mix(14., 7., up), (.8 - abs(a2 - .5) * 6.5) * mix(1., .55, up)); twig = mix(.3, smoothstep(.05, .75, twig) * .8, fine); cov *= mix(1., mix(max(twig, .08), 1., uLeaf), leaf);
+@@ -59,6 +70,7 @@
+   return vec4(c * RECIPROCAL_PI * (uSunE * sun + uSkyE * (.32 + .42 * n.y) + uSunE * .05 * max(uSunDir.y, 0.)), cov);
+ }
+ vec3 archWorld(vec3 P, vec3 N, vec3 R, float rough) {
++  surT = length(N.xz) > .3 ? normalize(vec2(-N.z, N.x)) : normalize(vec2(-R.z, R.x) + 1e-5); { float c = dot(R.xz, surT) / max(length(R.xz), .01); surK = smoothstep(.3, .7, c * c); }
+   vec3 sky = archSky(normalize(vec3(R.x, max(R.y, .012), R.z)), rough); float az = atan(R.z, R.x);
+   // Far hills, and beyond the measured campus a band of trees
+   float hz = .012 + .02 * texture2D(uArchNoise, vec2(az * .4, .31)).r; vec3 far = mix(sky * .62, uSkyE * vec3(.05, .055, .045) + uSunE * .02 * max(uSunDir.y, 0.), .45);
+--- a/web/src/core/exposure.ts	2026-12-23 00:35:48
++++ b/web/src/core/exposure.ts	2026-12-23 00:35:48
+@@ -10,15 +10,24 @@
+   /** How far the brightest eighth lies above middle grey, in stops. */
+   top = NaN
+   private want = 1
++  /** How much of the picture's middle is snow, 0..1. */
++  share = 0
++  /** That share as the eye has got used to it: it takes a few seconds, so nothing pumps while one turns. */
++  private used = 0
++  private since = 0
+   private snow = 0
++  private white = new THREE.Vector3(1, 1, 1)
++  private shade = new THREE.Color(1, 1, 1)
+   private buf?: Uint16Array
+   private busy = false
+   private wait = 0
+   constructor(private r: THREE.WebGLRenderer) {}
+ 
+-  /** `small`: a tiny copy of the picture, exposed by sky.pre alone. `now`: wait for it (after a jump, and in stills). */
+-  update(small: THREE.WebGLRenderTarget, dt: number, now: boolean, snow = 0): void {
+-    this.snow = snow
++  /** `small`: a tiny copy of the picture, exposed by sky.pre alone. `now`: wait for it (after a jump, and in stills).
++   *  `snow`: how much lies on the ground; `white`: gains of the white balance; `sky`: light of the sky on open ground. */
++  update(small: THREE.WebGLRenderTarget, dt: number, now: boolean, snow = 0, white?: THREE.Vector3, sky?: THREE.Color): void {
++    this.snow = snow; if (white) this.white.copy(white); if (sky) this.shade.copy(sky).multiplyScalar(0.8 / Math.PI)
++    this.since = now ? Infinity : this.since + dt
+     if (now) { const b = this.alloc(small); this.r.setRenderTarget(null); this.r.readRenderTargetPixels(small, 0, 0, small.width, small.height, b); this.solve(b, small.width, small.height); this.value = this.want; return }
+     if (!this.busy && --this.wait < 0) {
+       this.wait = 6; this.busy = true; const b = this.alloc(small), w = small.width, h = small.height; this.r.setRenderTarget(null)
+@@ -29,10 +38,14 @@
+   private alloc(t: THREE.WebGLRenderTarget): Uint16Array { const n = t.width * t.height * 4; if (this.buf?.length !== n) this.buf = new Uint16Array(n); return this.buf }
+ 
+   private solve(b: Uint16Array, w: number, h: number): void {
+-    const f = THREE.DataUtils.fromHalfFloat, v: [number, number][] = [], all: number[] = []; let W = 0
++    const f = THREE.DataUtils.fromHalfFloat, v: [number, number][] = [], all: number[] = [], s_ = THREE.MathUtils.smoothstep, G = this.white, Y = this.shade, D = Y.r * 0.2126 + Y.g * 0.7152 + Y.b * 0.0722; let W = 0, S = 0
++    /** 0 grey, 1 pure colour, after these gains. */
++    const tone = (b: Uint16Array, k: number, x: number, y: number, z: number) => { x *= f(b[k]); y *= f(b[k + 1]); z *= f(b[k + 2]); return 1 - Math.min(x, y, z) / Math.max(x, y, z, 1e-6) }
+     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+       const k = (j * w + i) * 4, l = f(b[k]) * 0.2126 + f(b[k + 1]) * 0.7152 + f(b[k + 2]) * 0.0722, x = (i + 0.5) / w - 0.5, y = (j + 0.5) / h - 0.42, g = Math.exp(-(x * x * 5 + y * y * 7))
+-      if (Number.isFinite(l)) { const q = Math.log2(Math.max(l, 1e-4)); v.push([q, g]); all.push(q); W += g }
++      if (Number.isFinite(l)) { const q = Math.log2(Math.max(l, 1e-4)); v.push([q, g]); all.push(q); W += g
++        // Snow is what has no colour of its own, in the light of the sun or in that of the sky, and is at least as bright as snow in the shade. Bright cloud passes too: over snow both have to come out white.
++        if (this.snow > 0) { S += g * s_(l, 0.45 * D, 0.9 * D) * (1 - s_(Math.min(tone(b, k, G.x, G.y, G.z), tone(b, k, D / Y.r, D / Y.g, D / Y.b)), 0.2, 0.36)) } }
+     }
+     if (!v.length) return
+     // The darkest tenth and the brightest tenth do not vote: a lamp or a black doorway should not change the picture.
+@@ -41,7 +54,7 @@
+     // A bright sky keeps its colour: the brightest eighth of the picture should not lie much more than one and a half stops above grey.
+     all.sort((a, c) => a - c); const top = all[Math.floor(all.length * 0.88)] + 2.47
+     this.seen = s / t; this.top = top
+-    // Snow has to come out white, so a picture full of it may be brighter than others.
+-    const white = this.snow; this.want = 2 ** Math.max(-1.3, Math.min(0.9, Math.min((-2.1 + 1.5 * white - this.seen) * 0.42, 0.9 + (1.75 + 1.2 * white - top) * 0.75)))
++    // Snow has to come out white, so a picture with much of it may be brighter than others. It is the snow in the picture that counts, not the snow on the ground: a wall in the sun is no brighter for it.
++    this.share = S / W; this.used += (s_(this.share, 0.03, 0.3) - this.used) * (1 - Math.exp(-this.since / 3)); this.since = 0; const white = this.snow * this.used; this.want = 2 ** Math.max(-1.3, Math.min(0.9, Math.min((-2.1 + 1.5 * white - this.seen) * 0.42, 0.9 + (1.75 + 1.2 * white - top) * 0.75)))
+   }
+ }
+--- a/web/src/core/pipeline.ts	2026-12-23 00:35:48
++++ b/web/src/core/pipeline.ts	2026-12-23 00:35:48
+@@ -102,7 +102,7 @@
+     const seen = this.lens ? this.blur.render(full, this.lens) : full, lit = short ? this.aa.gathered : this.after ? this.after(seen) : seen
+     this.bloom.render(lit, 1, short); this.film.u.tColor.value = lit.texture; this.film.u.tBloom.value = this.bloom.texture; this.film.u.tLocal.value = this.bloom.around; this.film.u.uLift.value = 0.3 - 0.2 * this.globals.uNight.value
+     // A jump is metered at once, and so is every frame of a still (dt 0).
+-    this.fresh = sky.jumped ? 3 : this.fresh - 1; this.meter.update(this.bloom.small, dt, this.fresh > 0 || dt === 0, this.globals.uSnow.value * (1 - this.globals.uNight.value)); this.exposure = this.meter.value
++    this.fresh = sky.jumped ? 3 : this.fresh - 1; this.meter.update(this.bloom.small, dt, this.fresh > 0 || dt === 0, this.globals.uSnow.value * (1 - this.globals.uNight.value), sky.white, g.uSkyE.value); this.exposure = this.meter.value
+     this.film.u.uExposure.value = this.exposure * 2 ** this.bias; this.film.u.uBloom.value = 0.03 + 0.03 * this.globals.uNight.value; this.film.u.uWhite.value.copy(sky.white)
+     if (short) { this.filmed.u.tHist.value = lit.textures[0]; this.filmed.u.tDist.value = lit.textures[1]; this.filmed.render(r, null) } else this.film.render(r, null)
+   }

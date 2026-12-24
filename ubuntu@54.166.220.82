@@ -1,0 +1,4 @@
+import json, os
+I = json.load(open(os.path.expanduser("~/data/buildings/index.json")))
+R = [m for m in I if m["slug"]]; R.sort(key=lambda m: (not m["hero"], m["use"], m["slug"])); print(len(R))
+for m in R: print("|".join(str(x) for x in (m["slug"], m["use"], m["year"] or "", round(m["area"]), round(m["eave"]), round(m["top"]), f"{int(m['origin'][0])},{int(m['origin'][1])}")) + ("|H" if m["hero"] else ""))

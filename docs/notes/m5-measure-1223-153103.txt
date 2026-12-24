@@ -1,0 +1,27 @@
+User's MacBook (M5), build 1223-153103 (localhost:5174/?measure=1), 23 Dec about 12:40 EST
+60 fps   frame 16.7 ms, slowest 5% 24, worst 57
+page  3.8 ms   drawing 1.4  shadows 0.7  life 0.3  controls 0.1
+worst page 6 ms (shadows 3, drawing 2)
+card  31.1 ms   low, step 5 of 7, scene 974 x 648 for 1947 x 1295
+      scene 17.7  mirror and ground 10.2  glow 9.0  gather 8.9  film-sharp 8.0  contact 7.8  air 7.8  waves 7.4  shadow maps 4.0
+269 calls (280 hidden)  1.4M triangles  303 textures  117 shaders
+385 MB loaded   page memory 802 MB
+Apple, ANGLE Metal Renderer: Apple M5   1558 x 1036 at 2
+start  walking after 24.5 s   walls sharp 29.9 s   over the line, without the quad's trees, 43 MB before, 184 MB so far   repeat visit
+       first 10 s: 4 frames over 50 ms, worst 96 ms
+
+measured in 44 s, walking stopped, whole frames, card and page together
+picture 1, scene 0.7 (before)      19.9 ms   page 2.7   scene 1091 x 725
+picture 1.25, scene 0.7            25.3 ms   page 2.8   scene 1363 x 906
+picture 1.5, scene 0.5 (sharp=1)   23.1 ms   page 2.4   scene 1169 x 777
+picture 1.5, scene 0.6             24.8 ms   page 2.3   scene 1402 x 932
+picture 1.5, scene 0.67 (sharp=2)  22.1 ms   page 2.6   scene 1566 x 1041
+picture 2, scene 0.4               21.1 ms   page 3.1   scene 1246 x 829
+picture 2, scene 0.5               25.1 ms   page 2.7   scene 1558 x 1036
+from here on: picture 1.5, scene 0.5 = 16.9 ms, and without
+  contact shade 16.8 (0.1)  glow 16.3 (0.6)  shadow maps redrawn 16.9 (0.0)  grass 14.9 (2.0)
+  trees 11.7 (5.2)  landmarks 16.3 (0.5)  ground 15.8 (1.1)
+leaves: every layer shaded 16.9 17.5 16.8, front layer only 16.5 16.8 16.4 ms: stays as it was
+scene almost without pixels = 14.8 ms, and without
+  grass 12.0 (2.8)  trees 9.3 (5.5)  other buildings 14.1 (0.7)  landmarks 13.6 (1.2)  shadow maps redrawn 13.5 (1.3)  everything 7.2 (7.6)
+none of them stays under 13.5 ms: the page keeps finding its own step

@@ -1,0 +1,1 @@
+var e=()=>innerWidth>=innerHeight?68:75;function t(){let t=new URLSearchParams(location.search);return{pos:[52.75,204.75,`+1.68`],look:[2.78,203,245.2],fov:e(),...t.has(`season`)?{}:{season:`autumn`},...t.has(`hour`)?{}:{hour:14}}}export{e as groundFov,t as home};

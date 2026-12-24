@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./chart-BNt2oGEz.js","./three.core-5Eoan6uy.js","./arch-material-kEFKTXsb.js","./uploads-CAf_GYRl.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./index-Cl0kGYn_.js";var t={name:`chart`,async load(t){t.flags.get(`only`)?.split(`,`).includes(`chart`)&&await(await e(async()=>{let{buildChart:e}=await import(`./chart-BNt2oGEz.js`);return{buildChart:e}},__vite__mapDeps([0,1,2,3]),import.meta.url)).buildChart(t)}};export{t as default};

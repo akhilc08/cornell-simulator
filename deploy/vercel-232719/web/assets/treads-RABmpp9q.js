@@ -1,0 +1,1 @@
+var e=[];function t(t,n,r,i,a,o=!1){e.length>23&&e.shift(),e.push({x:t,y:n,z:r,v:i,own:a,land:o,at:performance.now()})}export{e as n,t};

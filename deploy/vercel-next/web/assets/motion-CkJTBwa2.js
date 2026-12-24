@@ -1,0 +1,2 @@
+var e=.035,t=`float motionCode(vec2 m) { m = clamp(m / ${e}, -1., 1.); vec2 q = floor(sign(m) * sqrt(abs(m)) * 54. + 54.5); return unpackHalf2x16(uint(19712. + q.x * 109. + q.y)).x; }`,n=`bool motionIn(float a) { return a > 27.99; }
+vec2 motionOf(float a) { float n = float(packHalf2x16(vec2(a, 0.)) & 65535u) - 19712.; vec2 q = (vec2(floor(n / 109.), mod(n, 109.)) - 54.) / 54.; return q * abs(q) * ${e}; }`;export{n,t};

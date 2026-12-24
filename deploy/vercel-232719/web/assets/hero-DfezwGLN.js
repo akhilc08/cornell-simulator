@@ -1,0 +1,1 @@
+var e={on:!1,x:0,y:0,z:0,ground:0,climb:.42,wall:()=>!1,vx:0,vz:0,ride:null,air:!1,vy:0,dt:0,face:0,look:0,up:0,slope:0,fade:1,away:3,others:[],wave:0};export{e as t};

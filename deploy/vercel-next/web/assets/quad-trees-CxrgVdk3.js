@@ -1,0 +1,1 @@
+import{t as e}from"./quad-trees-CVE_An6i.js";var t={name:`quad-trees`,async load(t,n){let r=this.quad=await e(t);n(1),r&&(r.setQuality(t.quality),t.scene.add(r.root),t.on(`ready`,()=>r.seat(t.heightAt)))},update(){this.quad?.update()},setQuality(e){this.quad?.setQuality(e)},pending(){return this.quad?.pending()??0},dispose(){this.quad?.dispose()}};export{t as default};

@@ -1,0 +1,1 @@
+function e(){let e=new URLSearchParams(location.search);return e.get(`solo`)===`1`?``:/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?e.get(`live`)??``:`wss://d11mq07t9wnvoh.cloudfront.net/live`}export{e as t};

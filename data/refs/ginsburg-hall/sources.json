@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Ruth-Bader-Ginsburg-Hall-Cornell-University.jpg",
+  "title": "Ruth Bader Ginsburg Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruth_Bader_Ginsburg_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Ruth_Bader_Ginsburg_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   2384
+  ],
+  "year": "2023",
+  "about": "Ruth Bader Ginsburg Hall, Cornell University, Ithaca, New York. Part of the 2022 North Campus Residential Expansion.",
+  "shows": "end block, 2023"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Panorama-of-Ruth-Bader-Ginsburg-Hall-facing-Mews-Cornell-Uni.jpg",
+  "title": "Panorama of Ruth Bader Ginsburg Hall facing Mews. Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Ruth_Bader_Ginsburg_Hall_facing_Mews._Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/Panorama_of_Ruth_Bader_Ginsburg_Hall_facing_Mews._Cornell_University.jpg",
+  "size": [
+   6000,
+   1780
+  ],
+  "year": "2023",
+  "about": "Panorama of Ruth Bader Ginsburg Hall facing Mews. Cornell University.",
+  "shows": "court side from Mews Hall, panorama, 2023, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-panorama-of-North-Campus-Residential-Expa.jpg",
+  "title": "Cornell University panorama of North Campus Residential Expansion buildings.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_panorama_of_North_Campus_Residential_Expansion_buildings.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Cornell_University_panorama_of_North_Campus_Residential_Expansion_buildings.jpg",
+  "size": [
+   6000,
+   1405
+  ],
+  "year": "2023",
+  "about": "Panorama of North Campus Residential Expansion buildings. Cornell University, Ithaca, New York. Far left: McClintock. Left: Ginsburg. Center and right: Hu Shih.",
+  "shows": "panorama: McClintock far left, Ginsburg left, Hu Shih middle and right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_A-peek-inside-Ruth-Bader-Ginsburg-Hall-Cornell-University.jpg",
+  "title": "A peek inside Ruth Bader Ginsburg Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_peek_inside_Ruth_Bader_Ginsburg_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/A_peek_inside_Ruth_Bader_Ginsburg_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   2365
+  ],
+  "year": "2023",
+  "about": "Looking through the window of Ruth Bader Ginsburg Hall, Cornell University, Ithaca, New York.",
+  "shows": "lounge inside, Mews Hall outside"
+ }
+]

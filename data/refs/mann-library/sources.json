@@ -1,0 +1,114 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Mann-Library-Exterior-1.jpg",
+  "title": "Cornell Mann Library Exterior 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Mann_Library_Exterior_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Cornell_Mann_Library_Exterior_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Mann Library at Cornell University.",
+  "shows": "west front, 2009, best for counting"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Mann-Library-Exterior-view.jpg",
+  "title": "Mann Library - Exterior view.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mann_Library_-_Exterior_view.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Mann_Library_-_Exterior_view.jpg",
+  "size": [
+   4281,
+   2485
+  ],
+  "year": "2015",
+  "about": "Mann Library, Cornell University, Ithaca, New York",
+  "shows": "west front, 2015, planting"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Mann-Library-Exterior-2.jpg",
+  "title": "Cornell Mann Library Exterior 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Mann_Library_Exterior_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Cornell_Mann_Library_Exterior_2.jpg",
+  "size": [
+   2304,
+   3072
+  ],
+  "year": "2009",
+  "about": "Mann Library at Cornell University.",
+  "shows": "west front, slanting"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Mann-Library-Extension-in-Cornell-University.jpg",
+  "title": "Mann Library Extension in Cornell University.png",
+  "author": "Justin Lee",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mann_Library_Extension_in_Cornell_University.png",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Mann_Library_Extension_in_Cornell_University.png",
+  "size": [
+   740,
+   454
+  ],
+  "year": "2021",
+  "about": "Mann library extension by Edward Larrabee Barnes and John MY Lee architects and Associates. Design work was finished by Lee\\Timchula Architects when Barnes retired .",
+  "shows": "addition from the south-east"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Ag-Quad-and-Mann-Library-ca-1987.jpg",
+  "title": "Ag Quad and Mann Library ca 1987.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ag_Quad_and_Mann_Library_ca_1987.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ag_Quad_and_Mann_Library_ca_1987.jpg",
+  "size": [
+   3000,
+   1257
+  ],
+  "year": "1987",
+  "about": "Cornell University Ag Quad and Mann Library ca 1987.",
+  "shows": "1987, down the quad, Warren left, Plant Science right"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-University-The-Agriculture-Quadrangle-and-Mann-Libra.jpg",
+  "title": "Cornell University - The Agriculture Quadrangle and Mann Library.jpg",
+  "author": "Colourpicture Publishers, Inc., Boston",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_The_Agriculture_Quadrangle_and_Mann_Library.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Cornell_University_-_The_Agriculture_Quadrangle_and_Mann_Library.jpg",
+  "size": [
+   1625,
+   1033
+  ],
+  "year": "1955",
+  "about": "Photomechanical print (postcard) : halftone, colored Divided back",
+  "shows": "1955 postcard, down the quad"
+ },
+ {
+  "n": 7,
+  "file": "photos/07_Agriculture-quadrangle-at-Cornell-University-cropped.jpg",
+  "title": "Agriculture quadrangle at Cornell University (cropped).jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Agriculture_quadrangle_at_Cornell_University_(cropped).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Agriculture_quadrangle_at_Cornell_University_%28cropped%29.jpg",
+  "size": [
+   864,
+   364
+  ],
+  "year": "2011",
+  "about": "Mann Library (left) and Plant Sciences Building (right). A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "2011, down the quad with Plant Science"
+ }
+]

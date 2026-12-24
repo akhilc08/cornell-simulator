@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Malott-Hall-1.jpg",
+  "title": "Cornell Malott Hall 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Malott_Hall_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Cornell_Malott_Hall_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Mallott Hall at Cornell University.",
+  "shows": "south wing with blank end wall, from the southwest"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-Malott-Hall-2.jpg",
+  "title": "Cornell Malott Hall 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Malott_Hall_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Cornell_Malott_Hall_2.jpg",
+  "size": [
+   2304,
+   3072
+  ],
+  "year": "2009",
+  "about": "Mallott Hall at Cornell University.",
+  "shows": "south end, entrance"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Building-on-campus-at-Cornell-University.jpg",
+  "title": "Building on campus at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_on_campus_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Building_on_campus_at_Cornell_University.jpg",
+  "size": [
+   1243,
+   709
+  ],
+  "year": "2011",
+  "about": "A photo of a campus scene from Cornell University (correct photo date => April 9, 2012).",
+  "shows": "main block on Garden Avenue, steps and glass bay"
+ }
+]

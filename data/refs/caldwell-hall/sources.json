@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Caldwell-hall-cornell.jpg",
+  "title": "Caldwell-hall-cornell.JPG",
+  "author": "Dmadeo",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caldwell-hall-cornell.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Caldwell-hall-cornell.JPG",
+  "size": [
+   4000,
+   3000
+  ],
+  "year": null,
+  "about": "Caldwell Hall, Cornell University",
+  "shows": "south front from the southeast"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Caldwell-Hall-Cornell-University.jpg",
+  "title": "Caldwell Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caldwell_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Caldwell_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Caldwell Hall, Cornell University",
+  "shows": "south front from the southeast, 2018, sharp, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Caldwell-Hall.jpg",
+  "title": "Cornell Caldwell Hall.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Caldwell_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Cornell_Caldwell_Hall.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Caldwell Hall at Cornell University.",
+  "shows": "south front, winter, bay counts clear"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Campus-buildings-with-lamppost-and-rooms-with-air-conditione.jpg",
+  "title": "Campus buildings with lamppost and rooms with air conditioners at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Campus_buildings_with_lamppost_and_rooms_with_air_conditioners_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Campus_buildings_with_lamppost_and_rooms_with_air_conditioners_at_Cornell_University.jpg",
+  "size": [
+   1092,
+   810
+  ],
+  "year": "2011",
+  "about": "Campus view. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "west or east end, windows with air conditioners"
+ }
+]

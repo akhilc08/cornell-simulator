@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Toni-Morrison-Hall-Cornell-University.jpg",
+  "title": "Toni Morrison Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Toni_Morrison_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Toni_Morrison_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   2400
+  ],
+  "year": "2023",
+  "about": "Toni Morrison Hall is part of Cornell University's Sophomore Village, North Campus Residential Expansion. Ithaca, New York.",
+  "shows": "end block on the street side, 2023"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Morrison-Dining-Hall-Cornell-University.jpg",
+  "title": "Morrison Dining Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Morrison_Dining_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Morrison_Dining_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   2457
+  ],
+  "year": "2023",
+  "about": "Morrison Dining, part of the North Campus Residential Expansion, Cornell University, Ithaca, New York.",
+  "shows": "dining hall entrance, 2023"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-panorama-of-North-Campus-Residential-Expa.jpg",
+  "title": "Cornell University panorama of North Campus Residential Expansion buildings.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_panorama_of_North_Campus_Residential_Expansion_buildings.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Cornell_University_panorama_of_North_Campus_Residential_Expansion_buildings.jpg",
+  "size": [
+   6000,
+   1405
+  ],
+  "year": "2023",
+  "about": "Panorama of North Campus Residential Expansion buildings. Cornell University, Ithaca, New York. Far left: McClintock. Left: Ginsburg. Center and right: Hu Shih.",
+  "shows": "other halls of the same design (McClintock far left, Ginsburg, Hu Shih)"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Bradfield-Hall-01.jpg",
+  "title": "Bradfield Hall 01.jpg",
+  "author": "Ɱ",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bradfield_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Bradfield_Hall_01.jpg",
+  "size": [
+   3343,
+   4527
+  ],
+  "year": "2015",
+  "about": "Bradfield Hall at Cornell University; taken today, May 24, 2015.",
+  "shows": "west side from the playing fields, 2015, best"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Bradfield-Hall-02.jpg",
+  "title": "Bradfield Hall 02.jpg",
+  "author": "Ɱ",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bradfield_Hall_02.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Bradfield_Hall_02.jpg",
+  "size": [
+   3588,
+   5218
+  ],
+  "year": "2015",
+  "about": "Bradfield Hall at Cornell University; taken May 24, 2015.",
+  "shows": "from the southwest, evening"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Bradfield-Hall-at-Cornell-University.jpg",
+  "title": "Bradfield Hall at Cornell University.jpg",
+  "author": "Jpesch95",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bradfield_Hall_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bradfield_Hall_at_Cornell_University.jpg",
+  "size": [
+   3024,
+   4032
+  ],
+  "year": "2020",
+  "about": "Bradfield Hall at Cornell University, Ithaca, New York (July 30, 2020).",
+  "shows": "from below, southeast"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Bradfield-Hall.jpg",
+  "title": "Bradfield Hall.jpg",
+  "author": "Jasebasketball",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bradfield_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Bradfield_Hall.jpg",
+  "size": [
+   1936,
+   2592
+  ],
+  "year": "2013",
+  "about": "Bradfield Hall, located on the campus of Cornell University in Ithaca, NY, USA",
+  "shows": "winter, from the south"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_CornellAgQuad.jpg",
+  "title": "CornellAgQuad.jpg",
+  "author": "Kevin W. Hall",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:CornellAgQuad.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/CornellAgQuad.jpg",
+  "size": [
+   1299,
+   805
+  ],
+  "year": "2005",
+  "about": "Cornell University Ag Quad , taken from Bradfield Hall.",
+  "shows": "view from the top over the Ag Quad, 2005, very useful for roofs"
+ }
+]

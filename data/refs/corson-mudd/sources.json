@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Mudd-Hall-Cornell-University.jpg",
+  "title": "Mudd Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mudd_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Mudd_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1958
+  ],
+  "year": null,
+  "about": "Mudd Hall, Cornell University, Ithaca, New York",
+  "shows": "entrance and Mudd Hall, north side"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Corson-Hall-and-Mudd-Hall-at-Cornell-University.jpg",
+  "title": "Corson Hall and Mudd Hall at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Corson_Hall_and_Mudd_Hall_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Corson_Hall_and_Mudd_Hall_at_Cornell_University.jpg",
+  "size": [
+   1291,
+   741
+  ],
+  "year": "2011",
+  "about": "Corson Hall and Mudd Hall at Cornell University. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "whole middle of the north front, 2011, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Mudd-and-Comstock-Halls-at-Cornell-University-01.jpg",
+  "title": "Mudd and Comstock Halls at Cornell University-01.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mudd_and_Comstock_Halls_at_Cornell_University-01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Mudd_and_Comstock_Halls_at_Cornell_University-01.jpg",
+  "size": [
+   1033,
+   578
+  ],
+  "year": "2011",
+  "about": "Intersection of Tower Road and Garden Avenue. Seeley G. Mudd Hall, with Comstock Hall behind it. A photo of a campus scene from Cornell University (correct photo date => April 9, 2012).",
+  "shows": "northwest corner, drum, Comstock right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Mudd-and-Comstock-Halls-at-Cornell-University-02.jpg",
+  "title": "Mudd and Comstock Halls at Cornell University-02.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mudd_and_Comstock_Halls_at_Cornell_University-02.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Mudd_and_Comstock_Halls_at_Cornell_University-02.jpg",
+  "size": [
+   1254,
+   812
+  ],
+  "year": "2011",
+  "about": "A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo). On the immediate left is Seeley G. Mudd Hall and in the distance is Comstock Hall.",
+  "shows": "west end from the lawn"
+ }
+]

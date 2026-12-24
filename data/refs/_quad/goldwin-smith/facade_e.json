@@ -1,0 +1,48 @@
+{
+"px_per_m": 46.579189937851645,
+"margin_px": 110,
+"lower_left_xyz": [
+135.677,
+107.16,
+245.828
+],
+"along": [
+-0.03181,
+0.99949,
+0.0
+],
+"outward": [
+0.99949,
+0.03181,
+0.0
+],
+"width_m": 120.225,
+"height_m": 20.654,
+"ground_z": 246.43,
+"light": "0306a",
+"depth_colours": "blue 6.7 m behind the plane, red 9.0 m in front of it",
+"agreement": 0.3,
+"photos": [
+"2940_IMG_4391.jpg",
+"2959_IMG_4410.jpg",
+"2926_IMG_4377.jpg",
+"0983_IMG_2120.jpg",
+"2946_IMG_4397.jpg",
+"2931_IMG_4382.jpg",
+"2952_IMG_4403.jpg",
+"3022_IMG_4473.jpg",
+"2935_IMG_4386.jpg",
+"2929_IMG_4380.jpg",
+"2942_IMG_4393.jpg",
+"2938_IMG_4389.jpg",
+"3023_IMG_4474.jpg",
+"2943_IMG_4394.jpg",
+"2941_IMG_4392.jpg",
+"3032_IMG_4483.jpg",
+"3024_IMG_4475.jpg",
+"2936_IMG_4387.jpg",
+"2917_IMG_4368.jpg",
+"2923_IMG_4374.jpg",
+"2918_IMG_4369.jpg"
+]
+}

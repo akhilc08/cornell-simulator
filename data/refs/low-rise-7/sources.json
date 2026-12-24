@@ -1,0 +1,48 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Low-Rise-7-Cornell-University.jpg",
+  "title": "Low Rise 7, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Low_Rise_7,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Low_Rise_7%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   1884
+  ],
+  "year": "2023",
+  "about": "Low Rise 7, Cornell University, Ithaca, New York.",
+  "shows": "street side, 2018"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Low-Rise-9-01.jpg",
+  "title": "Cornell University - Low Rise 9 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Low_Rise_9_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cornell_University_-_Low_Rise_9_01.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Low Rise 9, North Campus, Cornell University, Ithaca, New York"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Ujamaa-Low-Rise-10-Cornell-University.jpg",
+  "title": "Ujamaa - Low Rise 10, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ujamaa_-_Low_Rise_10,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Ujamaa_-_Low_Rise_10%2C_Cornell_University.jpg",
+  "size": [
+   3600,
+   1804
+  ],
+  "year": "2023",
+  "about": "Ujamaa - Low Rise 10, Cornell University, Ithaca, New York."
+ }
+]

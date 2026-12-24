@@ -1,0 +1,60 @@
+{
+"px_per_m": 70,
+"margin_px": 110,
+"lower_left_xyz": [
+106.452,
+258.92,
+247.232
+],
+"along": [
+0.99917,
+0.04067,
+0.0
+],
+"outward": [
+0.04067,
+-0.99917,
+0.0
+],
+"width_m": 48.485,
+"height_m": 20.965,
+"ground_z": 247.83,
+"light": "0305",
+"depth_colours": "blue 11.0 m behind the plane, red 2.0 m in front of it",
+"agreement": 0.36,
+"photos": [
+"0988_IMG_2125.jpg",
+"0984_IMG_2121.jpg",
+"1037_IMG_2174.jpg",
+"0977_IMG_2114.jpg",
+"0986_IMG_2123.jpg",
+"0995_IMG_2132.jpg",
+"0976_IMG_2113.jpg",
+"0978_IMG_2115.jpg",
+"1801_IMG_2938.jpg",
+"0994_IMG_2131.jpg",
+"1014_IMG_2151.jpg",
+"3517_IMG_4968.jpg",
+"3496_IMG_4947.jpg",
+"4554_IMG_6242.jpg",
+"3511_IMG_4962.jpg",
+"3550_IMG_5001.jpg",
+"3469_IMG_4920.jpg",
+"2994_IMG_4445.jpg",
+"1013_IMG_2150.jpg",
+"3547_IMG_4998.jpg",
+"3506_IMG_4957.jpg",
+"4545_IMG_6233.jpg",
+"4546_IMG_6234.jpg",
+"1711_IMG_2848.jpg",
+"2996_IMG_4447.jpg",
+"3541_IMG_4992.jpg",
+"4522_IMG_6210.jpg",
+"3010_IMG_4461.jpg",
+"3012_IMG_4463.jpg",
+"3462_IMG_4913.jpg",
+"4496_IMG_6184.jpg",
+"4495_IMG_6183.jpg",
+"1719_IMG_2856.jpg"
+]
+}

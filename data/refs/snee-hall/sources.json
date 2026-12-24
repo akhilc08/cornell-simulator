@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Snee-Hall-Cornell-University.jpg",
+  "title": "Snee Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Snee_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Snee_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Snee Hall, Cornell University",
+  "shows": "curved front from the west"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Snee-Hall-at-Cornell-University-Ithaca.jpg",
+  "title": "Snee Hall, at Cornell University, Ithaca.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Snee_Hall,_at_Cornell_University,_Ithaca.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Snee_Hall%2C_at_Cornell_University%2C_Ithaca.jpg",
+  "size": [
+   3000,
+   2294
+  ],
+  "year": null,
+  "about": "Snee Hall, Cornell University",
+  "shows": "south side from the corner of Hollister Drive"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-Snee-Hall.jpg",
+  "title": "Cornell University - Snee Hall.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Snee_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Cornell_University_-_Snee_Hall.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Snee Hall, Cornell University, Ithaca, New York",
+  "shows": "curved front, 2025"
+ }
+]

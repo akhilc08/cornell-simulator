@@ -1,0 +1,114 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Carpenter-Hall-Cornell-University.jpg",
+  "title": "Carpenter Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carpenter_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Carpenter_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Carpenter Hall, Cornell University Engineering.",
+  "shows": "northeast entrance corner"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Carpenter-Hall-02.jpg",
+  "title": "Cornell University - Carpenter Hall 02.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Carpenter_Hall_02.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Cornell_University_-_Carpenter_Hall_02.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Carpenter Hall, east elevation, Cornell University, Ithaca, New York",
+  "shows": "garden court"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-Carpenter-Hall-03.jpg",
+  "title": "Cornell University - Carpenter Hall 03.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Carpenter_Hall_03.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Cornell_University_-_Carpenter_Hall_03.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Carpenter Hall, east elevation, Cornell University, Ithaca, New York",
+  "shows": "garden court, second view"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-Carpenter-Hall-04.jpg",
+  "title": "Cornell University - Carpenter Hall 04.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Carpenter_Hall_04.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Cornell_University_-_Carpenter_Hall_04.jpg",
+  "size": [
+   5692,
+   3868
+  ],
+  "year": "2025",
+  "about": "Main entrance, Carpenter Hall, Cornell University, Ithaca, New York",
+  "shows": "open corner with stone piers, 2025, best"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Cornell-University-Hollister-and-Carpenter-Halls.jpg",
+  "title": "Cornell University - Hollister and Carpenter Halls.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Hollister_and_Carpenter_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cornell_University_-_Hollister_and_Carpenter_Halls.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Carpenter(left) and Hollister Halls, Cornell University, Ithaca, New York",
+  "shows": "link beside Hollister Hall"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-Carpenter-Hall-1958.jpg",
+  "title": "Cornell - Carpenter Hall (1958).jpg",
+  "author": "William Jubb, Syracuse (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Carpenter_Hall_(1958).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Cornell_-_Carpenter_Hall_%281958%29.jpg",
+  "size": [
+   3225,
+   2081
+  ],
+  "year": "1958",
+  "about": "Photomechanical print (postcard) : halftone, colored Divided back Printed by Dexter Press",
+  "shows": "1958 postcard, Campus Road side, whole length"
+ },
+ {
+  "n": 7,
+  "file": "photos/07_Cornell-Carpenter-Hall.jpg",
+  "title": "Cornell - Carpenter Hall.jpg",
+  "author": "Curt Teich & Co., Chicago (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Carpenter_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Cornell_-_Carpenter_Hall.jpg",
+  "size": [
+   2151,
+   1370
+  ],
+  "year": "1960",
+  "about": "Photomechanical print (postcard) Divided back Home to Engineering Administration and Library",
+  "shows": "1960 postcard, the same"
+ }
+]

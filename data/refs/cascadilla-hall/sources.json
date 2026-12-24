@@ -1,0 +1,82 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cascadilla-Hall-East-Facade-Cornell-University.jpg",
+  "title": "Cascadilla Hall East Facade, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascadilla_Hall_East_Facade,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Cascadilla_Hall_East_Facade%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2118
+  ],
+  "year": null,
+  "about": "Cascadilla Hall, East Facade, viewed from Schwartz Performing Arts Center. Cornell University, Ithaca, New York",
+  "shows": "east end, 2018, straight on, best"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cascadilla-Hall-Cornell-University.jpg",
+  "title": "Cascadilla Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascadilla_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Cascadilla_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2276
+  ],
+  "year": null,
+  "about": "Cascadilla Hall, Cornell University",
+  "shows": "from the southwest"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Eddy-Gate-and-Cascadilla-Hall.jpg",
+  "title": "Eddy Gate and Cascadilla Hall.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eddy_Gate_and_Cascadilla_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Eddy_Gate_and_Cascadilla_Hall.jpg",
+  "size": [
+   3000,
+   2257
+  ],
+  "year": null,
+  "about": "Cornell University's Eddy Gate and Cascadilla Hall, Ithaca, New York",
+  "shows": "Eddy Street gate and west side"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cascadillahall.jpg",
+  "title": "Cascadillahall.jpg",
+  "author": "Cornell010  at  English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascadillahall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/Cascadillahall.jpg",
+  "size": [
+   1024,
+   768
+  ],
+  "year": "2007",
+  "about": "Picture of Cornell's Collegetown dorm, Cascadilla Hall",
+  "shows": "south side with oriel"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Cascadilla.jpg",
+  "title": "Cascadilla.jpg",
+  "author": "Cmagha",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascadilla.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Cascadilla.jpg",
+  "size": [
+   773,
+   745
+  ],
+  "year": "2010",
+  "about": "Cascadilla Place at Cornell University, about 1862.",
+  "shows": "1860s or 1870s, new, old low mansard with chimneys"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Emerson-Hall-Cornell-University.jpg",
+  "title": "Emerson Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emerson_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Emerson_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1496
+  ],
+  "year": null,
+  "about": "Emerson Hall, Cornell University, Ithaca, New York",
+  "shows": "entrance side from the lawn"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Emerson-Hall-tight-view-Cornell-University.jpg",
+  "title": "Emerson Hall tight view, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emerson_Hall_tight_view,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/Emerson_Hall_tight_view%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Emerson Hall, Cornell University, Ithaca, New York",
+  "shows": "corner with the name, overhang"
+ }
+]

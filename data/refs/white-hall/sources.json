@@ -1,0 +1,130 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-White-Hall-01.jpg",
+  "title": "Cornell University - White Hall 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_White_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Cornell_University_-_White_Hall_01.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "White Hall, from the Arts Quad, Cornell University, Ithaca, New York",
+  "shows": "east side (Arts Quad) from the northeast"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-White-Hall-1.jpg",
+  "title": "Cornell White Hall 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_White_Hall_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Cornell_White_Hall_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "White Hall at Cornell University.",
+  "shows": "west side, all of it, winter trees"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_CU-Places-White-Hall-West-Front-1.jpg",
+  "title": "CU Places White Hall West Front 1.jpg",
+  "author": "Cmagha  ( talk )",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:CU_Places_White_Hall_West_Front_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/CU_Places_White_Hall_West_Front_1.jpg",
+  "size": [
+   846,
+   1127
+  ],
+  "year": null,
+  "about": "West Front of White Hall, Cornell University",
+  "shows": "west centre door, black and white"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-White-Hall-doorway.jpg",
+  "title": "Cornell University - White Hall doorway.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_White_Hall_doorway.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Cornell_University_-_White_Hall_doorway.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Central doorway (from Arts Quad), Morrill Hall, Cornell University, Ithaca, New York",
+  "shows": "west centre door and stair, close"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Cornell-University-McGraw-Hall-and-White-Hall.jpg",
+  "title": "Cornell University - McGraw Hall and White Hall.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_McGraw_Hall_and_White_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Cornell_University_-_McGraw_Hall_and_White_Hall.jpg",
+  "size": [
+   4288,
+   2848
+  ],
+  "year": "2013",
+  "about": "McGraw Hall and White Hall, Cornell University, Ithaca, New York",
+  "shows": "gap between McGraw Hall (left) and White Hall's south end"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Ithaca-NY-03.jpg",
+  "title": "Ithaca, NY 03.jpg",
+  "author": "LBM1948",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ithaca,_NY_03.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Ithaca%2C_NY_03.jpg",
+  "size": [
+   6491,
+   2137
+  ],
+  "year": "2010",
+  "about": "Panoramic of Libe Slope from Herbert F. Jonhson Museum of Art. Cornell University, Ithaca, New York, United States",
+  "shows": "from the Johnson Museum, left White Hall, middle McGraw Hall"
+ },
+ {
+  "n": 7,
+  "file": "photos/07_Cornell-White-Hall.jpg",
+  "title": "Cornell---White-Hall.jpg",
+  "author": "Rotograph Company (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell---White-Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Cornell---White-Hall.jpg",
+  "size": [
+   3228,
+   2068
+  ],
+  "year": "1905",
+  "about": "Photomechanical print (postcard) : collotype Undivided back No. 5215 Printed in Germany",
+  "shows": "1905 postcard, east side"
+ },
+ {
+  "n": 8,
+  "file": "photos/08_Cornell-University-West-front-Morrill-McGraw-White-Halls.jpg",
+  "title": "Cornell University - West front Morrill, McGraw & White Halls.jpg",
+  "author": "The Corner Book Stores, Ithaca (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_West_front_Morrill,_McGraw_%26_White_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Cornell_University_-_West_front_Morrill%2C_McGraw_%26_White_Halls.jpg",
+  "size": [
+   1475,
+   952
+  ],
+  "year": "1910",
+  "about": "Photomechanical print (postcard) : collotype Divided back",
+  "shows": "1910 postcard, the three Stone Row buildings from the northwest"
+ }
+]

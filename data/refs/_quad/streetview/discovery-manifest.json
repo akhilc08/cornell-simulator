@@ -1,0 +1,585 @@
+{
+  "method": "Rendered Google Maps browser screenshots on existing AWS forge",
+  "size": [
+    1920,
+    1200
+  ],
+  "views": [
+    {
+      "file": "white-hall-from-west.jpg",
+      "requested": {
+        "name": "white-hall-from-west",
+        "building": "white-hall",
+        "lat": 42.4502544,
+        "lng": -76.4858281,
+        "heading": 90,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4502544,-76.4858281&heading=90&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4500689,-76.485855,3a,65y,90h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhdrCFQ!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvP34RpaiiIlCHPl5TARlU_P4U-cJe_vAX6cEdmEsvZDBVRvZqIDm5ShUer6PW_VT0ePu82851qParw04cqrhe1Yfupllq1SUyLwiqVi2_6tLHo0440c-txjYkK8M9n36lEzpMUh%3Dw900-h600-k-no-pi-8-ya90-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:30:14.416Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "white-hall-from-north.jpg",
+      "requested": {
+        "name": "white-hall-from-north",
+        "building": "white-hall",
+        "lat": 42.4506145,
+        "lng": -76.4854026,
+        "heading": 180,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4506145,-76.4854026&heading=180&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4506852,-76.4854003,3a,65y,180h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEotLI2wE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNT88bEoJpvuZI8GUo38mrdvek2YfHsV6z4aqPY2wp0qCrBmPJLwCvwFAE1MeOx7FzCMGRQPE0nY4nzEX6s0SaKFsTyBUL64s5yewZmyzd6CDtbkzm_CpG6YIqPRERJfkTdT8Qq_A%3Dw900-h600-k-no-pi-8-ya170-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:30:14.563Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nHerbert F. Johnson Museum of Art\n A Pesti\nApr 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nExpand\nImage capture: Apr 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "white-hall-from-south.jpg",
+      "requested": {
+        "name": "white-hall-from-south",
+        "building": "white-hall",
+        "lat": 42.4498943,
+        "lng": -76.4854026,
+        "heading": 0,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4498943,-76.4854026&heading=0&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4500171,-76.4852898,3a,65y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4hMnKRQ!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvP7FnIfJ_R4S3j7ZN13JP3Q_UPb-h7XWb30t-V3AaU9bQHhC-9dKV3_HaPGNMrEmOnSr-u-xZ9idFp6fwD4ZtAvwg9ieJY7PNJvYhMnRvOsLTx_ElHuCxlAZaFjdOcfAa-9x9Y%3Dw900-h600-k-no-pi-8-ya3-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:30:14.839Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "tjaden-hall-from-south.jpg",
+      "requested": {
+        "name": "tjaden-hall-from-south",
+        "building": "tjaden-hall",
+        "lat": 42.4505292,
+        "lng": -76.4853965,
+        "heading": 0,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4505292,-76.4853965&heading=0&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4506852,-76.4854003,3a,65y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEotLI2wE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNT88bEoJpvuZI8GUo38mrdvek2YfHsV6z4aqPY2wp0qCrBmPJLwCvwFAE1MeOx7FzCMGRQPE0nY4nzEX6s0SaKFsTyBUL64s5yewZmyzd6CDtbkzm_CpG6YIqPRERJfkTdT8Qq_A%3Dw900-h600-k-no-pi-8-ya350-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:30:41.448Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nHerbert F. Johnson Museum of Art\n A Pesti\nApr 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Apr 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "goldwin-smith-hall-from-south.jpg",
+      "requested": {
+        "name": "goldwin-smith-hall-from-south",
+        "building": "goldwin-smith-hall",
+        "lat": 42.4487217,
+        "lng": -76.4834388,
+        "heading": 0,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4487217,-76.4834388&heading=0&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4486098,-76.4834609,3a,65y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqje-pcA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOgMIn6Rv_lMOj9aXWFwIRteMoS63DX4wbxsVLmRMy9aenNok2EkH1C198XXGsUso5H5hL4Ouftt_9fB8b0ZetP_uHkhcJpTavWIM88hPfICtWm3Ma8lboUFXfpc5_cWRZYDCo%3Dw900-h600-k-no-pi-8-ya355-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:31:08.118Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Dustin Bordonaro\nMay 2020\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: May 2020Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "johnson-museum-from-north.jpg",
+      "requested": {
+        "name": "johnson-museum-from-north",
+        "building": "johnson-museum",
+        "lat": 42.4511446,
+        "lng": -76.486218,
+        "heading": 180,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4511446,-76.486218&heading=180&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,65y,180h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi-8-ya344-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:31:35.103Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "johnson-museum-from-south.jpg",
+      "requested": {
+        "name": "johnson-museum-from-south",
+        "building": "johnson-museum",
+        "lat": 42.4504244,
+        "lng": -76.486218,
+        "heading": 0,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4504244,-76.486218&heading=0&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4502466,-76.4862013,3a,65y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqhdrCwwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNkOWfrWKK7zoXbfvsLcCIcghdHrDTiMzSoNT85CPl5tMhDG0CZ62NHbh4aro9xkSchvLzHAXQ6USJ3CHuutXBOAMVRJlMFt5fayPdCtLKef752uLRtd89ebF9Phca_q4NYEGNJ9Q%3Dw900-h600-k-no-pi-8-ya9-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:31:43.476Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "stimson-hall-from-east.jpg",
+      "requested": {
+        "name": "stimson-hall-from-east",
+        "building": "stimson-hall",
+        "lat": 42.4477877,
+        "lng": -76.4829211,
+        "heading": 270,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4477877,-76.4829211&heading=270&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4477592,-76.4829606,3a,65y,270h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqw8q2HQ!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvP4qYqvIgv3BxKx3nS_qZ98fs8W_kgZVMjx4Bdiu3yMqfIwoU_0Qm1ZE9MrdG1rrrfwKpOfInOjWZHhNvhQ52dX2jiEBm97GHwR8Gt2ZL-xBYKyuYpXvgtRZZp5lOEFkPXNn74%3Dw900-h600-k-no-pi-8-ya17-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:31:44.233Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\t\nNo Street View imagery available here."
+    },
+    {
+      "file": "rand-hall-from-west.jpg",
+      "requested": {
+        "name": "rand-hall-from-west",
+        "building": "rand-hall",
+        "lat": 42.4512111,
+        "lng": -76.4833565,
+        "heading": 90,
+        "fov": 65,
+        "pitch": 8
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4512111,-76.4833565&heading=90&pitch=8&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4511466,-76.4834634,3a,65y,90h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDqy-TfjwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvP5EoIxvSFizq_DtQNa9bbWjrBaTw2ds0rsH0hqs2-qWPRyatfTHSy2TxW_ham4ZbdWVc-yydcPrBro2kFZj5bX6ML5GBTfeGLteaXuddoK60e7DwnjLSV9bkfVMem6o5cCiyldag%3Dw900-h600-k-no-pi-8-ya120-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:32:10.590Z",
+      "visibleText": "No Street View imagery available here.\n\ue5cd\nSearch Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Jordan Berta\nApr 2020\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Apr 2020Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here."
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "mcgraw-hall-from-west",
+      "building": "mcgraw-hall",
+      "lat": 42.449445,
+      "lng": -76.4857948,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.449445,-76.4857948&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "mcgraw-hall-from-north",
+      "building": "mcgraw-hall",
+      "lat": 42.4498051,
+      "lng": -76.4853693,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4498051,-76.4853693&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "mcgraw-hall-from-east",
+      "building": "mcgraw-hall",
+      "lat": 42.449445,
+      "lng": -76.4849437,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.449445,-76.4849437&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "morrill-hall-from-west",
+      "building": "morrill-hall",
+      "lat": 42.4486385,
+      "lng": -76.4857407,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4486385,-76.4857407&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "mcgraw-hall-from-south",
+      "building": "mcgraw-hall",
+      "lat": 42.4490849,
+      "lng": -76.4853693,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4490849,-76.4853693&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "morrill-hall-from-east",
+      "building": "morrill-hall",
+      "lat": 42.4486385,
+      "lng": -76.4848896,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4486385,-76.4848896&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "morrill-hall-from-south",
+      "building": "morrill-hall",
+      "lat": 42.4482784,
+      "lng": -76.4853152,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4482784,-76.4853152&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "white-hall-from-east",
+      "building": "white-hall",
+      "lat": 42.4502544,
+      "lng": -76.484977,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4502544,-76.484977&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "morrill-hall-from-north",
+      "building": "morrill-hall",
+      "lat": 42.4489986,
+      "lng": -76.4853152,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4489986,-76.4853152&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "sibley-hall-from-east",
+      "building": "sibley-hall",
+      "lat": 42.4509169,
+      "lng": -76.4836338,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4509169,-76.4836338&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "sibley-hall-from-west",
+      "building": "sibley-hall",
+      "lat": 42.4509169,
+      "lng": -76.4844849,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4509169,-76.4844849&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "sibley-hall-from-north",
+      "building": "sibley-hall",
+      "lat": 42.451277,
+      "lng": -76.4840594,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.451277,-76.4840594&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "sibley-hall-from-south",
+      "building": "sibley-hall",
+      "lat": 42.4505568,
+      "lng": -76.4840594,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4505568,-76.4840594&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "tjaden-hall-from-east",
+      "building": "tjaden-hall",
+      "lat": 42.4508893,
+      "lng": -76.484971,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4508893,-76.484971&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "tjaden-hall-from-west",
+      "building": "tjaden-hall",
+      "lat": 42.4508893,
+      "lng": -76.485822,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4508893,-76.485822&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "tjaden-hall-from-north",
+      "building": "tjaden-hall",
+      "lat": 42.4512494,
+      "lng": -76.4853965,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4512494,-76.4853965&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "lincoln-hall-from-east",
+      "building": "lincoln-hall",
+      "lat": 42.4501793,
+      "lng": -76.4830628,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4501793,-76.4830628&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "lincoln-hall-from-west",
+      "building": "lincoln-hall",
+      "lat": 42.4501793,
+      "lng": -76.4839138,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4501793,-76.4839138&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "lincoln-hall-from-north",
+      "building": "lincoln-hall",
+      "lat": 42.4505394,
+      "lng": -76.4834883,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4505394,-76.4834883&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "lincoln-hall-from-south",
+      "building": "lincoln-hall",
+      "lat": 42.4498192,
+      "lng": -76.4834883,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4498192,-76.4834883&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "goldwin-smith-hall-from-east",
+      "building": "goldwin-smith-hall",
+      "lat": 42.4490818,
+      "lng": -76.4830133,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4490818,-76.4830133&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "goldwin-smith-hall-from-west",
+      "building": "goldwin-smith-hall",
+      "lat": 42.4490818,
+      "lng": -76.4838643,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4490818,-76.4838643&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "goldwin-smith-hall-from-north",
+      "building": "goldwin-smith-hall",
+      "lat": 42.4494419,
+      "lng": -76.4834388,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494419,-76.4834388&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "uris-library-from-east",
+      "building": "uris-library",
+      "lat": 42.4477318,
+      "lng": -76.4848977,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4477318,-76.4848977&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "uris-library-from-west",
+      "building": "uris-library",
+      "lat": 42.4477318,
+      "lng": -76.4857487,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4477318,-76.4857487&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "uris-library-from-north",
+      "building": "uris-library",
+      "lat": 42.4480919,
+      "lng": -76.4853232,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4480919,-76.4853232&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "uris-library-from-south",
+      "building": "uris-library",
+      "lat": 42.4473717,
+      "lng": -76.4853232,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4473717,-76.4853232&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "olin-library-from-east",
+      "building": "olin-library",
+      "lat": 42.4478481,
+      "lng": -76.4838063,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4478481,-76.4838063&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "olin-library-from-west",
+      "building": "olin-library",
+      "lat": 42.4478481,
+      "lng": -76.4846574,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4478481,-76.4846574&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "olin-library-from-north",
+      "building": "olin-library",
+      "lat": 42.4482082,
+      "lng": -76.4842319,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4482082,-76.4842319&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "olin-library-from-south",
+      "building": "olin-library",
+      "lat": 42.447488,
+      "lng": -76.4842319,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.447488,-76.4842319&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "johnson-museum-from-east",
+      "building": "johnson-museum",
+      "lat": 42.4507845,
+      "lng": -76.4857925,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4507845,-76.4857925&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "johnson-museum-from-west",
+      "building": "johnson-museum",
+      "lat": 42.4507845,
+      "lng": -76.4866435,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4507845,-76.4866435&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "stimson-hall-from-west",
+      "building": "stimson-hall",
+      "lat": 42.4477877,
+      "lng": -76.4837722,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4477877,-76.4837722&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "stimson-hall-from-north",
+      "building": "stimson-hall",
+      "lat": 42.4481478,
+      "lng": -76.4833467,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4481478,-76.4833467&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "stimson-hall-from-south",
+      "building": "stimson-hall",
+      "lat": 42.4474276,
+      "lng": -76.4833467,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4474276,-76.4833467&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "milstein-hall-from-east",
+      "building": "milstein-hall",
+      "lat": 42.4511975,
+      "lng": -76.4831011,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4511975,-76.4831011&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "milstein-hall-from-west",
+      "building": "milstein-hall",
+      "lat": 42.4511975,
+      "lng": -76.4839521,
+      "heading": 90,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4511975,-76.4839521&heading=90&pitch=8&fov=65"
+    },
+    {
+      "name": "milstein-hall-from-north",
+      "building": "milstein-hall",
+      "lat": 42.4515576,
+      "lng": -76.4835266,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4515576,-76.4835266&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "milstein-hall-from-south",
+      "building": "milstein-hall",
+      "lat": 42.4508374,
+      "lng": -76.4835266,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4508374,-76.4835266&heading=0&pitch=8&fov=65"
+    },
+    {
+      "name": "rand-hall-from-east",
+      "building": "rand-hall",
+      "lat": 42.4512111,
+      "lng": -76.4825054,
+      "heading": 270,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4512111,-76.4825054&heading=270&pitch=8&fov=65"
+    },
+    {
+      "name": "rand-hall-from-north",
+      "building": "rand-hall",
+      "lat": 42.4515712,
+      "lng": -76.482931,
+      "heading": 180,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4515712,-76.482931&heading=180&pitch=8&fov=65"
+    },
+    {
+      "name": "rand-hall-from-south",
+      "building": "rand-hall",
+      "lat": 42.450851,
+      "lng": -76.482931,
+      "heading": 0,
+      "fov": 65,
+      "pitch": 8,
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.450851,-76.482931&heading=0&pitch=8&fov=65"
+    }
+  ]
+}

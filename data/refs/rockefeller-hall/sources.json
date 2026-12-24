@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Rockefeller-Hall.jpg",
+  "title": "Cornell Rockefeller Hall.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Rockefeller_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Cornell_Rockefeller_Hall.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Rockefeller Hall at Cornell University.",
+  "shows": "west side near the entrance, close"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Rockefeller-Hall-at-Cornell-University.jpg",
+  "title": "Rockefeller Hall at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rockefeller_Hall_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Rockefeller_Hall_at_Cornell_University.jpg",
+  "size": [
+   1031,
+   791
+  ],
+  "year": "2011",
+  "about": "A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "west front from the path, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Brick-building-on-campus-at-Cornell-University.jpg",
+  "title": "Brick building on campus at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brick_building_on_campus_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Brick_building_on_campus_at_Cornell_University.jpg",
+  "size": [
+   864,
+   648
+  ],
+  "year": "2011",
+  "about": "Brick building. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "corner, eaves and window types"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Rockefeller-Hall-at-Cornell-University-cropped.jpg",
+  "title": "Rockefeller Hall at Cornell University (cropped).jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rockefeller_Hall_at_Cornell_University_(cropped).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Rockefeller_Hall_at_Cornell_University_%28cropped%29.jpg",
+  "size": [
+   1026,
+   473
+  ],
+  "year": "2011",
+  "about": "A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "crop of 02"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Rockefeller-Hall-Cornell.jpg",
+  "title": "Rockefeller Hall - Cornell.jpg",
+  "author": "The Leighton & Valentine Co., New York City (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rockefeller_Hall_-_Cornell.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Rockefeller_Hall_-_Cornell.jpg",
+  "size": [
+   3269,
+   2058
+  ],
+  "year": "1909",
+  "about": "Photomechanical print (postcard) Divided back Printed by The Leighton & Valentine Co., NYC",
+  "shows": "1909 postcard, colours of brick and stone"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_PSM-V69-D094-Rockefeller-hall-physical-laboratory-of-cornell.jpg",
+  "title": "PSM V69 D094 Rockefeller hall physical laboratory of cornell university.png",
+  "author": "Unknown author Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PSM_V69_D094_Rockefeller_hall_physical_laboratory_of_cornell_university.png",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/39/PSM_V69_D094_Rockefeller_hall_physical_laboratory_of_cornell_university.png",
+  "size": [
+   2918,
+   1476
+  ],
+  "year": "1906",
+  "about": "Rockefeller hall physical laboratory of Cornell university",
+  "shows": "1906 drawing of the whole front"
+ }
+]

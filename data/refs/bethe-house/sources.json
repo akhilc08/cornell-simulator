@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Hans-Bethe-House-Cornell-University.jpg",
+  "title": "Hans Bethe House, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hans_Bethe_House,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Hans_Bethe_House%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2224
+  ],
+  "year": null,
+  "about": "Hans Bethe House, Cornell University, Ithaca, New York",
+  "shows": "north bar from the slope with gateway"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-Hans-Bethe-House-March09-1.jpg",
+  "title": "Cornell Hans Bethe House March09 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Hans_Bethe_House_March09_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Cornell_Hans_Bethe_House_March09_1.jpg",
+  "size": [
+   3648,
+   2736
+  ],
+  "year": "2009",
+  "about": "Hans Bethe House at Cornell University",
+  "shows": "south bar and entrance from the car park, grey stone foot"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Hans-Bethe-House-March09-2.jpg",
+  "title": "Cornell Hans Bethe House March09 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Hans_Bethe_House_March09_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Cornell_Hans_Bethe_House_March09_2.jpg",
+  "size": [
+   3648,
+   2736
+  ],
+  "year": "2009",
+  "about": "Hans Bethe House at Cornell University",
+  "shows": "court: gateway, glass stair and dining hall, best"
+ }
+]

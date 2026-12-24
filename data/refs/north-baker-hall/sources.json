@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Baker-Court-01.jpg",
+  "title": "Cornell - Baker Court 01.jpg",
+  "author": "Published by Curt Teich & Co. for Mayers Smoke Shop, Ithaca, New York",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Baker_Court_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Cornell_-_Baker_Court_01.jpg",
+  "size": [
+   3294,
+   2090
+  ],
+  "year": "1935",
+  "about": "Photomechanical print (postcard) : halftone, colored Divided back",
+  "shows": "1935, Baker Court looking up to the tower, north and south halls either side"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Baker-Court.jpg",
+  "title": "Cornell University - Baker Court.jpg",
+  "author": "Published for The Student Supply Store, Ithaca by The Albertype Co., Brooklyn",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Baker_Court.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Cornell_University_-_Baker_Court.jpg",
+  "size": [
+   1475,
+   928
+  ],
+  "year": "1923",
+  "about": "Photomechanical print (postcard) : albertype, hand colored Divided back",
+  "shows": "1923, street side with Baker Tower"
+ }
+]

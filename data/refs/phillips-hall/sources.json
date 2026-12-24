@@ -1,0 +1,114 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-Phillips-Hall-01.jpg",
+  "title": "Cornell University - Phillips Hall 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Phillips_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Cornell_University_-_Phillips_Hall_01.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Phillips Hall, Cornell University, Ithaca, New York",
+  "shows": "east arm, north side, 2025, construction fence"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Phillips-Hall.jpg",
+  "title": "Cornell University - Phillips Hall.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Phillips_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cornell_University_-_Phillips_Hall.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Phillips Hall, near loading dock,Cornell University, Ithaca, New York",
+  "shows": "south part, stone"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-Upson-and-Phillips-Halls.jpg",
+  "title": "Cornell University - Upson and Phillips Halls.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Upson_and_Phillips_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Cornell_University_-_Upson_and_Phillips_Halls.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Upson Hall (at left) and Phillips Hall (at right), Cornell University, Ithaca, New York",
+  "shows": "Upson left, Phillips yard right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Phillips-Hall-Cornell-University.jpg",
+  "title": "Phillips Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phillips_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Phillips_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Phillips Hall, Cornell University. Perkins+Will. What's notable about this photo is that it represents a postwar style in which all of the Engineering Quadrangle buildings were constructed. They are being renovated one after another to a mo",
+  "shows": "north and east sides, 2018, best"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Phillips-Hall-and-car-and-students-at-Cornell-University.jpg",
+  "title": "Phillips Hall and car and students at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phillips_Hall_and_car_and_students_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Phillips_Hall_and_car_and_students_at_Cornell_University.jpg",
+  "size": [
+   1296,
+   972
+  ],
+  "year": "2011",
+  "about": "Phillips Hall. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "Campus Road end, 2011, Duffield behind"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-Phillips-Hall-1955.jpg",
+  "title": "Cornell - Phillips Hall 1955.jpg",
+  "author": "William Jubb Co., Syracuse, New York (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Phillips_Hall_1955.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Cornell_-_Phillips_Hall_1955.jpg",
+  "size": [
+   1553,
+   977
+  ],
+  "year": "1957",
+  "about": "Photomechanical print (postcard) : halftone. colored Divided back No. 4710B Printed by Dexter Press",
+  "shows": "1957 postcard, bays and colours"
+ },
+ {
+  "n": 7,
+  "file": "photos/07_Cornell-Phillips-Hall.jpg",
+  "title": "Cornell - Phillips Hall.jpg",
+  "author": "Curt Teich & Co., Chicago (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Phillips_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Cornell_-_Phillips_Hall.jpg",
+  "size": [
+   3227,
+   2045
+  ],
+  "year": "1959",
+  "about": "Photomechanical print (postcard) : halftone. colored Divided back This side of the building is no longer visible due to Duffield Hall.",
+  "shows": "1959 postcard from the northeast"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Warren-Hall-Cornell-University.jpg",
+  "title": "Warren Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Warren_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1896
+  ],
+  "year": null,
+  "about": "Warren Hall, Cornell University, Ithaca, New York",
+  "shows": "west end and south front from the southwest"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Warren-Hall-Cornell-University-b.jpg",
+  "title": "Warren Hall Cornell University.jpg",
+  "author": "Hstoops",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Hall_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/Warren_Hall_Cornell_University.jpg",
+  "size": [
+   6720,
+   4480
+  ],
+  "year": "2023",
+  "about": "Warren Hall Cornell University",
+  "shows": "centre of the south front straight on, autumn 2023, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Warren-Hall-1.jpg",
+  "title": "Cornell Warren Hall 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Warren_Hall_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Cornell_Warren_Hall_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Warren Hall at Cornell University",
+  "shows": "west end, winter"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-Warren-Hall-2.jpg",
+  "title": "Cornell Warren Hall 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Warren_Hall_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Cornell_Warren_Hall_2.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Warren Hall at Cornell University.",
+  "shows": "centre and west part, winter, details clear"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Cornell-University-Warren-Hall.jpg",
+  "title": "Cornell University - Warren Hall.jpg",
+  "author": "Bob Wyer Photocards",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Warren_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Cornell_University_-_Warren_Hall.jpg",
+  "size": [
+   1537,
+   996
+  ],
+  "year": "1949",
+  "about": "Photographic print (postcard) Divided back No. 39",
+  "shows": "1949, whole centre"
+ }
+]

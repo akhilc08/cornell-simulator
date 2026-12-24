@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Statler-Hotel-Cornell-University.jpg",
+  "title": "Statler Hotel, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statler_Hotel,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Statler_Hotel%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2452
+  ],
+  "year": "2018",
+  "about": "Entrance to Statler Hotel on Statler Drive. Uris Hall slightly visible at far right. Cornell University, Ithaca, NY",
+  "shows": "east side and entrance circle"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Uris-Hall-and-Statler-Hotel.jpg",
+  "title": "Cornell University - Uris Hall and Statler Hotel.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Uris_Hall_and_Statler_Hotel.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Cornell_University_-_Uris_Hall_and_Statler_Hotel.jpg",
+  "size": [
+   3470,
+   2747
+  ],
+  "year": "2015",
+  "about": "Uris Hall and Statler Hotel, Cornell University, Ithaca, New York",
+  "shows": "Uris Hall in front, hotel behind, from East Avenue"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Statue-and-students-and-grass-and-building-at-Cornell-Univer.jpg",
+  "title": "Statue and students and grass and building at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_and_students_and_grass_and_building_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Statue_and_students_and_grass_and_building_at_Cornell_University.jpg",
+  "size": [
+   1063,
+   839
+  ],
+  "year": "2011",
+  "about": "Statue Herakles in Ithaka, and side entrance of Statler Hotel. A photo of a campus scene from Cornell University (correct photo date => April 9, 2012).",
+  "shows": "northwest entrance arch with the Herakles statue"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_StatlerHotel.jpg",
+  "title": "StatlerHotel.jpg",
+  "author": "The original uploader was  Cornell010  at  English Wikipedia .",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:StatlerHotel.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/StatlerHotel.jpg",
+  "size": [
+   460,
+   280
+  ],
+  "year": "2007",
+  "about": "Picture of the Statler Hotel Friend",
+  "shows": "west side from above, whole block, best"
+ }
+]

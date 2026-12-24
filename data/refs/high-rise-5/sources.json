@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-High-Rise-5.jpg",
+  "title": "Cornell University - High Rise 5.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_High_Rise_5.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Cornell_University_-_High_Rise_5.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "High Rise 5, North Campus, Cornell University, Ithaca, New York",
+  "shows": "from the path, 2025"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_High-Rise-Five-Cornell-University.jpg",
+  "title": "High Rise Five, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:High_Rise_Five,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/High_Rise_Five%2C_Cornell_University.jpg",
+  "size": [
+   2250,
+   3000
+  ],
+  "year": "2018",
+  "about": "High Rise Five, Cornell University dorm on North Campus",
+  "shows": "entrance side, 2018"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_High-Rise-Five-Cornell.jpg",
+  "title": "High Rise Five, Cornell.jpg",
+  "author": "Cornellrockey",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:High_Rise_Five,_Cornell.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fe/High_Rise_Five%2C_Cornell.jpg",
+  "size": [
+   3072,
+   4080
+  ],
+  "year": "2024",
+  "about": "High Rise Five, Cornell University, Ithaca, New York, USA",
+  "shows": "whole side straight on, 2024, best"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-George-Jameson-Hall-01.jpg",
+  "title": "Cornell University - George Jameson Hall 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_George_Jameson_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cornell_University_-_George_Jameson_Hall_01.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "George Jameson Hall, North Campus, Cornell University, Ithaca, New York",
+  "shows": "George Jameson Hall, the sister tower"
+ }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "building": "uris-library",
+    "lat": 42.4476403,
+    "lng": -76.4859372,
+    "heading": 0,
+    "pitch": -5,
+    "fov": 45,
+    "side": "west-bay-glazing-base"
+  },
+  {
+    "building": "uris-library",
+    "lat": 42.4476403,
+    "lng": -76.4859372,
+    "heading": 0,
+    "pitch": 25,
+    "fov": 65,
+    "side": "west-wall-roofline"
+  },
+  {
+    "building": "uris-library",
+    "lat": 42.4476403,
+    "lng": -76.4859372,
+    "heading": 330,
+    "pitch": 20,
+    "fov": 55,
+    "side": "west-turrets-and-wall"
+  }
+]

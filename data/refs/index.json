@@ -1,0 +1,3410 @@
+[
+ {
+  "slug": "mcgraw-tower",
+  "name": "McGraw Tower",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w310881323"
+  ],
+  "centre": [
+   0.21,
+   0.03
+  ],
+  "area": 59.02,
+  "origin": [
+   0.21,
+   0.03,
+   243.91
+  ],
+  "rotation": -89.14,
+  "rotation_fit": null,
+  "size": [
+   7.81,
+   7.56
+  ],
+  "top_above_ground": 50.37,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 1.0,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "uris-library",
+  "name": "Uris Library",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w321746495"
+  ],
+  "centre": [
+   -22.43,
+   17.28
+  ],
+  "area": 1767.93,
+  "origin": [
+   -22.43,
+   17.28,
+   242.25
+  ],
+  "rotation": 1.1,
+  "rotation_fit": 2.22,
+  "size": [
+   53.97,
+   48.77
+  ],
+  "top_above_ground": 42.51,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "morrill-hall",
+  "name": "Morrill Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w117968308"
+  ],
+  "centre": [
+   -21.77,
+   117.99
+  ],
+  "area": 786.43,
+  "origin": [
+   -21.77,
+   117.99,
+   242.11
+  ],
+  "rotation": -88.17,
+  "rotation_fit": -87.61,
+  "size": [
+   50.81,
+   16.72
+  ],
+  "top_above_ground": 21.47,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.95,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "mcgraw-hall",
+  "name": "McGraw Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w155290562"
+  ],
+  "centre": [
+   -26.22,
+   207.58
+  ],
+  "area": 1100.09,
+  "origin": [
+   -26.22,
+   207.58,
+   243.35
+  ],
+  "rotation": -88.17,
+  "rotation_fit": -87.72,
+  "size": [
+   61.38,
+   27.56
+  ],
+  "top_above_ground": 39.59,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.69,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "white-hall",
+  "name": "White Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w155290560"
+  ],
+  "centre": [
+   -28.96,
+   297.49
+  ],
+  "area": 781.08,
+  "origin": [
+   -28.96,
+   297.49,
+   242.35
+  ],
+  "rotation": -87.37,
+  "rotation_fit": -87.71,
+  "size": [
+   50.76,
+   15.95
+  ],
+  "top_above_ground": 21.96,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 8,
+  "facts": true
+ },
+ {
+  "slug": "tjaden-hall",
+  "name": "Olive Tjaden Hall",
+  "group": "arts-quad",
+  "importance": 2,
+  "osm": [
+   "w35068418"
+  ],
+  "centre": [
+   -28.46,
+   368.01
+  ],
+  "area": 743.34,
+  "origin": [
+   -28.46,
+   368.01,
+   245.81
+  ],
+  "rotation": 2.3,
+  "rotation_fit": 2.49,
+  "size": [
+   40.76,
+   24.2
+  ],
+  "top_above_ground": 27.67,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.66,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "sibley-hall",
+  "name": "Sibley Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w155288339"
+  ],
+  "centre": [
+   81.52,
+   371.08
+  ],
+  "area": 2139.06,
+  "origin": [
+   81.52,
+   371.08,
+   246.19
+  ],
+  "rotation": 2.35,
+  "rotation_fit": 2.36,
+  "size": [
+   126.16,
+   26.14
+  ],
+  "top_above_ground": 27.87,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.89,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "rand-hall",
+  "name": "Rand Hall",
+  "group": "arts-quad",
+  "importance": 2,
+  "osm": [
+   "w155290563"
+  ],
+  "centre": [
+   174.33,
+   403.76
+  ],
+  "area": 961.5,
+  "origin": [
+   174.33,
+   403.76,
+   247.52
+  ],
+  "rotation": 1.86,
+  "rotation_fit": 2.42,
+  "size": [
+   52.36,
+   25.56
+  ],
+  "top_above_ground": 19.47,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 9,
+  "facts": true
+ },
+ {
+  "slug": "milstein-hall",
+  "name": "Milstein Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w311206871"
+  ],
+  "centre": [
+   125.34,
+   402.25
+  ],
+  "area": 2458.33,
+  "origin": [
+   125.34,
+   402.25,
+   246.83
+  ],
+  "rotation": 2.36,
+  "rotation_fit": null,
+  "size": [
+   61.42,
+   58.76
+  ],
+  "top_above_ground": 15.62,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "lincoln-hall",
+  "name": "Lincoln Hall",
+  "group": "arts-quad",
+  "importance": 2,
+  "osm": [
+   "w200984208"
+  ],
+  "centre": [
+   128.49,
+   289.15
+  ],
+  "area": 2211.59,
+  "origin": [
+   128.49,
+   289.15,
+   247.96
+  ],
+  "rotation": -87.95,
+  "rotation_fit": -87.64,
+  "size": [
+   61.36,
+   49.84
+  ],
+  "top_above_ground": 22.06,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.88,
+  "photos": 11,
+  "facts": true
+ },
+ {
+  "slug": "goldwin-smith-hall",
+  "name": "Goldwin Smith Hall",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w107869114"
+  ],
+  "centre": [
+   132.56,
+   167.24
+  ],
+  "area": 3847.06,
+  "origin": [
+   132.56,
+   167.24,
+   247.35
+  ],
+  "rotation": -87.24,
+  "rotation_fit": -87.84,
+  "size": [
+   122.35,
+   53.81
+  ],
+  "top_above_ground": 18.56,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.88,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "klarman-hall",
+  "name": "Klarman Hall",
+  "group": "arts-quad",
+  "importance": 2,
+  "osm": [
+   "w321748525"
+  ],
+  "centre": [
+   157.69,
+   168.06
+  ],
+  "area": 2454.84,
+  "origin": [
+   157.69,
+   168.06,
+   252.15
+  ],
+  "rotation": -87.37,
+  "rotation_fit": -87.81,
+  "size": [
+   111.06,
+   36.14
+  ],
+  "top_above_ground": 11.41,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.52,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "stimson-hall",
+  "name": "Stimson Hall",
+  "group": "arts-quad",
+  "importance": 2,
+  "osm": [
+   "w200984984"
+  ],
+  "centre": [
+   140.14,
+   23.49
+  ],
+  "area": 1160.04,
+  "origin": [
+   140.14,
+   23.49,
+   252.06
+  ],
+  "rotation": 1.37,
+  "rotation_fit": 2.45,
+  "size": [
+   48.16,
+   29.36
+  ],
+  "top_above_ground": 19.09,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.82,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "olin-library",
+  "name": "Olin Library",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "w155290561"
+  ],
+  "centre": [
+   67.33,
+   30.2
+  ],
+  "area": 4325.94,
+  "origin": [
+   67.33,
+   30.2,
+   244.95
+  ],
+  "rotation": 1.9,
+  "rotation_fit": 2.17,
+  "size": [
+   83.32,
+   55.05
+  ],
+  "top_above_ground": 26.21,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "johnson-museum",
+  "name": "Herbert F. Johnson Museum of Art",
+  "group": "arts-quad",
+  "importance": 1,
+  "osm": [
+   "r6057417"
+  ],
+  "centre": [
+   -96.03,
+   356.37
+  ],
+  "area": 936.49,
+  "origin": [
+   -96.03,
+   356.37,
+   243.07
+  ],
+  "rotation": -87.51,
+  "rotation_fit": -87.74,
+  "size": [
+   64.63,
+   21.47
+  ],
+  "top_above_ground": 34.19,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "sage-chapel",
+  "name": "Sage Chapel",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "r5670295"
+  ],
+  "centre": [
+   50.94,
+   -38.49
+  ],
+  "area": 994.01,
+  "origin": [
+   50.94,
+   -38.49,
+   244.6
+  ],
+  "rotation": 2.01,
+  "rotation_fit": 2.44,
+  "size": [
+   49.06,
+   32.91
+  ],
+  "top_above_ground": 15.07,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.8,
+  "photos": 24,
+  "facts": true
+ },
+ {
+  "slug": "barnes-hall",
+  "name": "Barnes Hall",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w310881322"
+  ],
+  "centre": [
+   57.32,
+   -128.46
+  ],
+  "area": 629.98,
+  "origin": [
+   57.32,
+   -128.46,
+   241.09
+  ],
+  "rotation": 3.15,
+  "rotation_fit": null,
+  "size": [
+   35.52,
+   22.19
+  ],
+  "top_above_ground": 27.53,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.58,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "cornell-store",
+  "name": "The Cornell Store",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w199734708"
+  ],
+  "centre": [
+   67.59,
+   -93.95
+  ],
+  "area": 2722.84,
+  "origin": [
+   67.59,
+   -93.95,
+   246.31
+  ],
+  "rotation": 1.9,
+  "rotation_fit": null,
+  "size": [
+   72.03,
+   38.29
+  ],
+  "top_above_ground": 10.08,
+  "footprint_source": "osm",
+  "lidar_cover": 0.07,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "willard-straight-hall",
+  "name": "Willard Straight Hall",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w310881325"
+  ],
+  "centre": [
+   -46.89,
+   -111.24
+  ],
+  "area": 2418.22,
+  "origin": [
+   -46.89,
+   -111.24,
+   229.71
+  ],
+  "rotation": -87.11,
+  "rotation_fit": -87.72,
+  "size": [
+   65.76,
+   56.16
+  ],
+  "top_above_ground": 29.81,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.68,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "day-hall",
+  "name": "Day Hall",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "r7814453"
+  ],
+  "centre": [
+   143.28,
+   -43.74
+  ],
+  "area": 1994.25,
+  "origin": [
+   143.28,
+   -43.74,
+   248.77
+  ],
+  "rotation": -87.48,
+  "rotation_fit": -87.59,
+  "size": [
+   52.56,
+   50.72
+  ],
+  "top_above_ground": 20.26,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.97,
+  "photos": 9,
+  "facts": true
+ },
+ {
+  "slug": "sage-hall",
+  "name": "Sage Hall",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w310881940"
+  ],
+  "centre": [
+   149.94,
+   -184.63
+  ],
+  "area": 3418.71,
+  "origin": [
+   149.94,
+   -184.63,
+   245.95
+  ],
+  "rotation": 2.37,
+  "rotation_fit": 2.11,
+  "size": [
+   66.98,
+   66.63
+  ],
+  "top_above_ground": 37.22,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "statler-hotel",
+  "name": "Statler Hotel",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w321746408"
+  ],
+  "centre": [
+   233.09,
+   -130.18
+  ],
+  "area": 2353.97,
+  "origin": [
+   233.09,
+   -130.18,
+   249.17
+  ],
+  "rotation": -88.02,
+  "rotation_fit": null,
+  "size": [
+   78.77,
+   41.72
+  ],
+  "top_above_ground": 35.77,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.82,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "statler-hall",
+  "name": "Statler Hall",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w321746407"
+  ],
+  "centre": [
+   244.24,
+   -211.5
+  ],
+  "area": 4246.82,
+  "origin": [
+   244.24,
+   -211.5,
+   249.52
+  ],
+  "rotation": -88.03,
+  "rotation_fit": -87.5,
+  "size": [
+   105.13,
+   59.56
+  ],
+  "top_above_ground": 26.83,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.64,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "ives-hall",
+  "name": "Ives Hall",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w116672336",
+   "w978233642",
+   "w1133976829",
+   "w1133976830"
+  ],
+  "centre": [
+   352.06,
+   -60.57
+  ],
+  "area": 7245.19,
+  "origin": [
+   352.06,
+   -60.57,
+   254.93
+  ],
+  "rotation": 0.07,
+  "rotation_fit": 0.26,
+  "size": [
+   143.65,
+   103.52
+  ],
+  "top_above_ground": 29.43,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.87,
+  "photos": 11,
+  "facts": true
+ },
+ {
+  "slug": "uris-hall",
+  "name": "Uris Hall",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w107457278"
+  ],
+  "centre": [
+   233.13,
+   -43.25
+  ],
+  "area": 2586.86,
+  "origin": [
+   233.13,
+   -43.25,
+   250.54
+  ],
+  "rotation": -87.63,
+  "rotation_fit": -87.7,
+  "size": [
+   51.17,
+   50.87
+  ],
+  "top_above_ground": 22.64,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.85,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "ad-white-house",
+  "name": "Andrew Dickson White House",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w107869106"
+  ],
+  "centre": [
+   257.81,
+   75.05
+  ],
+  "area": 565.52,
+  "origin": [
+   257.81,
+   75.05,
+   262.24
+  ],
+  "rotation": -87.71,
+  "rotation_fit": -84.89,
+  "size": [
+   41.5,
+   25.19
+  ],
+  "top_above_ground": 16.51,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.59,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "big-red-barn",
+  "name": "Big Red Barn",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w107869176"
+  ],
+  "centre": [
+   333.27,
+   98.39
+  ],
+  "area": 348.33,
+  "origin": [
+   333.27,
+   98.39,
+   263.91
+  ],
+  "rotation": 4.53,
+  "rotation_fit": 4.59,
+  "size": [
+   26.1,
+   21.05
+  ],
+  "top_above_ground": 15.95,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.88,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "rockefeller-hall",
+  "name": "Rockefeller Hall",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w107384398"
+  ],
+  "centre": [
+   265.72,
+   170.53
+  ],
+  "area": 2827.83,
+  "origin": [
+   265.72,
+   170.53,
+   259.74
+  ],
+  "rotation": -87.68,
+  "rotation_fit": -87.76,
+  "size": [
+   84.89,
+   51.37
+  ],
+  "top_above_ground": 22.79,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.93,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "clark-hall",
+  "name": "Clark Hall",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "r14955736"
+  ],
+  "centre": [
+   321.68,
+   244.79
+  ],
+  "area": 3751.6,
+  "origin": [
+   321.68,
+   244.79,
+   260.36
+  ],
+  "rotation": -87.84,
+  "rotation_fit": -87.74,
+  "size": [
+   99.16,
+   54.16
+  ],
+  "top_above_ground": 32.98,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.77,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "physical-sciences-building",
+  "name": "Physical Sciences Building",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w107869120"
+  ],
+  "centre": [
+   268.47,
+   250.89
+  ],
+  "area": 2336.7,
+  "origin": [
+   268.47,
+   250.89,
+   259.29
+  ],
+  "rotation": 2.26,
+  "rotation_fit": 1.72,
+  "size": [
+   55.28,
+   45.36
+  ],
+  "top_above_ground": 36.65,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 1.0,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "baker-laboratory",
+  "name": "Baker Laboratory",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "r14912250"
+  ],
+  "centre": [
+   267.8,
+   318.87
+  ],
+  "area": 4040.51,
+  "origin": [
+   267.8,
+   318.87,
+   260.28
+  ],
+  "rotation": -87.99,
+  "rotation_fit": -87.75,
+  "size": [
+   82.88,
+   66.41
+  ],
+  "top_above_ground": 40.76,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.62,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "olin-chemistry",
+  "name": "Olin Chemistry Research Laboratory",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w116671008"
+  ],
+  "centre": [
+   324.0,
+   351.02
+  ],
+  "area": 954.31,
+  "origin": [
+   324.0,
+   351.02,
+   258.46
+  ],
+  "rotation": 1.59,
+  "rotation_fit": 2.22,
+  "size": [
+   47.63,
+   21.24
+  ],
+  "top_above_ground": 46.11,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.85,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "space-sciences",
+  "name": "Space Sciences Building",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w107869129"
+  ],
+  "centre": [
+   326.25,
+   145.22
+  ],
+  "area": 805.92,
+  "origin": [
+   326.25,
+   145.22,
+   263.15
+  ],
+  "rotation": 1.96,
+  "rotation_fit": 2.17,
+  "size": [
+   35.56,
+   24.56
+  ],
+  "top_above_ground": 29.39,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.93,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "bailey-hall",
+  "name": "Bailey Hall",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w107869173"
+  ],
+  "centre": [
+   405.51,
+   187.24
+  ],
+  "area": 2044.79,
+  "origin": [
+   405.51,
+   187.24,
+   266.11
+  ],
+  "rotation": -89.73,
+  "rotation_fit": -89.81,
+  "size": [
+   55.37,
+   45.92
+  ],
+  "top_above_ground": 20.99,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.78,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "malott-hall",
+  "name": "Malott Hall",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w116671005",
+   "w1115781244"
+  ],
+  "centre": [
+   400.89,
+   65.92
+  ],
+  "area": 1747.27,
+  "origin": [
+   400.89,
+   65.92,
+   263.27
+  ],
+  "rotation": -89.76,
+  "rotation_fit": null,
+  "size": [
+   65.14,
+   51.39
+  ],
+  "top_above_ground": 14.65,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "anabel-taylor-hall",
+  "name": "Anabel Taylor Hall",
+  "group": "central",
+  "importance": 2,
+  "osm": [
+   "w400067755"
+  ],
+  "centre": [
+   -61.42,
+   -300.11
+  ],
+  "area": 1357.73,
+  "origin": [
+   -61.42,
+   -300.11,
+   229.46
+  ],
+  "rotation": 1.78,
+  "rotation_fit": 2.12,
+  "size": [
+   58.36,
+   48.36
+  ],
+  "top_above_ground": 26.71,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.84,
+  "photos": 9,
+  "facts": true
+ },
+ {
+  "slug": "myron-taylor-hall",
+  "name": "Myron Taylor Hall",
+  "group": "central",
+  "importance": 1,
+  "osm": [
+   "w400067752",
+   "w400067753",
+   "w400067754"
+  ],
+  "centre": [
+   -73.64,
+   -407.04
+  ],
+  "area": 5144.45,
+  "origin": [
+   -73.64,
+   -407.04,
+   226.56
+  ],
+  "rotation": -87.92,
+  "rotation_fit": -87.85,
+  "size": [
+   116.09,
+   109.76
+  ],
+  "top_above_ground": 39.32,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.81,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "cornell-health",
+  "name": "Cornell Health",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w380682378"
+  ],
+  "centre": [
+   -47.92,
+   -210.12
+  ],
+  "area": 2664.81,
+  "origin": [
+   -47.92,
+   -210.12,
+   230.03
+  ],
+  "rotation": -88.66,
+  "rotation_fit": null,
+  "size": [
+   62.81,
+   61.71
+  ],
+  "top_above_ground": 23.66,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.96,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "telluride-house",
+  "name": "Telluride House",
+  "group": "central",
+  "importance": 3,
+  "osm": [
+   "w433995662"
+  ],
+  "centre": [
+   -162.26,
+   -197.35
+  ],
+  "area": 678.37,
+  "origin": [
+   -162.26,
+   -197.35,
+   216.36
+  ],
+  "rotation": -88.69,
+  "rotation_fit": -87.91,
+  "size": [
+   37.93,
+   21.51
+  ],
+  "top_above_ground": 17.41,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.89,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "olin-hall",
+  "name": "Olin Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w117268288"
+  ],
+  "centre": [
+   45.76,
+   -217.99
+  ],
+  "area": 2767.11,
+  "origin": [
+   45.76,
+   -217.99,
+   237.15
+  ],
+  "rotation": 89.85,
+  "rotation_fit": 90.88,
+  "size": [
+   84.88,
+   72.56
+  ],
+  "top_above_ground": 21.86,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.89,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "carpenter-hall",
+  "name": "Carpenter Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w107457238"
+  ],
+  "centre": [
+   75.6,
+   -312.53
+  ],
+  "area": 1558.83,
+  "origin": [
+   75.6,
+   -312.53,
+   237.04
+  ],
+  "rotation": 0.67,
+  "rotation_fit": 2.28,
+  "size": [
+   53.16,
+   49.11
+  ],
+  "top_above_ground": 15.25,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.65,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "duffield-hall",
+  "name": "Duffield Hall",
+  "group": "engineering-athletics",
+  "importance": 1,
+  "osm": [
+   "w403918010"
+  ],
+  "centre": [
+   204.79,
+   -331.41
+  ],
+  "area": 3994.08,
+  "origin": [
+   204.79,
+   -331.41,
+   244.33
+  ],
+  "rotation": -87.6,
+  "rotation_fit": -87.74,
+  "size": [
+   112.96,
+   48.36
+  ],
+  "top_above_ground": 26.59,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.76,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "phillips-hall",
+  "name": "Phillips Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w403918016"
+  ],
+  "centre": [
+   242.49,
+   -332.55
+  ],
+  "area": 2379.02,
+  "origin": [
+   242.49,
+   -332.55,
+   245.36
+  ],
+  "rotation": -87.53,
+  "rotation_fit": -87.55,
+  "size": [
+   94.82,
+   57.29
+  ],
+  "top_above_ground": 20.6,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.74,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "upson-hall",
+  "name": "Upson Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w403918018"
+  ],
+  "centre": [
+   228.06,
+   -414.95
+  ],
+  "area": 2830.88,
+  "origin": [
+   228.06,
+   -414.95,
+   243.68
+  ],
+  "rotation": 2.41,
+  "rotation_fit": 2.34,
+  "size": [
+   83.76,
+   77.76
+  ],
+  "top_above_ground": 27.71,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.99,
+  "photos": 8,
+  "facts": true
+ },
+ {
+  "slug": "gates-hall",
+  "name": "Bill & Melinda Gates Hall",
+  "group": "engineering-athletics",
+  "importance": 1,
+  "osm": [
+   "w403918012"
+  ],
+  "centre": [
+   342.54,
+   -290.71
+  ],
+  "area": 2118.19,
+  "origin": [
+   342.54,
+   -290.71,
+   250.49
+  ],
+  "rotation": 1.44,
+  "rotation_fit": null,
+  "size": [
+   75.61,
+   36.96
+  ],
+  "top_above_ground": 19.29,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "cis-building",
+  "name": "Computing and Information Science Building",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w1446345610"
+  ],
+  "centre": [
+   376.55,
+   -361.49
+  ],
+  "area": 2748.76,
+  "origin": [
+   376.55,
+   -361.49,
+   249.71
+  ],
+  "rotation": 15.07,
+  "rotation_fit": null,
+  "size": [
+   92.62,
+   76.04
+  ],
+  "top_above_ground": null,
+  "footprint_source": "osm",
+  "lidar_cover": 0.01,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "rhodes-hall",
+  "name": "Rhodes Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w116672334"
+  ],
+  "centre": [
+   288.14,
+   -466.7
+  ],
+  "area": 2001.77,
+  "origin": [
+   288.14,
+   -466.7,
+   247.17
+  ],
+  "rotation": -29.74,
+  "rotation_fit": null,
+  "size": [
+   109.1,
+   60.1
+  ],
+  "top_above_ground": 39.7,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.5,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "hollister-hall",
+  "name": "Hollister Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w107457228"
+  ],
+  "centre": [
+   33.75,
+   -371.6
+  ],
+  "area": 1948.24,
+  "origin": [
+   33.75,
+   -371.6,
+   236.23
+  ],
+  "rotation": -88.39,
+  "rotation_fit": -87.83,
+  "size": [
+   88.2,
+   50.16
+  ],
+  "top_above_ground": 20.81,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "snee-hall",
+  "name": "Snee Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w400067761"
+  ],
+  "centre": [
+   14.06,
+   -437.25
+  ],
+  "area": 1757.71,
+  "origin": [
+   14.06,
+   -437.25,
+   230.23
+  ],
+  "rotation": 1.99,
+  "rotation_fit": null,
+  "size": [
+   48.93,
+   41.53
+  ],
+  "top_above_ground": 23.63,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.73,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "kimball-hall",
+  "name": "Kimball Hall",
+  "group": "engineering-athletics",
+  "importance": 3,
+  "osm": [
+   "w1133979976",
+   "w400067762"
+  ],
+  "centre": [
+   129.22,
+   -404.08
+  ],
+  "area": 1973.54,
+  "origin": [
+   129.22,
+   -404.08,
+   236.94
+  ],
+  "rotation": 2.23,
+  "rotation_fit": null,
+  "size": [
+   69.16,
+   41.14
+  ],
+  "top_above_ground": 27.5,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.7,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "bard-hall",
+  "name": "Bard Hall",
+  "group": "engineering-athletics",
+  "importance": 3,
+  "osm": [
+   "w1133979977"
+  ],
+  "centre": [
+   83.96,
+   -409.05
+  ],
+  "area": 1023.78,
+  "origin": [
+   83.96,
+   -409.05,
+   232.04
+  ],
+  "rotation": -87.88,
+  "rotation_fit": -88.14,
+  "size": [
+   50.76,
+   21.16
+  ],
+  "top_above_ground": 30.0,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.66,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "ward-center",
+  "name": "Ward Center",
+  "group": "engineering-athletics",
+  "importance": 3,
+  "osm": [
+   "w403918019"
+  ],
+  "centre": [
+   169.79,
+   -464.2
+  ],
+  "area": 914.03,
+  "origin": [
+   169.79,
+   -464.2,
+   236.67
+  ],
+  "rotation": 2.08,
+  "rotation_fit": null,
+  "size": [
+   38.82,
+   30.33
+  ],
+  "top_above_ground": 19.41,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.66,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "barton-hall",
+  "name": "Barton Hall",
+  "group": "engineering-athletics",
+  "importance": 1,
+  "osm": [
+   "w107457269"
+  ],
+  "centre": [
+   355.93,
+   -180.58
+  ],
+  "area": 8709.9,
+  "origin": [
+   355.93,
+   -180.58,
+   257.89
+  ],
+  "rotation": 0.57,
+  "rotation_fit": 0.35,
+  "size": [
+   126.56,
+   75.34
+  ],
+  "top_above_ground": 34.59,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.99,
+  "photos": 10,
+  "facts": true
+ },
+ {
+  "slug": "teagle-hall",
+  "name": "Teagle Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w24303386"
+  ],
+  "centre": [
+   493.34,
+   -200.53
+  ],
+  "area": 4294.8,
+  "origin": [
+   493.34,
+   -200.53,
+   261.02
+  ],
+  "rotation": 0.0,
+  "rotation_fit": 0.71,
+  "size": [
+   84.33,
+   56.27
+  ],
+  "top_above_ground": 17.47,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.8,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "lynah-rink",
+  "name": "Lynah Rink",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w200983886"
+  ],
+  "centre": [
+   623.39,
+   -204.13
+  ],
+  "area": 5033.43,
+  "origin": [
+   623.39,
+   -204.13,
+   266.48
+  ],
+  "rotation": -89.93,
+  "rotation_fit": -89.62,
+  "size": [
+   78.56,
+   75.96
+  ],
+  "top_above_ground": 10.01,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.93,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "bartels-hall",
+  "name": "Bartels Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w139510750",
+   "w139510746"
+  ],
+  "centre": [
+   745.1,
+   -204.82
+  ],
+  "area": 10848.34,
+  "origin": [
+   745.1,
+   -204.82,
+   267.63
+  ],
+  "rotation": -0.35,
+  "rotation_fit": 0.28,
+  "size": [
+   231.79,
+   78.42
+  ],
+  "top_above_ground": 17.27,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "schoellkopf-hall",
+  "name": "Schoellkopf Memorial Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w283402797",
+   "w1133979979"
+  ],
+  "centre": [
+   518.91,
+   -285.89
+  ],
+  "area": 1806.35,
+  "origin": [
+   518.91,
+   -285.89,
+   259.68
+  ],
+  "rotation": 0.6,
+  "rotation_fit": null,
+  "size": [
+   81.05,
+   27.37
+  ],
+  "top_above_ground": 13.93,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.83,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "schoellkopf-crescent",
+  "name": "Schoellkopf Field crescent",
+  "group": "engineering-athletics",
+  "importance": 1,
+  "osm": [
+   "w1133979978",
+   "w1133979981"
+  ],
+  "centre": [
+   599.44,
+   -387.87
+  ],
+  "area": 8387.78,
+  "origin": [
+   599.44,
+   -387.87,
+   261.33
+  ],
+  "rotation": -89.12,
+  "rotation_fit": -90.01,
+  "size": [
+   191.27,
+   60.36
+  ],
+  "top_above_ground": 44.48,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.58,
+  "photos": 11,
+  "facts": true
+ },
+ {
+  "slug": "schwartz-center",
+  "name": "Schwartz Center for the Performing Arts",
+  "group": "engineering-athletics",
+  "importance": 1,
+  "osm": [
+   "w315989357"
+  ],
+  "centre": [
+   -72.31,
+   -565.1
+  ],
+  "area": 2620.98,
+  "origin": [
+   -72.31,
+   -565.1,
+   221.96
+  ],
+  "rotation": 1.67,
+  "rotation_fit": 2.04,
+  "size": [
+   73.59,
+   52.92
+  ],
+  "top_above_ground": 32.05,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.84,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "cascadilla-hall",
+  "name": "Cascadilla Hall",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w115036257"
+  ],
+  "centre": [
+   -143.3,
+   -568.8
+  ],
+  "area": 1417.18,
+  "origin": [
+   -143.3,
+   -568.8,
+   216.38
+  ],
+  "rotation": 1.84,
+  "rotation_fit": null,
+  "size": [
+   56.16,
+   30.25
+  ],
+  "top_above_ground": 23.22,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.57,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "sheldon-court",
+  "name": "Sheldon Court",
+  "group": "engineering-athletics",
+  "importance": 2,
+  "osm": [
+   "w90282578"
+  ],
+  "centre": [
+   -40.85,
+   -601.26
+  ],
+  "area": 825.61,
+  "origin": [
+   -40.85,
+   -601.26,
+   225.16
+  ],
+  "rotation": -87.89,
+  "rotation_fit": -88.28,
+  "size": [
+   43.13,
+   34.39
+  ],
+  "top_above_ground": 19.39,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.87,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "mann-library",
+  "name": "Mann Library",
+  "group": "ag",
+  "importance": 1,
+  "osm": [
+   "w35067735"
+  ],
+  "centre": [
+   733.71,
+   137.47
+  ],
+  "area": 4635.26,
+  "origin": [
+   733.71,
+   137.47,
+   270.26
+  ],
+  "rotation": -29.38,
+  "rotation_fit": null,
+  "size": [
+   93.85,
+   86.99
+  ],
+  "top_above_ground": 25.52,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "warren-hall",
+  "name": "Warren Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w200864764"
+  ],
+  "centre": [
+   658.72,
+   181.69
+  ],
+  "area": 2788.96,
+  "origin": [
+   658.72,
+   181.69,
+   268.26
+  ],
+  "rotation": 0.01,
+  "rotation_fit": 0.16,
+  "size": [
+   125.4,
+   57.04
+  ],
+  "top_above_ground": 23.78,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.83,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "roberts-hall",
+  "name": "Roberts Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w1133976823"
+  ],
+  "centre": [
+   461.84,
+   132.38
+  ],
+  "area": 1125.14,
+  "origin": [
+   461.84,
+   132.38,
+   266.89
+  ],
+  "rotation": -89.83,
+  "rotation_fit": -89.82,
+  "size": [
+   56.16,
+   21.09
+  ],
+  "top_above_ground": 24.15,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "kennedy-hall",
+  "name": "Kennedy Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w116671016"
+  ],
+  "centre": [
+   476.02,
+   63.15
+  ],
+  "area": 2992.61,
+  "origin": [
+   476.02,
+   63.15,
+   265.8
+  ],
+  "rotation": -89.79,
+  "rotation_fit": -89.84,
+  "size": [
+   80.83,
+   50.21
+  ],
+  "top_above_ground": 23.6,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.94,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "bradfield-hall",
+  "name": "Bradfield Hall",
+  "group": "ag",
+  "importance": 1,
+  "osm": [
+   "w437501474"
+  ],
+  "centre": [
+   763.61,
+   36.95
+  ],
+  "area": 1115.52,
+  "origin": [
+   763.61,
+   36.95,
+   270.6
+  ],
+  "rotation": 89.94,
+  "rotation_fit": 90.16,
+  "size": [
+   43.47,
+   36.84
+  ],
+  "top_above_ground": 52.15,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "plant-science",
+  "name": "Plant Science Building",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w117268263"
+  ],
+  "centre": [
+   661.39,
+   78.58
+  ],
+  "area": 3609.39,
+  "origin": [
+   661.39,
+   78.58,
+   269.52
+  ],
+  "rotation": 0.11,
+  "rotation_fit": 0.24,
+  "size": [
+   136.13,
+   51.11
+  ],
+  "top_above_ground": 21.7,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "comstock-hall",
+  "name": "Comstock Hall",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w24303383"
+  ],
+  "centre": [
+   468.67,
+   -121.4
+  ],
+  "area": 2184.69,
+  "origin": [
+   468.67,
+   -121.4,
+   261.17
+  ],
+  "rotation": 89.33,
+  "rotation_fit": 89.55,
+  "size": [
+   73.16,
+   33.96
+  ],
+  "top_above_ground": 28.23,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "corson-mudd",
+  "name": "Corson and Mudd Halls",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w24303387",
+   "w1133976822"
+  ],
+  "centre": [
+   529.08,
+   -41.26
+  ],
+  "area": 3536.36,
+  "origin": [
+   529.08,
+   -41.26,
+   261.66
+  ],
+  "rotation": 0.12,
+  "rotation_fit": -0.55,
+  "size": [
+   109.79,
+   61.45
+  ],
+  "top_above_ground": 27.09,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "weill-hall",
+  "name": "Weill Hall",
+  "group": "ag",
+  "importance": 1,
+  "osm": [
+   "w200983887"
+  ],
+  "centre": [
+   638.31,
+   -83.01
+  ],
+  "area": 3990.85,
+  "origin": [
+   638.31,
+   -83.01,
+   266.8
+  ],
+  "rotation": 89.95,
+  "rotation_fit": 89.48,
+  "size": [
+   126.36,
+   66.01
+  ],
+  "top_above_ground": 29.47,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.94,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "biotechnology-building",
+  "name": "Biotechnology Building",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w24303385"
+  ],
+  "centre": [
+   557.03,
+   -125.43
+  ],
+  "area": 3170.85,
+  "origin": [
+   557.03,
+   -125.43,
+   262.11
+  ],
+  "rotation": 89.93,
+  "rotation_fit": 89.64,
+  "size": [
+   74.06,
+   65.61
+  ],
+  "top_above_ground": 31.48,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.76,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "caldwell-hall",
+  "name": "Caldwell Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w200866259"
+  ],
+  "centre": [
+   558.65,
+   182.88
+  ],
+  "area": 652.49,
+  "origin": [
+   558.65,
+   182.88,
+   269.56
+  ],
+  "rotation": -0.1,
+  "rotation_fit": -0.17,
+  "size": [
+   41.82,
+   16.01
+  ],
+  "top_above_ground": 21.13,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.81,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "martha-van-rensselaer-hall",
+  "name": "Martha Van Rensselaer Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w199582422"
+  ],
+  "centre": [
+   524.22,
+   267.82
+  ],
+  "area": 4726.06,
+  "origin": [
+   524.22,
+   267.82,
+   264.06
+  ],
+  "rotation": -0.09,
+  "rotation_fit": 0.26,
+  "size": [
+   122.23,
+   86.36
+  ],
+  "top_above_ground": 27.46,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 11,
+  "facts": true
+ },
+ {
+  "slug": "human-ecology-building",
+  "name": "Human Ecology Building",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w1133976833"
+  ],
+  "centre": [
+   534.53,
+   324.36
+  ],
+  "area": 4025.39,
+  "origin": [
+   534.53,
+   324.36,
+   252.88
+  ],
+  "rotation": -0.76,
+  "rotation_fit": 0.28,
+  "size": [
+   93.77,
+   80.16
+  ],
+  "top_above_ground": 36.66,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "savage-hall",
+  "name": "Savage and Kinzelberg Halls",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w116671010",
+   "w116671009"
+  ],
+  "centre": [
+   412.83,
+   249.01
+  ],
+  "area": 1384.69,
+  "origin": [
+   412.83,
+   249.01,
+   268.51
+  ],
+  "rotation": 0.48,
+  "rotation_fit": 0.2,
+  "size": [
+   59.92,
+   56.19
+  ],
+  "top_above_ground": 19.11,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.74,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "fernow-hall",
+  "name": "Fernow Hall",
+  "group": "ag",
+  "importance": 2,
+  "osm": [
+   "w447300194"
+  ],
+  "centre": [
+   810.73,
+   95.44
+  ],
+  "area": 861.29,
+  "origin": [
+   810.73,
+   95.44,
+   272.17
+  ],
+  "rotation": 1.09,
+  "rotation_fit": 0.03,
+  "size": [
+   48.31,
+   20.16
+  ],
+  "top_above_ground": 18.14,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.84,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "rice-hall",
+  "name": "Rice Hall",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w380680274",
+   "w1133903123"
+  ],
+  "centre": [
+   901.98,
+   33.38
+  ],
+  "area": 814.26,
+  "origin": [
+   901.98,
+   33.38,
+   270.21
+  ],
+  "rotation": -0.02,
+  "rotation_fit": 0.03,
+  "size": [
+   41.37,
+   34.33
+  ],
+  "top_above_ground": 17.41,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "emerson-hall",
+  "name": "Emerson Hall",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w560102952"
+  ],
+  "centre": [
+   764.04,
+   80.7
+  ],
+  "area": 1724.12,
+  "origin": [
+   764.04,
+   80.7,
+   271.2
+  ],
+  "rotation": 0.08,
+  "rotation_fit": null,
+  "size": [
+   53.94,
+   53.0
+  ],
+  "top_above_ground": 48.73,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.84,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "central-heating-plant",
+  "name": "Central Heating Plant",
+  "group": "ag",
+  "importance": 3,
+  "osm": [
+   "w825241696"
+  ],
+  "centre": [
+   856.29,
+   -538.92
+  ],
+  "area": 3171.1,
+  "origin": [
+   856.29,
+   -538.92,
+   257.97
+  ],
+  "rotation": -64.11,
+  "rotation_fit": -63.54,
+  "size": [
+   77.56,
+   70.76
+  ],
+  "top_above_ground": 63.31,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "baker-tower",
+  "name": "Baker Tower",
+  "group": "west",
+  "importance": 1,
+  "osm": [
+   "w216697006"
+  ],
+  "centre": [
+   -252.85,
+   146.91
+  ],
+  "area": 702.69,
+  "origin": [
+   -252.85,
+   146.91,
+   212.16
+  ],
+  "rotation": -42.74,
+  "rotation_fit": -43.89,
+  "size": [
+   47.85,
+   27.26
+  ],
+  "top_above_ground": 25.94,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "founders-hall",
+  "name": "Founders Hall",
+  "group": "west",
+  "importance": 2,
+  "osm": [
+   "w380682092"
+  ],
+  "centre": [
+   -239.29,
+   95.09
+  ],
+  "area": 522.02,
+  "origin": [
+   -239.29,
+   95.09,
+   212.08
+  ],
+  "rotation": -87.59,
+  "rotation_fit": -88.57,
+  "size": [
+   48.76,
+   17.66
+  ],
+  "top_above_ground": 16.56,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.94,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "mennen-hall",
+  "name": "Mennen Hall",
+  "group": "west",
+  "importance": 2,
+  "osm": [
+   "w380681253"
+  ],
+  "centre": [
+   -247.37,
+   47.37
+  ],
+  "area": 309.78,
+  "origin": [
+   -247.37,
+   47.37,
+   210.43
+  ],
+  "rotation": -89.12,
+  "rotation_fit": -88.73,
+  "size": [
+   33.76,
+   9.5
+  ],
+  "top_above_ground": 13.69,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.95,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "lyon-hall",
+  "name": "Lyon Hall",
+  "group": "west",
+  "importance": 1,
+  "osm": [
+   "w648333227"
+  ],
+  "centre": [
+   -242.51,
+   -5.83
+  ],
+  "area": 832.68,
+  "origin": [
+   -242.51,
+   -5.83,
+   212.13
+  ],
+  "rotation": -88.97,
+  "rotation_fit": -88.77,
+  "size": [
+   71.37,
+   26.9
+  ],
+  "top_above_ground": 31.5,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.94,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "boldt-hall",
+  "name": "Boldt Hall and Boldt Tower",
+  "group": "west",
+  "importance": 2,
+  "osm": [
+   "w540528807"
+  ],
+  "centre": [
+   -305.38,
+   158.76
+  ],
+  "area": 522.27,
+  "origin": [
+   -305.38,
+   158.76,
+   206.44
+  ],
+  "rotation": 0.7,
+  "rotation_fit": 1.09,
+  "size": [
+   56.02,
+   13.46
+  ],
+  "top_above_ground": 19.61,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "north-baker-hall",
+  "name": "North Baker Hall",
+  "group": "west",
+  "importance": 2,
+  "osm": [
+   "w216632340"
+  ],
+  "centre": [
+   -297.03,
+   125.95
+  ],
+  "area": 490.6,
+  "origin": [
+   -297.03,
+   125.95,
+   206.28
+  ],
+  "rotation": 46.4,
+  "rotation_fit": 46.33,
+  "size": [
+   47.82,
+   11.91
+  ],
+  "top_above_ground": 16.68,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "south-baker-hall",
+  "name": "South Baker Hall",
+  "group": "west",
+  "importance": 2,
+  "osm": [
+   "w216632489"
+  ],
+  "centre": [
+   -271.74,
+   101.68
+  ],
+  "area": 521.75,
+  "origin": [
+   -271.74,
+   101.68,
+   208.55
+  ],
+  "rotation": 47.21,
+  "rotation_fit": 46.23,
+  "size": [
+   49.89,
+   13.56
+  ],
+  "top_above_ground": 16.66,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.93,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "war-memorial",
+  "name": "War Memorial with McFaddin Hall",
+  "group": "west",
+  "importance": 1,
+  "osm": [
+   "w648333227"
+  ],
+  "centre": [
+   -242.51,
+   -5.83
+  ],
+  "area": 832.68,
+  "origin": [
+   -242.51,
+   -5.83,
+   212.13
+  ],
+  "rotation": -88.97,
+  "rotation_fit": -88.77,
+  "size": [
+   71.37,
+   26.9
+  ],
+  "top_above_ground": 31.5,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.94,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "becker-house",
+  "name": "Carl Becker House",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w540527775"
+  ],
+  "centre": [
+   -371.5,
+   78.94
+  ],
+  "area": 3474.02,
+  "origin": [
+   -371.5,
+   78.94,
+   201.78
+  ],
+  "rotation": 26.49,
+  "rotation_fit": 25.85,
+  "size": [
+   100.92,
+   76.43
+  ],
+  "top_above_ground": 26.71,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.66,
+  "photos": 0,
+  "facts": true
+ },
+ {
+  "slug": "bethe-house",
+  "name": "Hans Bethe House",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w324135852"
+  ],
+  "centre": [
+   -290.0,
+   -60.27
+  ],
+  "area": 2744.82,
+  "origin": [
+   -290.0,
+   -60.27,
+   206.07
+  ],
+  "rotation": -4.5,
+  "rotation_fit": null,
+  "size": [
+   126.11,
+   60.56
+  ],
+  "top_above_ground": 26.72,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "cook-house",
+  "name": "Alice Cook House",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w216649615"
+  ],
+  "centre": [
+   -378.66,
+   146.09
+  ],
+  "area": 1971.35,
+  "origin": [
+   -378.66,
+   146.09,
+   201.52
+  ],
+  "rotation": 24.31,
+  "rotation_fit": null,
+  "size": [
+   76.68,
+   56.93
+  ],
+  "top_above_ground": 22.79,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.88,
+  "photos": 0,
+  "facts": true
+ },
+ {
+  "slug": "keeton-house",
+  "name": "William Keeton House",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w216649559"
+  ],
+  "centre": [
+   -369.49,
+   -92.65
+  ],
+  "area": 3132.6,
+  "origin": [
+   -369.49,
+   -92.65,
+   200.55
+  ],
+  "rotation": -88.87,
+  "rotation_fit": null,
+  "size": [
+   89.66,
+   89.39
+  ],
+  "top_above_ground": 21.87,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 0,
+  "facts": true
+ },
+ {
+  "slug": "rose-house",
+  "name": "Flora Rose House",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w324135849"
+  ],
+  "centre": [
+   -309.19,
+   35.12
+  ],
+  "area": 1971.32,
+  "origin": [
+   -309.19,
+   35.12,
+   205.33
+  ],
+  "rotation": 17.66,
+  "rotation_fit": 17.29,
+  "size": [
+   79.6,
+   44.44
+  ],
+  "top_above_ground": 21.68,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "noyes-center",
+  "name": "Noyes Community Recreation Center",
+  "group": "west",
+  "importance": 3,
+  "osm": [
+   "w380680327"
+  ],
+  "centre": [
+   -245.09,
+   -124.02
+  ],
+  "area": 1416.81,
+  "origin": [
+   -245.09,
+   -124.02,
+   210.49
+  ],
+  "rotation": -87.32,
+  "rotation_fit": null,
+  "size": [
+   41.84,
+   38.06
+  ],
+  "top_above_ground": 11.47,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.97,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "llenroc",
+  "name": "Llenroc",
+  "group": "west",
+  "importance": 1,
+  "osm": [
+   "w377552894"
+  ],
+  "centre": [
+   -562.15,
+   -96.12
+  ],
+  "area": 297.09,
+  "origin": [
+   -562.15,
+   -96.12,
+   177.68
+  ],
+  "rotation": 1.97,
+  "rotation_fit": null,
+  "size": [
+   28.16,
+   18.08
+  ],
+  "top_above_ground": 14.68,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.39,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "risley-hall",
+  "name": "Risley Hall",
+  "group": "north",
+  "importance": 1,
+  "osm": [
+   "w403931140"
+  ],
+  "centre": [
+   254.3,
+   610.83
+  ],
+  "area": 1870.31,
+  "origin": [
+   254.3,
+   610.83,
+   241.24
+  ],
+  "rotation": -39.66,
+  "rotation_fit": -39.19,
+  "size": [
+   83.94,
+   43.79
+  ],
+  "top_above_ground": 29.59,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.88,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "balch-hall",
+  "name": "Balch Hall",
+  "group": "north",
+  "importance": 1,
+  "osm": [
+   "w403931090"
+  ],
+  "centre": [
+   444.75,
+   642.66
+  ],
+  "area": 4173.07,
+  "origin": [
+   444.75,
+   642.66,
+   252.04
+  ],
+  "rotation": 46.94,
+  "rotation_fit": 46.49,
+  "size": [
+   106.96,
+   99.36
+  ],
+  "top_above_ground": 24.32,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.87,
+  "photos": 12,
+  "facts": true
+ },
+ {
+  "slug": "clara-dickson-hall",
+  "name": "Clara Dickson Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w403931094"
+  ],
+  "centre": [
+   480.47,
+   783.65
+  ],
+  "area": 3408.4,
+  "origin": [
+   480.47,
+   783.65,
+   257.96
+  ],
+  "rotation": 46.55,
+  "rotation_fit": 46.64,
+  "size": [
+   110.16,
+   70.38
+  ],
+  "top_above_ground": 23.52,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.97,
+  "photos": 7,
+  "facts": true
+ },
+ {
+  "slug": "mary-donlon-hall",
+  "name": "Mary Donlon Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w403931137"
+  ],
+  "centre": [
+   605.78,
+   822.92
+  ],
+  "area": 1872.8,
+  "origin": [
+   605.78,
+   822.92,
+   261.39
+  ],
+  "rotation": -34.45,
+  "rotation_fit": null,
+  "size": [
+   69.81,
+   68.83
+  ],
+  "top_above_ground": 23.44,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "robert-purcell",
+  "name": "Robert Purcell Community Center",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w241061691"
+  ],
+  "centre": [
+   621.46,
+   928.64
+  ],
+  "area": 2927.29,
+  "origin": [
+   621.46,
+   928.64,
+   262.62
+  ],
+  "rotation": -20.1,
+  "rotation_fit": -19.94,
+  "size": [
+   61.16,
+   59.57
+  ],
+  "top_above_ground": 20.2,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.91,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "appel-commons",
+  "name": "Appel Commons",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w200866268"
+  ],
+  "centre": [
+   735.83,
+   664.42
+  ],
+  "area": 2260.38,
+  "origin": [
+   735.83,
+   664.42,
+   264.14
+  ],
+  "rotation": 0.47,
+  "rotation_fit": 0.25,
+  "size": [
+   57.99,
+   47.96
+  ],
+  "top_above_ground": 17.94,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.76,
+  "photos": 1,
+  "facts": true
+ },
+ {
+  "slug": "helen-newman-hall",
+  "name": "Helen Newman Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w107457257"
+  ],
+  "centre": [
+   632.87,
+   597.88
+  ],
+  "area": 3094.51,
+  "origin": [
+   632.87,
+   597.88,
+   259.56
+  ],
+  "rotation": 0.01,
+  "rotation_fit": -0.0,
+  "size": [
+   87.76,
+   37.01
+  ],
+  "top_above_ground": 15.9,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.9,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "court-kay-bauer",
+  "name": "Court, Kay and Bauer Halls",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w403931095",
+   "w403931134",
+   "w403931091"
+  ],
+  "centre": [
+   565.8,
+   727.05
+  ],
+  "area": 2067.81,
+  "origin": [
+   565.8,
+   727.05,
+   259.62
+  ],
+  "rotation": 47.46,
+  "rotation_fit": 47.07,
+  "size": [
+   114.73,
+   67.96
+  ],
+  "top_above_ground": 18.91,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "mews-hall",
+  "name": "Mews Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w403931138"
+  ],
+  "centre": [
+   675.53,
+   761.72
+  ],
+  "area": 2995.37,
+  "origin": [
+   675.53,
+   761.72,
+   263.44
+  ],
+  "rotation": 69.3,
+  "rotation_fit": 69.93,
+  "size": [
+   91.39,
+   80.18
+  ],
+  "top_above_ground": 15.98,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.81,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "morrison-hall",
+  "name": "Toni Morrison Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w931491817",
+   "w1151622577"
+  ],
+  "centre": [
+   464.14,
+   896.86
+  ],
+  "area": 3058.65,
+  "origin": [
+   464.14,
+   896.86,
+   257.56
+  ],
+  "rotation": 45.97,
+  "rotation_fit": 46.49,
+  "size": [
+   84.87,
+   73.44
+  ],
+  "top_above_ground": 17.97,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.55,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "ganedago-hall",
+  "name": "Ganędagǫ: Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w931491814",
+   "w931491813"
+  ],
+  "centre": [
+   506.48,
+   968.14
+  ],
+  "area": 1965.57,
+  "origin": [
+   506.48,
+   968.14,
+   259.58
+  ],
+  "rotation": 1.57,
+  "rotation_fit": 1.81,
+  "size": [
+   98.0,
+   66.04
+  ],
+  "top_above_ground": 18.55,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.55,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "ginsburg-hall",
+  "name": "Ruth Bader Ginsburg Hall",
+  "group": "north",
+  "importance": 2,
+  "osm": [
+   "w931488900",
+   "w931488899"
+  ],
+  "centre": [
+   772.68,
+   748.52
+  ],
+  "area": 2553.54,
+  "origin": [
+   772.68,
+   748.52,
+   269.93
+  ],
+  "rotation": 70.48,
+  "rotation_fit": null,
+  "size": [
+   98.46,
+   61.02
+  ],
+  "top_above_ground": 2.47,
+  "footprint_source": "osm",
+  "lidar_cover": 0.09,
+  "photos": 4,
+  "facts": true
+ },
+ {
+  "slug": "hu-shih-hall",
+  "name": "Hu Shih Hall",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w931488905"
+  ],
+  "centre": [
+   837.94,
+   839.82
+  ],
+  "area": 3798.76,
+  "origin": [
+   837.94,
+   839.82,
+   271.92
+  ],
+  "rotation": -18.19,
+  "rotation_fit": null,
+  "size": [
+   114.99,
+   87.94
+  ],
+  "top_above_ground": 5.27,
+  "footprint_source": "osm",
+  "lidar_cover": 0.09,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "mcclintock-hall",
+  "name": "Barbara McClintock Hall",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w931488904"
+  ],
+  "centre": [
+   845.51,
+   705.79
+  ],
+  "area": 2964.12,
+  "origin": [
+   845.51,
+   705.79,
+   271.57
+  ],
+  "rotation": 87.13,
+  "rotation_fit": null,
+  "size": [
+   117.48,
+   98.2
+  ],
+  "top_above_ground": 2.42,
+  "footprint_source": "osm",
+  "lidar_cover": 0.02,
+  "photos": 2,
+  "facts": true
+ },
+ {
+  "slug": "high-rise-5",
+  "name": "High Rise 5",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w241061329"
+  ],
+  "centre": [
+   679.58,
+   953.36
+  ],
+  "area": 646.5,
+  "origin": [
+   679.58,
+   953.36,
+   267.88
+  ],
+  "rotation": 74.04,
+  "rotation_fit": 70.4,
+  "size": [
+   28.83,
+   27.56
+  ],
+  "top_above_ground": 34.16,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.79,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "low-rise-6",
+  "name": "Low Rise 6",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w403931135"
+  ],
+  "centre": [
+   735.36,
+   971.68
+  ],
+  "area": 1365.73,
+  "origin": [
+   735.36,
+   971.68,
+   271.55
+  ],
+  "rotation": -19.85,
+  "rotation_fit": -19.93,
+  "size": [
+   67.36,
+   43.44
+  ],
+  "top_above_ground": 13.21,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.95,
+  "photos": 5,
+  "facts": true
+ },
+ {
+  "slug": "low-rise-7",
+  "name": "Low Rise 7",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w403931136"
+  ],
+  "centre": [
+   797.33,
+   953.36
+  ],
+  "area": 1405.97,
+  "origin": [
+   797.33,
+   953.36,
+   272.7
+  ],
+  "rotation": 70.28,
+  "rotation_fit": 69.98,
+  "size": [
+   65.76,
+   45.76
+  ],
+  "top_above_ground": 15.06,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.92,
+  "photos": 3,
+  "facts": true
+ },
+ {
+  "slug": "fuertes-observatory",
+  "name": "Fuertes Observatory",
+  "group": "north",
+  "importance": 1,
+  "osm": [
+   "w403931097"
+  ],
+  "centre": [
+   867.18,
+   576.46
+  ],
+  "area": 143.2,
+  "origin": [
+   867.18,
+   576.46,
+   275.57
+  ],
+  "rotation": -0.09,
+  "rotation_fit": null,
+  "size": [
+   26.37,
+   7.03
+  ],
+  "top_above_ground": 11.54,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.82,
+  "photos": 6,
+  "facts": true
+ },
+ {
+  "slug": "toboggan-lodge",
+  "name": "Toboggan Lodge",
+  "group": "north",
+  "importance": 3,
+  "osm": [
+   "w1121469175"
+  ],
+  "centre": [
+   531.33,
+   403.06
+  ],
+  "area": 210.89,
+  "origin": [
+   531.33,
+   403.06,
+   248.52
+  ],
+  "rotation": -16.88,
+  "rotation_fit": -16.43,
+  "size": [
+   18.17,
+   15.7
+  ],
+  "top_above_ground": 21.36,
+  "footprint_source": "lidar 2020, squared",
+  "lidar_cover": 0.86,
+  "photos": 0,
+  "facts": true
+ }
+]

@@ -1,0 +1,19 @@
+READY — second reference collection complete, 22 December 2026.
+
+39 retained image assets: 38 distinct photos/screenshots +1 Olin source-page companion.
+4 licensed Commons originals;6 Google Uris west-slope screenshots;29 Cornell public-reference assets including companion.
+All indexed files and required metadata verified locally and on SECOND forge; four contact sheets included.
+Capture/download used tools/on2 tools/forge exclusively. One browser at a time, own browser closed. No app/tools/notes/existing-reference/instance changes. No builds.
+
+Five best images (relative to this folder):
+1. uris-library/google/west-bay-glazing-base.jpg
+2. olin-library/public-reference/olin-west-entrance-photo.png
+3. mcgraw-hall/public-reference/2019_1593_067.jpeg
+4. lincoln-hall/licensed/Cornell-University---Lincoln-Hall-03.jpg
+5. sibley-hall/public-reference/spillerman-photos-IMG_1623-A.jpg
+
+Strong results: Uris west glass polygonal stair/base/stone wall/roofline and partly visible masonry bay/turrets; Olin doors/piers/paving/threshold and visible shelving; McGraw stair/newel; Lincoln full-resolution original masonry/brick addition; Sibley dusk entry; autumn leaf/path and snow/night lighting references.
+
+Gaps: no direct Stimson or Tjaden north coverage; White north/close entrance missing; Olin south missing; Uris exact SW masonry half-octagon not fully documented; no complete close entrance set for all11; named McGraw oak unconfirmed; no complete sunny stone set and no rain-specific set.
+
+Commons stopped after HTTP429; LOC endpoints403. No access-limit bypass. See README and manifest for exact limitations, source links, dates, credits/licences and not-downloaded HABS lead. Google/Cornell public-reference assets are not open licensed or shipping textures.

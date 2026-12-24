@@ -1,0 +1,841 @@
+{
+  "collection": "codex-2",
+  "images": [
+    {
+      "filename": "autumn/licensed/Cornell-University-Arts-Quad-view-Ithaca-NY-07.jpg",
+      "building": "autumn",
+      "side": "unknown",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornell_University_Arts_Quad_view,_Ithaca,_NY_07.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cornell_University_Arts_Quad_view%2C_Ithaca%2C_NY_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageDate": "2010-10-09 16:43:44",
+      "credit": "LBM1948",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Perspective in Arts Quad, Cornell University. thaca, New York, United States",
+      "size": [
+        3428,
+        2660
+      ],
+      "commonsTitle": "File:Cornell University Arts Quad view, Ithaca, NY 07.jpg",
+      "capturedAt": "2026-12-23T01:05:27Z",
+      "purpose": "new exterior architecture or seasonal reference",
+      "visuallyVerified": true,
+      "sourceType": "licensed"
+    },
+    {
+      "filename": "night-weather/licensed/Arts-Quad-after-the-Blizzard-4392510277-.jpg",
+      "building": "night-weather",
+      "side": "unknown",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arts_Quad_after_the_Blizzard_(4392510277).jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Arts_Quad_after_the_Blizzard_%284392510277%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageDate": "Taken on\u00a027 February 2010, 16:30",
+      "credit": "Harald from Ithaca, NY, USA",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "description": "Cornell University's Arts Quad the morning after a big storm had dumped about a foot of snow. Made from 150 single images, using Autostitch.",
+      "size": [
+        9185,
+        1289
+      ],
+      "commonsTitle": "File:Arts Quad after the Blizzard (4392510277).jpg",
+      "capturedAt": "2026-12-23T01:05:32Z",
+      "purpose": "new exterior architecture or seasonal reference",
+      "visuallyVerified": true,
+      "sourceType": "licensed"
+    },
+    {
+      "filename": "lincoln-hall/licensed/Cornell-University---Lincoln-Hall-01.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Lincoln_Hall_01.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cornell_University_-_Lincoln_Hall_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageDate": "2025-06-05",
+      "credit": "P. Hughes",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Partial view of Lincoln Hall (original building), Cornell University, Ithaca, New York",
+      "size": [
+        5237,
+        3749
+      ],
+      "commonsTitle": "File:Cornell University - Lincoln Hall 01.jpg",
+      "capturedAt": "2026-12-23T01:05:45Z",
+      "purpose": "new exterior architecture or seasonal reference",
+      "existingLowerResolution": "data/refs/lincoln-hall/photos/01_Cornell-University-Lincoln-Hall-01.jpg",
+      "visuallyVerified": true,
+      "sourceType": "licensed"
+    },
+    {
+      "filename": "lincoln-hall/licensed/Cornell-University---Lincoln-Hall-03.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Lincoln_Hall_03.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Cornell_University_-_Lincoln_Hall_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageDate": "2025-06-07",
+      "credit": "P. Hughes",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Lincoln Hall, old and new, Cornell University, Ithaca, New York",
+      "size": [
+        5468,
+        3984
+      ],
+      "commonsTitle": "File:Cornell University - Lincoln Hall 03.jpg",
+      "capturedAt": "2026-12-23T01:05:50Z",
+      "purpose": "new exterior architecture or seasonal reference",
+      "existingLowerResolution": "data/refs/lincoln-hall/photos/02_Cornell-University-Lincoln-Hall-03.jpg",
+      "visuallyVerified": true,
+      "sourceType": "licensed"
+    },
+    {
+      "filename": "autumn/public-reference/2021_1245_NH_011.jpeg",
+      "building": "arts-quad",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2021_1245_NH_011.jpeg",
+      "imageDate": "unknown (filename suggests 2021)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Student walks up Libe Slope in autumn with Uris Library and McGraw Tower in the background",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "autumn/public-reference/2023_1272_SH_010.jpeg",
+      "building": "arts-quad",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2023_1272_SH_010.jpeg",
+      "imageDate": "unknown (filename suggests 2023)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Autumn foliage on Uris Library with the McGraw tower renovation in the background",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "autumn/public-reference/2022_1266_NH_074.jpeg",
+      "building": "sibley-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2022_1266_NH_074.jpeg",
+      "imageDate": "unknown (filename suggests 2022)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "The Sibley Hall dome framed by autumn foliage",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "autumn/public-reference/2023_1270_NH_039.jpeg",
+      "building": "arts-quad",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2023_1270_NH_039.jpeg",
+      "imageDate": "unknown (filename suggests 2023)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "The Ezra Cornell statue on the Arts Quad during an autumn sunset",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "autumn/public-reference/2021_1245_RY_003.jpeg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2021_1245_RY_003.jpeg",
+      "imageDate": "unknown (filename suggests 2021)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "a student crosses the Arts Quad amid fall foliage and fallen leaves near Lincoln Hall",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "mcgraw-hall/public-reference/2019_1593_067.jpeg",
+      "building": "mcgraw-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/autumn-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2024/09/2019_1593_067.jpeg",
+      "imageDate": "unknown (filename suggests 2019)",
+      "credit": "Cornell University Photography; individual credit unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "a student climbs the steps of McGraw Hall just before the start of classes with fall foliage, the Arts Quad, and McGraw Tower visible in the background",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-west-entrance-source-page.png",
+      "building": "olin-library",
+      "side": "west entrance",
+      "sourceUrl": "https://fcs.cornell.edu/sites/default/files/2019-12/Entry%20Spaces%20Standards.pdf",
+      "sourcePage": 16,
+      "imageDate": "unknown; PDF published by December 2019",
+      "credit": "Cornell University Facilities and Campus Services; photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Olin Library West Entrance, full source page including caption and design standards context",
+      "visuallyVerified": true,
+      "role": "source-page companion; not an additional distinct photo",
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-west-entrance-photo.png",
+      "building": "olin-library",
+      "side": "west entrance",
+      "sourceUrl": "https://fcs.cornell.edu/sites/default/files/2019-12/Entry%20Spaces%20Standards.pdf",
+      "sourcePage": 16,
+      "imageDate": "unknown; PDF published by December 2019",
+      "credit": "Cornell University Facilities and Campus Services; photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Embedded Olin Library West Entrance photo extracted unchanged; see companion source page for context",
+      "size": [
+        1709,
+        544
+      ],
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_1600-A.jpg",
+      "building": "mcgraw-tower",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_1600-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "view of the Andrew Dickson White statue, the Arts Quad, McGraw Tower, and surrounding buildings against a sunset sky",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_9860-A.jpg",
+      "building": "mcgraw-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_9860-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "McGraw Hall and the Arts Quad during a heavy snow, viewed through a window pane",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_7910-A.jpg",
+      "building": "sibley-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_7910-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "the Arts Quad pathway by Sibley Hall with orange and yellow trees and fallen leaves on the ground",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "goldwin-smith-hall/public-reference/spillerman-photos-IMG_7820-A.jpg",
+      "building": "goldwin-smith-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_7820-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "A bright purple flowering tree outside Goldwin Smith Hall",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_5582-A.jpg",
+      "building": "mcgraw-tower",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_5582-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "The ground and trees covered in snow on campus with a snowy McGraw Tower in the background",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_5577-A.jpg",
+      "building": "mcgraw-tower",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_5577-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "wide view of McGraw Tower, Uris Library, and their surroundings during the winter on a snow-covered campus",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_2768-A.jpg",
+      "building": "mcgraw-tower",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_2768-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "The top of McGraw Tower with lights illuminating the building against a dark blue sky",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_5511-A.jpg",
+      "building": "mcgraw-tower",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_5511-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "A plowed Ho Plaza pathway during the winter with trees covered in snow and McGraw Tower ahead",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "sibley-hall/public-reference/spillerman-photos-IMG_1623-A.jpg",
+      "building": "sibley-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_1623-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Lights shine in the windows of Sibley Hall with a blue, cloud-streaked sky in the background during the evening",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_1124-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_1124-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "A snowy, winter night on the Arts Quad with the lights from Olin Library, McGraw Tower, and Morrill Hall visible against the dark sky",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_1618-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_1618-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "The quad, with Goldwin Smith Hall, Olin Library, McGraw Tower, and Uris Library illuminated against a blue sky and streaked clouds as the sun sets",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_0670-A.jpg",
+      "building": "goldwin-smith-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/spillerman-photos/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/06/IMG_0670-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Garrett Spillerman / Cornellians",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "People walk outside Goldwin Smith Hall during a heavy snowfall",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/vintage-slides-3-Deep_snow_paths_Arts_Quad_early_1980s_6428.jpeg",
+      "building": "arts-quad",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/vintage-slides-3/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/01/Deep_snow_paths_Arts_Quad_early_1980s_6428.jpeg",
+      "imageDate": "unknown; historical slide, see source caption",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "students traverse deep snow across the Arts Quad in the early 1980s",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "night-weather/public-reference/vintage-slides-3-vert_dog_fetch_snow_Sibley_1984_6426.jpeg",
+      "building": "sibley-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/vintage-slides-3/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/01/vert_dog_fetch_snow_Sibley_1984_6426.jpeg",
+      "imageDate": "unknown; historical slide, see source caption",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "an Arts Quad dog eagerly awaits the throwing of a stick from a human companion with snow and Sibley Hall in the background in 1984",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "morrill-hall/public-reference/vintage-slides-3-Morrill_Hall_snow_dogs_1971.jpeg",
+      "building": "morrill-hall",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/vintage-slides-3/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/01/Morrill_Hall_snow_dogs_1971.jpeg",
+      "imageDate": "unknown; historical slide, see source caption",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "dogs frolic in the snow outside Morrill Hall in 1971",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/vintage-slides-3-vert_Velcro_sneakers_1984_6427.jpeg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/vintage-slides-3/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/01/vert_Velcro_sneakers_1984_6427.jpeg",
+      "imageDate": "unknown; historical slide, see source caption",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "a student sits on a stairway railing amid snow-covered steps by Olin Library in 1984",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/vintage-slides-3-Winter_walk_outside_Olin_Lib_1985_6186.jpeg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/vintage-slides-3/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/01/Winter_walk_outside_Olin_Lib_1985_6186.jpeg",
+      "imageDate": "unknown; historical slide, see source caption",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "students walk outside Olin Library in snow in 1985",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/favorite-campus-spots-UP_2018_0021_064-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/favorite-campus-spots/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2022/09/UP_2018_0021_064-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "Students study in Olin Library as students walk across the Arts Quad in the snow outside",
+      "sourceCaption": "Baby, it's cold outside: While the weather outside is frightful, the warmth of Olin is delightful.",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-HERO-DSC_1235-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/olin-library-renovations/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/09/HERO-DSC_1235-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "a patron passes the new, combined circulation and help desk in the renovated main floor of Olin Library",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1255-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/olin-library-renovations/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/09/DSC_1255-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "new study tables, seating, and shelving shown in the renovated main floor of Olin Library",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1268-A.jpg",
+      "building": "olin-library",
+      "side": "unknown",
+      "sourceUrl": "https://alumni.cornell.edu/cornellians/olin-library-renovations/",
+      "downloadUrl": "https://alumni.cornell.edu/cornellians/wp-content/uploads/sites/2/2025/09/DSC_1268-A.jpg",
+      "imageDate": "unknown",
+      "credit": "Cornell University / Cornellians; individual photographer unknown",
+      "licence": "Not stated; public reference only, no reuse permission",
+      "description": "new seating in part of the renovated main floor of Olin Library",
+      "sourceCaption": "",
+      "visuallyVerified": true,
+      "sourceType": "public-reference"
+    },
+    {
+      "filename": "uris-library/google/west.jpg",
+      "building": "uris-library",
+      "side": "west-slope garden/path viewpoint, facing Willard Straight; Uris wall not centered",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.447731823557795,-76.48599187817629&heading=90&pitch=0&fov=55",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,55y,90h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi0-ya265-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.447731823557795,
+        "lng": -76.48599187817629,
+        "heading": 90,
+        "pitch": 0,
+        "fov": 55,
+        "side": "west"
+      },
+      "description": "New outdoor west-slope viewpoint: curved benches, gravel/asphalt edge, planted bed, handrail and surrounding slope context",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nExpand\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    },
+    {
+      "filename": "uris-library/google/west-pano-heading-270.jpg",
+      "building": "uris-library",
+      "side": "west facade / west-slope camera; visual identification, not calibrated compass",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4476403,-76.4859372&heading=270&pitch=10&fov=80",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,80y,270h,100t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi-10-ya85-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.4476403,
+        "lng": -76.4859372,
+        "heading": 270,
+        "pitch": 10,
+        "fov": 80,
+        "side": "west-pano-heading-270"
+      },
+      "description": "Rendered view from newly discovered close west-slope panorama; see filename for framing, compass headings are not reliable surveyed bearings",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nExpand\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    },
+    {
+      "filename": "uris-library/google/west-pano-heading-0.jpg",
+      "building": "uris-library",
+      "side": "west facade / west-slope camera; visual identification, not calibrated compass",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4476403,-76.4859372&heading=0&pitch=10&fov=80",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,80y,100t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi-10-ya175-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.4476403,
+        "lng": -76.4859372,
+        "heading": 0,
+        "pitch": 10,
+        "fov": 80,
+        "side": "west-pano-heading-0"
+      },
+      "description": "Rendered view from newly discovered close west-slope panorama; see filename for framing, compass headings are not reliable surveyed bearings",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    },
+    {
+      "filename": "uris-library/google/west-bay-glazing-base.jpg",
+      "building": "uris-library",
+      "side": "west facade / west-slope camera; visual identification, not calibrated compass",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4476403,-76.4859372&heading=0&pitch=-5&fov=45",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,45y,85t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi5-ya175-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.4476403,
+        "lng": -76.4859372,
+        "heading": 0,
+        "pitch": -5,
+        "fov": 45,
+        "side": "west-bay-glazing-base"
+      },
+      "description": "Rendered view from newly discovered close west-slope panorama; see filename for framing, compass headings are not reliable surveyed bearings",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nExpand\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    },
+    {
+      "filename": "uris-library/google/west-wall-roofline.jpg",
+      "building": "uris-library",
+      "side": "west facade / west-slope camera; visual identification, not calibrated compass",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4476403,-76.4859372&heading=0&pitch=25&fov=65",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,65y,115t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi-25-ya175-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.4476403,
+        "lng": -76.4859372,
+        "heading": 0,
+        "pitch": 25,
+        "fov": 65,
+        "side": "west-wall-roofline"
+      },
+      "description": "Rendered view from newly discovered close west-slope panorama; see filename for framing, compass headings are not reliable surveyed bearings",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    },
+    {
+      "filename": "uris-library/google/west-turrets-and-wall.jpg",
+      "building": "uris-library",
+      "side": "west facade / west-slope camera; visual identification, not calibrated compass",
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4476403,-76.4859372&heading=330&pitch=20&fov=55",
+      "resolvedUrl": "https://www.google.com/maps/@42.4476403,-76.4859372,3a,55y,330h,110t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgID4uLLBOg!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvOrt70o1AB08ZApeDW2E8dNCNiXa56iCZ0e0WxRV-3LMKZyA8o6OMRMNkE8hBE-Jc0DF-QU-T_vNsp66JRTUWSeQVtGmfqHVnyV70dqR_ZJmD0hSeSzk6te8BAUDgfstzob9XBv%3Dw900-h600-k-no-pi-20-ya145-ro0-fo100!7i7680!8i3840?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "imageDate": "October 2018",
+      "credit": "Google Maps / Madelyn (visible panorama credit)",
+      "licence": "Google Maps imagery; not open licensed; local public reference only",
+      "requested": {
+        "building": "uris-library",
+        "lat": 42.4476403,
+        "lng": -76.4859372,
+        "heading": 330,
+        "pitch": 20,
+        "fov": 55,
+        "side": "west-turrets-and-wall"
+      },
+      "description": "Rendered view from newly discovered close west-slope panorama; see filename for framing, compass headings are not reliable surveyed bearings",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Madelyn\nOct 2018\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Oct 2018Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true,
+      "sourceType": "google"
+    }
+  ],
+  "skipped": [
+    {
+      "title": "Cornell University - Lincoln Hall 01.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/lincoln-hall/photos/01_Cornell-University-Lincoln-Hall-01.jpg"
+    },
+    {
+      "title": "Cornell University - Lincoln Hall 03.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/lincoln-hall/photos/02_Cornell-University-Lincoln-Hall-03.jpg"
+    },
+    {
+      "title": "Lincoln Hall - West elevation.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/lincoln-hall/photos/04_Lincoln-Hall-West-elevation.jpg"
+    },
+    {
+      "title": "Stimson Hall - Front elevation.jpg",
+      "building": "stimson-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/stimson-hall/photos/01_Stimson-Hall-Front-elevation.jpg"
+    },
+    {
+      "title": "Cornell University - Stimson Hall (2025).jpg",
+      "building": "stimson-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/stimson-hall/photos/03_Cornell-University-Stimson-Hall-2025.jpg"
+    },
+    {
+      "title": "Cornell University - Stimson Hall 01.jpg",
+      "building": "stimson-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/stimson-hall/photos/02_Cornell-University-Stimson-Hall-01.jpg"
+    },
+    {
+      "title": "Stimson Hall, Cornell University.jpg",
+      "building": "stimson-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "Already present in original refs",
+      "existingFile": "data/refs/stimson-hall/photos/05_Stimson-Hall-Cornell-University.jpg"
+    },
+    {
+      "title": "Cornell Central Campus in Snow.jpg",
+      "building": "night-weather",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "reason": "HTTP Error 429: Too many requests (f061ab2)"
+    },
+    {
+      "title": "Lincoln Hall - West elevation.jpg",
+      "building": "lincoln-hall",
+      "side": "unknown",
+      "purpose": "new exterior architecture or seasonal reference",
+      "allowHigherResolution": true,
+      "reason": "HTTP Error 429: Too many requests (f061ab2)"
+    }
+  ],
+  "rejected": [
+    {
+      "filename": "autumn/public-reference/2021_1245_NH_002.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_9499-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/spillerman-photos-IMG_2366-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/winter-photos-2024-25-2025_1050_SH_1454-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/winter-photos-2024-25-2025_1050_SH_1452-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/winter-photos-2024-25-2025_1005_SH_015-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/vintage-slides-3-vert_McGraw_snow_tower_1967_6262.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/vintage-slides-3-vert_Arts_Quad_snow_playing_1971_6423.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "night-weather/public-reference/vintage-slides-3-Starburst_Arts_Quad_1982_6430.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "autumn/public-reference/favorite-campus-spots-0409_12_002-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSCF6012-A_crop.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-2022_1258_006-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-51980384105_8b5817ef5d_o-B.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-Olin_number_board_1983_6243.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-joe-skivora-and-students-a-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1253-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-Anthro3-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1239-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1262-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-Maps3-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-library-renovations-DSC_1273-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-call-board-circulation_1.jpeg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-call-board-DSCF6013-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-call-board-circulation_2-B.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "olin-library/public-reference/olin-call-board-In_renovated_Olin_rendering-A.jpg",
+      "reason": "Not selected: people-focused, rendering, duplicate context or outside priorities"
+    },
+    {
+      "filename": "uris-library/google/west-pano-heading-180.jpg",
+      "reason": "Black frame or camera not useful"
+    },
+    {
+      "filename": "mcgraw-hall/google/quad-facing-exterior-exact-doorway-identity-requires-visual-inspection.jpg",
+      "reason": "Distant soft doorway zoom, not enough improvement over prior set"
+    },
+    {
+      "filename": "morrill-hall/google/quad-facing-exterior-exact-doorway-identity-requires-visual-inspection.jpg",
+      "reason": "Distant soft doorway zoom, not enough improvement over prior set"
+    },
+    {
+      "filename": "white-hall/google/quad-facing-exterior-exact-doorway-identity-requires-visual-inspection.jpg",
+      "reason": "Distant soft doorway zoom, not enough improvement over prior set"
+    },
+    {
+      "filename": "goldwin-smith-hall/google/quad-facing-exterior-exact-doorway-identity-requires-visual-inspection.jpg",
+      "reason": "Distant soft doorway zoom, not enough improvement over prior set"
+    }
+  ],
+  "collectionNotes": [
+    "All network capture/download ran on existing SECOND forge via tools/on2 tools/forge.",
+    "Commons downloads stopped on HTTP429. LOC public endpoints returned403; no bypass attempted.",
+    "Public-reference photos are not open licensed. Unknown image dates/individual credits remain unknown."
+  ],
+  "completedAt": "2026-12-23T01:19:29.912522+00:00",
+  "counts": {
+    "assets": 39,
+    "distinctPhotosOrScreenshots": 38,
+    "sourcePageCompanions": 1,
+    "licensed": 4,
+    "google": 6,
+    "publicReferenceIncludingCompanion": 29
+  }
+}

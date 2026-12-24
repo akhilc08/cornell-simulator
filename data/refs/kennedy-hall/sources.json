@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Kennedy-Hall-1.jpg",
+  "title": "Cornell Kennedy Hall 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Kennedy_Hall_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cornell_Kennedy_Hall_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Kennedy Hall at Cornell University",
+  "shows": "west side from Garden Avenue with the gateway left, winter"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Kennedy-Hall-Cornell-University.jpg",
+  "title": "Kennedy Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kennedy_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Kennedy_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Kennedy Hall, Cornell University, Ithaca, New York",
+  "shows": "under the bridge, looking east"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Kennedy-Hall-2.jpg",
+  "title": "Cornell Kennedy Hall 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Kennedy_Hall_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Cornell_Kennedy_Hall_2.jpg",
+  "size": [
+   2304,
+   3072
+  ],
+  "year": "2009",
+  "about": "Kennedy Hall at Cornell University.",
+  "shows": "south end on Tower Road"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Campus-building-behind-street-at-Cornell-University.jpg",
+  "title": "Campus building behind street at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Campus_building_behind_street_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Campus_building_behind_street_at_Cornell_University.jpg",
+  "size": [
+   864,
+   648
+  ],
+  "year": "2011",
+  "about": "A campus building. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "south side with the glass front of the auditorium"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Kennedy-Roberts-Hall-at-Cornell-University.jpg",
+  "title": "Kennedy-Roberts Hall at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kennedy-Roberts_Hall_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Kennedy-Roberts_Hall_at_Cornell_University.jpg",
+  "size": [
+   1233,
+   700
+  ],
+  "year": "2011",
+  "about": "A photo of a campus scene from Cornell University (correct photo date => April 9, 2012).",
+  "shows": "gateway from the west with Roberts left"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-University-breezeway-Kennedy-Roberts-Hall-01.jpg",
+  "title": "Cornell University - breezeway, Kennedy-Roberts Hall 01.jpg",
+  "author": "Photo by  Joe Mabel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_breezeway,_Kennedy-Roberts_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cornell_University_-_breezeway%2C_Kennedy-Roberts_Hall_01.jpg",
+  "size": [
+   6000,
+   4000
+  ],
+  "year": null,
+  "about": "The enormous breezeway of Kennedy/Roberts Hall, Cornell University, Ithaca, New York. In the Ag Quad.",
+  "shows": "gateway in autumn"
+ }
+]

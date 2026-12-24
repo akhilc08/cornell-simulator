@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Teagle-Hall-at-Cornell-University.jpg",
+  "title": "Teagle Hall at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teagle_Hall_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Teagle_Hall_at_Cornell_University.jpg",
+  "size": [
+   1221,
+   609
+  ],
+  "year": "2011",
+  "about": "A photo of a campus scene from Cornell University (correct photo date => April 9, 2012).",
+  "shows": "west side on Garden Avenue, 2011"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Teagle-Hall.jpg",
+  "title": "Cornell University - Teagle Hall.jpg",
+  "author": "William Jubb, Syracuse (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Teagle_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Cornell_University_-_Teagle_Hall.jpg",
+  "size": [
+   1458,
+   906
+  ],
+  "year": "1958",
+  "about": "Photomechanical print (postcard) : halftone, colored Divided back Printed by Dexter Press, West Nyack",
+  "shows": "1958 postcard, south front, tower and hall windows, sharp"
+ }
+]

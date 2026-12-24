@@ -1,0 +1,768 @@
+{
+  "method": "Rendered Google Maps browser screenshots on existing AWS forge",
+  "size": [
+    1920,
+    1200
+  ],
+  "views": [
+    {
+      "file": "detail-stone-row-01.jpg",
+      "requested": {
+        "name": "detail-stone-row-01",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 245,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=245&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,245h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya120-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:36:37.729Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nExpand\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-stone-row-02.jpg",
+      "requested": {
+        "name": "detail-stone-row-02",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 258,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=258&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,258h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya133-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:36:54.157Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-stone-row-03.jpg",
+      "requested": {
+        "name": "detail-stone-row-03",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 270,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=270&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,270h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya145-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:37:10.390Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-stone-row-04.jpg",
+      "requested": {
+        "name": "detail-stone-row-04",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 282,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=282&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,282h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya157-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:37:26.630Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-stone-row-05.jpg",
+      "requested": {
+        "name": "detail-stone-row-05",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 295,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=295&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,295h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya170-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:37:42.837Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-north-quad-01.jpg",
+      "requested": {
+        "name": "detail-north-quad-01",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 330,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=330&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,330h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya205-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:37:59.053Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-north-quad-02.jpg",
+      "requested": {
+        "name": "detail-north-quad-02",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 345,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=345&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,345h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya220-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:38:15.271Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-north-quad-03.jpg",
+      "requested": {
+        "name": "detail-north-quad-03",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 0,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=0&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya235-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:38:31.472Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-north-quad-04.jpg",
+      "requested": {
+        "name": "detail-north-quad-04",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 15,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=15&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,15h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya250-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:38:47.741Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-north-quad-05.jpg",
+      "requested": {
+        "name": "detail-north-quad-05",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 35,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=35&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,35h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya270-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:39:03.958Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-goldwin-smith-01.jpg",
+      "requested": {
+        "name": "detail-goldwin-smith-01",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 65,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=65&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,65h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya300-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:39:20.206Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-goldwin-smith-02.jpg",
+      "requested": {
+        "name": "detail-goldwin-smith-02",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 80,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=80&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,80h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya315-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:39:36.422Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-goldwin-smith-03.jpg",
+      "requested": {
+        "name": "detail-goldwin-smith-03",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 90,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=90&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,90h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya325-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:39:52.688Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-goldwin-smith-04.jpg",
+      "requested": {
+        "name": "detail-goldwin-smith-04",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 100,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=100&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,100h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya335-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:40:08.902Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-goldwin-smith-05.jpg",
+      "requested": {
+        "name": "detail-goldwin-smith-05",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 115,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=115&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,115h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya350-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:40:25.165Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-quad-01.jpg",
+      "requested": {
+        "name": "detail-south-quad-01",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 140,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=140&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,140h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya15-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:40:41.378Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-quad-02.jpg",
+      "requested": {
+        "name": "detail-south-quad-02",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 160,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=160&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,160h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya35-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:40:57.643Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-quad-03.jpg",
+      "requested": {
+        "name": "detail-south-quad-03",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 180,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=180&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,180h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya55-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:41:13.843Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-quad-04.jpg",
+      "requested": {
+        "name": "detail-south-quad-04",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 200,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=200&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,200h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya75-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:41:30.042Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-quad-05.jpg",
+      "requested": {
+        "name": "detail-south-quad-05",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 220,
+        "pitch": 8,
+        "fov": 35,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=220&pitch=8&fov=35",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,35y,220h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-8-ya95-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:41:46.296Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-mcgraw-vertical-0.jpg",
+      "requested": {
+        "name": "detail-mcgraw-vertical-0",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 270,
+        "pitch": 0,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=270&pitch=0&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,270h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi0-ya145-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:42:34.987Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-mcgraw-vertical-20.jpg",
+      "requested": {
+        "name": "detail-mcgraw-vertical-20",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 270,
+        "pitch": 20,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=270&pitch=20&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,270h,110t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-20-ya145-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:42:51.236Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-sibley-vertical-0.jpg",
+      "requested": {
+        "name": "detail-sibley-vertical-0",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 0,
+        "pitch": 0,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=0&pitch=0&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi0-ya235-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:43:39.921Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-01.jpg",
+      "requested": {
+        "name": "detail-south-end-01",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 300,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=300&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,300h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya267-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:44:12.390Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-02.jpg",
+      "requested": {
+        "name": "detail-south-end-02",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 330,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=330&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,330h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya297-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:44:28.742Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-03.jpg",
+      "requested": {
+        "name": "detail-south-end-03",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 0,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=0&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya327-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:44:44.957Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-04.jpg",
+      "requested": {
+        "name": "detail-south-end-04",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 30,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=30&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,30h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya357-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:45:01.169Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-05.jpg",
+      "requested": {
+        "name": "detail-south-end-05",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 60,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=60&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,60h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya27-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:45:17.436Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-06.jpg",
+      "requested": {
+        "name": "detail-south-end-06",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 90,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=90&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,90h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya57-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:45:33.654Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-07.jpg",
+      "requested": {
+        "name": "detail-south-end-07",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 120,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=120&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,120h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya87-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:45:49.870Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-south-end-08.jpg",
+      "requested": {
+        "name": "detail-south-end-08",
+        "lat": 42.4483968,
+        "lng": -76.4846382,
+        "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+        "heading": 150,
+        "pitch": 8,
+        "fov": 40,
+        "viewpointKind": "narrow FOV from original south-end panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4483968,-76.4846382&pano=CIHM0ogKEICAgIDa3_Gk1AE&heading=150&pitch=8&fov=40",
+      "resolvedUrl": "https://www.google.com/maps/@42.4483968,-76.4846382,3a,40y,150h,98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDa3_Gk1AE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvNdyezyezGicW9VH0eviE9-niS2tpX3ZBw0orajA98R4grNUiRxvSWEOdqkQ7P0YOJZpWg77U09hpqz5BtFhkVTHX5OjD-QNqnjnLs0Ktg7B7ohJ6LH5x6-0YO5aUEp5tQw2udndQ%3Dw900-h600-k-no-pi-8-ya117-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:46:06.138Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nMcGraw Tower\n Mert Inan\nAug 2021\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Aug 2021Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-01.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-01",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 150,
+        "pitch": 0,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=150&pitch=0&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,150h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi0-ya314-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:46:22.395Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-02.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-02",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 180,
+        "pitch": 0,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=180&pitch=0&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,180h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi0-ya344-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:46:38.752Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-03.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-03",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 210,
+        "pitch": 0,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=210&pitch=0&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,210h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi0-ya14-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:46:54.967Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-04.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-04",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 180,
+        "pitch": 25,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=180&pitch=25&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,180h,115t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi-25-ya344-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:47:11.229Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-05.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-05",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 240,
+        "pitch": 10,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=240&pitch=10&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,240h,100t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi-10-ya44-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:47:27.432Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    },
+    {
+      "file": "detail-johnson-concrete-06.jpg",
+      "requested": {
+        "name": "detail-johnson-concrete-06",
+        "lat": 42.45111,
+        "lng": -76.4862021,
+        "pano": "CIHM0ogKEICAgICEzaH_xwE",
+        "heading": 120,
+        "pitch": 10,
+        "fov": 50,
+        "viewpointKind": "new close exterior panorama by Johnson Museum"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.45111,-76.4862021&pano=CIHM0ogKEICAgICEzaH_xwE&heading=120&pitch=10&fov=50",
+      "resolvedUrl": "https://www.google.com/maps/@42.45111,-76.4862021,3a,50y,120h,100t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICEzaH_xwE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMvuP-rfgm7OMSeOwX5Ttkc2nT071hvkqND3aKYxrZt5O3rcAKWvaERmi7NFMnug5paPn-tN0MTfFQlgjrKZ811xdK8XIZFQ4j5y0K_kP4Os5OyCbRWvgcQw_n6TC3Jp8KQHs8n%3Dw900-h600-k-no-pi-10-ya284-ro0-fo100!7i8704!8i4352?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:47:43.642Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\n Cian Chambliss\nSep 2017\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Sep 2017Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "visuallyVerified": true
+    }
+  ],
+  "unavailable": [],
+  "rejectedViews": [
+    {
+      "file": "detail-morrill-vertical-0.jpg",
+      "requested": {
+        "name": "detail-morrill-vertical-0",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 270,
+        "pitch": 0,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=270&pitch=0&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,270h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi0-ya145-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:42:02.521Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "reason": "duplicate of McGraw entrance view; initial target label wrong"
+    },
+    {
+      "file": "detail-morrill-vertical-20.jpg",
+      "requested": {
+        "name": "detail-morrill-vertical-20",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 270,
+        "pitch": 20,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=270&pitch=20&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,270h,110t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-20-ya145-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:42:18.769Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "reason": "duplicate of McGraw roofline view; initial target label wrong"
+    },
+    {
+      "file": "detail-goldwin-vertical-0.jpg",
+      "requested": {
+        "name": "detail-goldwin-vertical-0",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 90,
+        "pitch": 0,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=90&pitch=0&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,90h,90t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi0-ya325-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:43:07.456Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "reason": "foreground lawn dominates"
+    },
+    {
+      "file": "detail-goldwin-vertical-20.jpg",
+      "requested": {
+        "name": "detail-goldwin-vertical-20",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 90,
+        "pitch": 20,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=90&pitch=20&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,90h,110t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-20-ya325-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:43:23.713Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "reason": "branches obscure architectural detail"
+    },
+    {
+      "file": "detail-sibley-vertical-20.jpg",
+      "requested": {
+        "name": "detail-sibley-vertical-20",
+        "lat": 42.4494379,
+        "lng": -76.4843771,
+        "pano": "CIHM0ogKEICAgIC46pqK0gE",
+        "heading": 0,
+        "pitch": 20,
+        "fov": 22,
+        "viewpointKind": "narrow FOV from original central quad panorama"
+      },
+      "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.4494379,-76.4843771&pano=CIHM0ogKEICAgIC46pqK0gE&heading=0&pitch=20&fov=22",
+      "resolvedUrl": "https://www.google.com/maps/@42.4494379,-76.4843771,3a,22y,110t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIC46pqK0gE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvPHA70As6N24Ok2Ar0pqhLC3I1e18V3sn29pT7GU4P47MVMWY9Joh3NRt8qKe1eKPT0AFlcJJlP3uapeZaD4Te5wune3ZfpTknfHSEtqohXZLn2WhuWjBdC_oLk2B6Tsq8CPUWwnA%3Dw900-h600-k-no-pi-20-ya235-ro0-fo100!7i8704!8i3846?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "capturedAt": "2026-12-22T18:43:56.172Z",
+      "visibleText": "Search Google Maps\n\ue8b6\n\ue52e\n\ue5c4\nCornell University\n Benjamin Bachman\nMar 2019\n\ue5d4\n\ue80d\nShare\n\ue5cd\n\ue145\n\ue15b\n\ueacf\n\ue5d0\nImage capture: Mar 2019Images may be subject to copyright.United StatesTermsPrivacyReport a problem\n\t\nNo Street View imagery available here.",
+      "reason": "sky and tree dominate"
+    }
+  ]
+}

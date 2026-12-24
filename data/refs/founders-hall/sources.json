@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Founders-Hall-Cornell-University.jpg",
+  "title": "Founders Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Founders_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Founders_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Founders Hall, Cornell University",
+  "shows": "east side from the southeast"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Founders-Hall-Cornell-University-lettering.jpg",
+  "title": "Founders Hall, Cornell University-lettering.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Founders_Hall,_Cornell_University-lettering.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Founders_Hall%2C_Cornell_University-lettering.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Founders Hall, Cornell University. One of the original West Campus Gothic Halls (or \"Baker Dormitories\"), built 1914. Detail of name and Cornell shield, carved in the stone.",
+  "shows": "carved name panel"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Panorama-over-Libe-Slope-48143261.jpg",
+  "title": "Panorama over Libe Slope (48143261).jpg",
+  "author": "Harald  from Ithaca, NY, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_over_Libe_Slope_(48143261).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Panorama_over_Libe_Slope_%2848143261%29.jpg",
+  "size": [
+   4101,
+   848
+  ],
+  "year": "2005",
+  "about": "100° panorama over Cornell's Libe Slope. Cayuga Lake in the background, Founders Hall on the left, Uris Library on the right. Best viewed <a href=\" https://www.flickr.com/photo_zoom.gne?id=48143261&size=l \">large</a>.",
+  "shows": "Libe Slope panorama, War Memorial tower left, Uris Library glass room right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-Baker-Halls.jpg",
+  "title": "Cornell University - Baker Halls.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Baker_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Cornell_University_-_Baker_Halls.jpg",
+  "size": [
+   1598,
+   1015
+  ],
+  "year": "1918",
+  "about": "Photomechanical print (postcard) : halftone, tinted Divided back",
+  "shows": "1918 postcard, Founders left of Baker Tower"
+ }
+]

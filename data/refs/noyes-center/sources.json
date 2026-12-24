@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Noyes-Community-Recreation-Center-Cornell-University.jpg",
+  "title": "Noyes Community Recreation Center, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Noyes_Community_Recreation_Center,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Noyes_Community_Recreation_Center%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1684
+  ],
+  "year": null,
+  "about": "Noyes Community Recreation Center, Cornell University. Built 2007.",
+  "shows": "upper entrance, east"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-Noyes-Recreation-Center-March09.jpg",
+  "title": "Cornell Noyes Recreation Center March09.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Noyes_Recreation_Center_March09.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Cornell_Noyes_Recreation_Center_March09.jpg",
+  "size": [
+   3648,
+   2736
+  ],
+  "year": "2009",
+  "about": "Noyes Recreation Center at Cornell University",
+  "shows": "lower entrance, northwest corner"
+ }
+]

@@ -1,0 +1,31 @@
+{
+"px_per_m": 70,
+"margin_px": 110,
+"lower_left_xyz": [
+4.395,
+3.228,
+243.283
+],
+"along": [
+-0.99939,
+-0.03482,
+0.0
+],
+"outward": [
+-0.03482,
+0.99939,
+0.0
+],
+"width_m": 7.616,
+"height_m": 51.214,
+"ground_z": 243.88,
+"light": "0420",
+"depth_colours": "blue 1.6 m behind the plane, red 1.3 m in front of it",
+"agreement": 0.0,
+"photos": [
+"6302_103867.jpg",
+"6279_103791.jpg",
+"4485_IMG_6173.jpg",
+"4486_IMG_6174.jpg"
+]
+}

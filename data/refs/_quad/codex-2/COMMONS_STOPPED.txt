@@ -1,0 +1,1 @@
+HTTP429 encountered. Collection stopped. Do not retry or bypass limits.

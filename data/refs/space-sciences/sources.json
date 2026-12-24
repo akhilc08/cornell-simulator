@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-Space-Sciences-Building.jpg",
+  "title": "Cornell University - Space Sciences Building.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Space_Sciences_Building.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Cornell_University_-_Space_Sciences_Building.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Space Sciences Building, Cornell University, Ithaca, New York",
+  "shows": "south side from the path, 2025"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Space-Sciences-Building-Cornell-University.jpg",
+  "title": "Space Sciences Building, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Space_Sciences_Building,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Space_Sciences_Building%2C_Cornell_University.jpg",
+  "size": [
+   2874,
+   3000
+  ],
+  "year": null,
+  "about": "Space Sciences Building, Cornell University",
+  "shows": "west end and south side, whole building, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Space-Sciences-Building-1.jpg",
+  "title": "Cornell Space Sciences Building 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Space_Sciences_Building_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Cornell_Space_Sciences_Building_1.jpg",
+  "size": [
+   2304,
+   3072
+  ],
+  "year": "2009",
+  "about": "Space Sciences Building at Cornell University.",
+  "shows": "south side, winter"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-Space-Sciences-Building-2.jpg",
+  "title": "Cornell Space Sciences Building 2.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Space_Sciences_Building_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Cornell_Space_Sciences_Building_2.jpg",
+  "size": [
+   2304,
+   3072
+  ],
+  "year": "2009",
+  "about": "Space Sciences Building at Cornell University.",
+  "shows": "south side, slanting"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Glass-building-exterior-and-facade-at-Cornell-University.jpg",
+  "title": "Glass building exterior and facade at Cornell University.jpg",
+  "author": "Tomwsulcer",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_building_exterior_and_facade_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Glass_building_exterior_and_facade_at_Cornell_University.jpg",
+  "size": [
+   864,
+   648
+  ],
+  "year": "2011",
+  "about": "Facade of a building with much glass. A photo from a campus visit to Cornell on April 9, 2012 (actual date of photo).",
+  "shows": "glass wall close, fins and ledges"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Space-Sciences-Building-gets-two-extra-floors.jpg",
+  "title": "Space Sciences Building gets two extra floors.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Space_Sciences_Building_gets_two_extra_floors.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Space_Sciences_Building_gets_two_extra_floors.jpg",
+  "size": [
+   1962,
+   3000
+  ],
+  "year": "1987",
+  "about": "The Space Sciences building at Cornell University gets an extra two floors added in 1987.",
+  "shows": "1987, two floors being added"
+ }
+]

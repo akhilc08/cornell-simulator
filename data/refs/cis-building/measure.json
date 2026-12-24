@@ -1,0 +1,281 @@
+{
+ "slug": "cis-building",
+ "name": "Computing and Information Science Building",
+ "group": "engineering-athletics",
+ "importance": 2,
+ "osm": [
+  "w1446345610"
+ ],
+ "osm_missing": [],
+ "units": "metres; x east, y north from McGraw Tower; z NAVD88",
+ "origin": [
+  376.55,
+  -361.49,
+  249.71
+ ],
+ "rotation": 15.07,
+ "size": [
+  92.62,
+  76.04
+ ],
+ "area": 2748.76,
+ "area_osm": 2748.76,
+ "perimeter": 286.96,
+ "osm_shift": [
+  0.0,
+  0.0
+ ],
+ "lidar_cover": 0.01,
+ "footprint_source": "osm",
+ "footprint": [
+  [
+   [
+    327.16,
+    -382.27
+   ],
+   [
+    383.09,
+    -356.5
+   ],
+   [
+    381.69,
+    -312.36
+   ],
+   [
+    404.07,
+    -311.65
+   ],
+   [
+    405.98,
+    -371.3
+   ],
+   [
+    336.87,
+    -403.17
+   ]
+  ]
+ ],
+ "footprint_osm": [
+  [
+   [
+    327.16,
+    -382.27
+   ],
+   [
+    383.09,
+    -356.5
+   ],
+   [
+    381.69,
+    -312.36
+   ],
+   [
+    404.07,
+    -311.65
+   ],
+   [
+    405.98,
+    -371.3
+   ],
+   [
+    336.87,
+    -403.17
+   ]
+  ]
+ ],
+ "parts": [
+  {
+   "osm": "w1446345610",
+   "name": "Computing and Information Science Building",
+   "levels": null,
+   "area": 2748.1,
+   "footprint": [
+    [
+     [
+      381.69,
+      -312.36
+     ],
+     [
+      404.07,
+      -311.65
+     ],
+     [
+      405.98,
+      -371.3
+     ],
+     [
+      347.68,
+      -398.18
+     ],
+     [
+      336.87,
+      -403.17
+     ],
+     [
+      327.16,
+      -382.27
+     ],
+     [
+      339.49,
+      -376.59
+     ],
+     [
+      383.11,
+      -356.49
+     ]
+    ]
+   ]
+  }
+ ],
+ "ground": {
+  "median": 249.71,
+  "min": 249.46,
+  "max": 249.86,
+  "n": 249.79,
+  "s": 249.61,
+  "e": 249.78,
+  "w": 249.57
+ },
+ "top": null,
+ "top_above_ground": null,
+ "edges": [
+  {
+   "a": [
+    327.16,
+    -382.27
+   ],
+   "b": [
+    383.09,
+    -356.5
+   ],
+   "len": 61.58,
+   "faces": "SSE",
+   "azimuth": 155.26,
+   "ground": [
+    249.5,
+    249.66,
+    249.82
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  },
+  {
+   "a": [
+    383.09,
+    -356.5
+   ],
+   "b": [
+    381.69,
+    -312.36
+   ],
+   "len": 44.16,
+   "faces": "E",
+   "azimuth": 88.18,
+   "ground": [
+    249.81,
+    249.82,
+    249.7
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  },
+  {
+   "a": [
+    381.69,
+    -312.36
+   ],
+   "b": [
+    404.07,
+    -311.65
+   ],
+   "len": 22.39,
+   "faces": "S",
+   "azimuth": 178.18,
+   "ground": [
+    249.77,
+    249.76,
+    249.76
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  },
+  {
+   "a": [
+    404.07,
+    -311.65
+   ],
+   "b": [
+    405.98,
+    -371.3
+   ],
+   "len": 59.68,
+   "faces": "W",
+   "azimuth": 268.16,
+   "ground": [
+    249.76,
+    249.81,
+    249.71
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  },
+  {
+   "a": [
+    405.98,
+    -371.3
+   ],
+   "b": [
+    336.87,
+    -403.17
+   ],
+   "len": 76.1,
+   "faces": "NNW",
+   "azimuth": 335.24,
+   "ground": [
+    249.72,
+    249.64,
+    249.48
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  },
+  {
+   "a": [
+    336.87,
+    -403.17
+   ],
+   "b": [
+    327.16,
+    -382.27
+   ],
+   "len": 23.05,
+   "faces": "ENE",
+   "azimuth": 65.09,
+   "ground": [
+    249.5,
+    249.52,
+    249.53
+   ],
+   "eave": null,
+   "eave_above_ground": null,
+   "wall_inset": null
+  }
+ ],
+ "roof": [],
+ "peaks": [],
+ "neighbours": [
+  {
+   "osm": "w403918012",
+   "name": "Bill and Melinda Gates Hall"
+  },
+  {
+   "osm": "w403918014",
+   "name": "Grumman Squash Courts"
+  }
+ ]
+}

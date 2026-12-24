@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Olin-Chemistry-Research-Lab-Cornell-University.jpg",
+  "title": "Olin Chemistry Research Lab, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Olin_Chemistry_Research_Lab,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Olin_Chemistry_Research_Lab%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2392
+  ],
+  "year": null,
+  "about": "Olin Chemistry Research Lab, Cornell University, Ithaca, New York",
+  "shows": "south side with loading dock"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Olin-Chemistry-Lab-Cornell-noth-facade.jpg",
+  "title": "Olin Chemistry Lab, Cornell, noth facade.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Olin_Chemistry_Lab,_Cornell,_noth_facade.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Olin_Chemistry_Lab%2C_Cornell%2C_noth_facade.jpg",
+  "size": [
+   2420,
+   3000
+  ],
+  "year": null,
+  "about": "Olin Chemistry Lab, Cornell University, Ithaca, New York. North side, facing the gorge.",
+  "shows": "north side from the path, end of Baker right"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Olin-Chemistry-Research-Lab-1.jpg",
+  "title": "Cornell Olin Chemistry Research Lab 1.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Olin_Chemistry_Research_Lab_1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Cornell_Olin_Chemistry_Research_Lab_1.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "Olin Chemistry Research Lab at Cornell University.",
+  "shows": "south side, sunny, 2009, best"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-s-S-T-Olin-Hall-Looks-Like-a-Punched-Card-At-Night-3.jpg",
+  "title": "Cornell's S.T. Olin Hall Looks Like a Punched Card At Night (3271129988).jpg",
+  "author": "paul_houle",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell%27s_S.T._Olin_Hall_Looks_Like_a_Punched_Card_At_Night_(3271129988).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Cornell%27s_S.T._Olin_Hall_Looks_Like_a_Punched_Card_At_Night_%283271129988%29.jpg",
+  "size": [
+   3888,
+   2592
+  ],
+  "year": "2009",
+  "about": "Cornell's S.T. Olin Hall Looks Like a Punched Card At Night",
+  "shows": "at night, lit slots (may show another building)"
+ }
+]

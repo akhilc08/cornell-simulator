@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Mennen-Hall-Cornell-University.jpg",
+  "title": "Mennen Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mennen_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Mennen_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Mennen Hall, Cornell University. West campus dormitory, part of the Lyon/McFaddin complex.",
+  "shows": "east side on West Avenue, straight on, best"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-West-campus-dormitories.jpg",
+  "title": "Cornell West campus dormitories.jpg",
+  "author": "Alex Sergeev",
+  "licence": "GFDL",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_West_campus_dormitories.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cornell_West_campus_dormitories.jpg",
+  "size": [
+   1155,
+   768
+  ],
+  "year": "2005",
+  "about": "West Campus undergraduate dormitories at Cornell",
+  "shows": "court between the halls, slate and stone close"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-McFaddin-Hall-and-Lyon-Hall-20240526.jpg",
+  "title": "Cornell University McFaddin Hall and Lyon Hall 20240526.jpg",
+  "author": "颐园居",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_McFaddin_Hall_and_Lyon_Hall_20240526.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Cornell_University_McFaddin_Hall_and_Lyon_Hall_20240526.jpg",
+  "size": [
+   2880,
+   2160
+  ],
+  "year": "2024",
+  "about": "McFaddin Hall and Lyon Hall on Cornell University's West Campus.",
+  "shows": "Lyon and McFaddin from the slope, Mennen's roof right"
+ }
+]

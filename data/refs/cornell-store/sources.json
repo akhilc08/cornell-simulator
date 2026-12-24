@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-Store-Cornell-University.jpg",
+  "title": "Cornell Store, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Store,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cornell_Store%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2561
+  ],
+  "year": null,
+  "about": "The Cornell Store, built underground. Cornell University, Ithaca, New York. Architect: Earl R. Flansburgh, built 1969. Barnes Hall (1887) is the older building behind it, with the tower.",
+  "shows": "entrance court in summer with ivy, Barnes Hall behind"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-Store-441395338.jpg",
+  "title": "Cornell Store (441395338).jpg",
+  "author": "Marc Smith",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Store_(441395338).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Cornell_Store_%28441395338%29.jpg",
+  "size": [
+   2048,
+   1536
+  ],
+  "year": "2007",
+  "about": "Cornell University",
+  "shows": "name on the concrete edge, winter"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Big-Red-marching-Band.jpg",
+  "title": "Cornell Big Red marching Band.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Big_Red_marching_Band.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Cornell_Big_Red_marching_Band.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "Cornell's Big Red marching Band plays a Homecoming concert in Ho Plaza, in front of the Cornell Store, October 2017.",
+  "shows": "court and Ho Plaza seen from above the entrance, Willard Straight Hall behind"
+ }
+]

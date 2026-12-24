@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Klarman-Hall-and-East-Avenue-Cornell-University.jpg",
+  "title": "Klarman Hall and East Avenue, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Klarman_Hall_and_East_Avenue,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Klarman_Hall_and_East_Avenue%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": "2018",
+  "about": "Klarman Hall, East Avenue, Cornell University, Ithaca, NY",
+  "shows": "East Avenue front, straight on, entrance box"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Klarman-Hall-Cornell-University-exterior.jpg",
+  "title": "Klarman Hall, Cornell University exterior.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Klarman_Hall,_Cornell_University_exterior.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Klarman_Hall%2C_Cornell_University_exterior.jpg",
+  "size": [
+   3000,
+   1546
+  ],
+  "year": null,
+  "about": "Klarman Hall, Cornell University",
+  "shows": "from the south along East Avenue"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-Klarman-Hall-01.jpg",
+  "title": "Cornell University - Klarman Hall 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Klarman_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Cornell_University_-_Klarman_Hall_01.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Partial view of Klarman Hall exterior, Cornell University, Ithaca, New York",
+  "shows": "south court with sunshades, Goldwin Smith's wing right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-Klarman-Hall-in-winter.jpg",
+  "title": "Cornell University Klarman Hall in winter.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_Klarman_Hall_in_winter.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Cornell_University_Klarman_Hall_in_winter.jpg",
+  "size": [
+   3600,
+   2400
+  ],
+  "year": "2019",
+  "about": "Cornell University Klarman Hall in winter",
+  "shows": "north end in winter, name wall"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Inside-Klarman-Hall-Cornell-University.jpg",
+  "title": "Inside Klarman Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Inside_Klarman_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Inside_Klarman_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1685
+  ],
+  "year": null,
+  "about": "Inside Klarman Hall, Cornell University. The circular stone wall is the rear of Goldwin Smith Hall.",
+  "shows": "atrium inside"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-University-Klarman-Hall-Atrium.jpg",
+  "title": "Cornell University - Klarman Hall Atrium.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Klarman_Hall_Atrium.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cornell_University_-_Klarman_Hall_Atrium.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Klarman Hall Atrium, Klarman Hall, Cornell University, Ithaca, New York",
+  "shows": "atrium inside, round back of Goldwin Smith"
+ }
+]

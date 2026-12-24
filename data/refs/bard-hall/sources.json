@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Bard-Hall-Cornell-University.jpg",
+  "title": "Bard Hall, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bard_Hall,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Bard_Hall%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   2282
+  ],
+  "year": null,
+  "about": "Bard Hall, Cornell University, Ithaca, New York",
+  "shows": "northwest corner before 2020, Thurston left, best"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Bard-Hall-south-facade-Cornell-University.jpg",
+  "title": "Bard Hall, south facade, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bard_Hall,_south_facade,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Bard_Hall%2C_south_facade%2C_Cornell_University.jpg",
+  "size": [
+   2253,
+   3000
+  ],
+  "year": null,
+  "about": "Bard Hall, south facade, Cornell University",
+  "shows": "south end"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-University-Bard-Hall.jpg",
+  "title": "Cornell University - Bard Hall.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Bard_Hall.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Cornell_University_-_Bard_Hall.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Bard Hall, Cornell University, Ithaca, New York",
+  "shows": "north end and west side, 2025, Hollister stairs right"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-University-Bard-Hall-01.jpg",
+  "title": "Cornell University - Bard Hall 01.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Bard_Hall_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cornell_University_-_Bard_Hall_01.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Partial view of Bard Hall, Cornell University, Ithaca, New York",
+  "shows": "southwest corner, stone foot"
+ },
+ {
+  "n": 5,
+  "file": "photos/05_Cornell-University-Bard-and-Tang-Halls.jpg",
+  "title": "Cornell University - Bard and Tang Halls.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Bard_and_Tang_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/Cornell_University_-_Bard_and_Tang_Halls.jpg",
+  "size": [
+   4024,
+   6048
+  ],
+  "year": "2025",
+  "about": "Bard and Tang Halls, Cornell University, Ithaca, New York",
+  "shows": "with Tang Hall, 2025"
+ },
+ {
+  "n": 6,
+  "file": "photos/06_Cornell-University-Tang-and-Bard-Halls.jpg",
+  "title": "Cornell University - Tang and Bard Halls.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Tang_and_Bard_Halls.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Cornell_University_-_Tang_and_Bard_Halls.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Tang and Bard Halls, Cornell University, Ithaca, New York",
+  "shows": "from the quad with Tang Hall, 2025"
+ }
+]

@@ -1,0 +1,372 @@
+[
+  {
+    "name": "detail-stone-row-01",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 245,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-stone-row-02",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 258,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-stone-row-03",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 270,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-stone-row-04",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 282,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-stone-row-05",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 295,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-north-quad-01",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 330,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-north-quad-02",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 345,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-north-quad-03",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 0,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-north-quad-04",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 15,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-north-quad-05",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 35,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-goldwin-smith-01",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 65,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-goldwin-smith-02",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 80,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-goldwin-smith-03",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 90,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-goldwin-smith-04",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 100,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-goldwin-smith-05",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 115,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-quad-01",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 140,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-quad-02",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 160,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-quad-03",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 180,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-quad-04",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 200,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-quad-05",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 220,
+    "pitch": 8,
+    "fov": 35,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-mcgraw-vertical-0",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 270,
+    "pitch": 0,
+    "fov": 22,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-mcgraw-vertical-20",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 270,
+    "pitch": 20,
+    "fov": 22,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-sibley-vertical-0",
+    "lat": 42.4494379,
+    "lng": -76.4843771,
+    "pano": "CIHM0ogKEICAgIC46pqK0gE",
+    "heading": 0,
+    "pitch": 0,
+    "fov": 22,
+    "viewpointKind": "narrow FOV from original central quad panorama"
+  },
+  {
+    "name": "detail-south-end-01",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 300,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-02",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 330,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-03",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 0,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-04",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 30,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-05",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 60,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-06",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 90,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-07",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 120,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-south-end-08",
+    "lat": 42.4483968,
+    "lng": -76.4846382,
+    "pano": "CIHM0ogKEICAgIDa3_Gk1AE",
+    "heading": 150,
+    "pitch": 8,
+    "fov": 40,
+    "viewpointKind": "narrow FOV from original south-end panorama"
+  },
+  {
+    "name": "detail-johnson-concrete-01",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 150,
+    "pitch": 0,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  },
+  {
+    "name": "detail-johnson-concrete-02",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 180,
+    "pitch": 0,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  },
+  {
+    "name": "detail-johnson-concrete-03",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 210,
+    "pitch": 0,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  },
+  {
+    "name": "detail-johnson-concrete-04",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 180,
+    "pitch": 25,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  },
+  {
+    "name": "detail-johnson-concrete-05",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 240,
+    "pitch": 10,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  },
+  {
+    "name": "detail-johnson-concrete-06",
+    "lat": 42.45111,
+    "lng": -76.4862021,
+    "pano": "CIHM0ogKEICAgICEzaH_xwE",
+    "heading": 120,
+    "pitch": 10,
+    "fov": 50,
+    "viewpointKind": "new close exterior panorama by Johnson Museum"
+  }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-Sheldon-Court-2025.jpg",
+  "title": "Cornell University - Sheldon Court (2025).jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Sheldon_Court_(2025).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Cornell_University_-_Sheldon_Court_%282025%29.jpg",
+  "size": [
+   6048,
+   4024
+  ],
+  "year": "2025",
+  "about": "Sheldon Court, Cornell University, Ithaca, New York",
+  "shows": "corner with café tents, 2025"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Sheldon-Court-Cornell-University.jpg",
+  "title": "Sheldon Court, Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheldon_Court,_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Sheldon_Court%2C_Cornell_University.jpg",
+  "size": [
+   3000,
+   1863
+  ],
+  "year": "2019",
+  "about": "Sheldon Court, Cornell University",
+  "shows": "corner straight on, 2018, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_Cornell-Sheldon-Court-Domitory.jpg",
+  "title": "Cornell - Sheldon Court Domitory.jpg",
+  "author": "The Triangle Book Shop, Ithaca (publisher)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_-_Sheldon_Court_Domitory.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Cornell_-_Sheldon_Court_Domitory.jpg",
+  "size": [
+   3244,
+   2058
+  ],
+  "year": "1910",
+  "about": "Photomechanical print (postcard) : collotype Divided back N. 1000 Printed in Germany Originally built as a private men's dormitory it later was purchased by Cornell University.",
+  "shows": "about 1905, before the extra floor"
+ }
+]

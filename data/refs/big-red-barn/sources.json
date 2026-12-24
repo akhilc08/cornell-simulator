@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "file": "photos/01_Cornell-University-Big-Red-Barn-01.jpg",
+  "title": "Cornell University - Big Red Barn 01.jpg",
+  "author": "Photo by  Joe Mabel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Big_Red_Barn_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Cornell_University_-_Big_Red_Barn_01.jpg",
+  "size": [
+   5491,
+   3810
+  ],
+  "year": null,
+  "about": "Big Red Barn, Cornell University, Ithaca, New York.",
+  "shows": "south end in autumn"
+ },
+ {
+  "n": 2,
+  "file": "photos/02_Cornell-University-Big-Red-Barn.jpg",
+  "title": "Cornell University - Big Red Barn.jpg",
+  "author": "P. Hughes",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Big_Red_Barn.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Cornell_University_-_Big_Red_Barn.jpg",
+  "size": [
+   4956,
+   3231
+  ],
+  "year": "2025",
+  "about": "Big Red Barn, Cornell University, Ithaca, New York",
+  "shows": "west front, 2025, best"
+ },
+ {
+  "n": 3,
+  "file": "photos/03_The-Big-Red-Barn-at-Cornell-University.jpg",
+  "title": "The Big Red Barn at Cornell University.jpg",
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Big_Red_Barn_at_Cornell_University.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Big_Red_Barn_at_Cornell_University.jpg",
+  "size": [
+   3000,
+   2000
+  ],
+  "year": null,
+  "about": "The Big Red Barn at Cornell University",
+  "shows": "west front, close and level"
+ },
+ {
+  "n": 4,
+  "file": "photos/04_Cornell-Big-Red-Barn.jpg",
+  "title": "Cornell Big Red Barn.jpg",
+  "author": "Notyourbroom",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornell_Big_Red_Barn.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Cornell_Big_Red_Barn.jpg",
+  "size": [
+   3072,
+   2304
+  ],
+  "year": "2009",
+  "about": "The Big Red Barn at Cornell University.",
+  "shows": "west front, evening shade, 2009"
+ }
+]
